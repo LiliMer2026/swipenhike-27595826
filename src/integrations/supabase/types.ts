@@ -14,6 +14,73 @@ export type Database = {
   }
   public: {
     Tables: {
+      blocked_profiles: {
+        Row: {
+          profile_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          profile_id: string
+        }
+        Update: {
+          profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "blocked_profiles_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      feedback: {
+        Row: {
+          attended: boolean
+          comment: string
+          id: string
+          organize: boolean
+          profile_id: string
+          repeat: boolean
+          request_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          attended: boolean
+          comment?: string
+          id?: string
+          organize: boolean
+          profile_id: string
+          repeat: boolean
+          request_id: string
+        }
+        Update: {
+          attended?: boolean
+          comment?: string
+          id?: string
+          organize?: boolean
+          profile_id?: string
+          repeat?: boolean
+          request_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "feedback_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "feedback_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: true
+            referencedRelation: "requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       meetup_links: {
         Row: {
           meetup_id: string
@@ -45,6 +112,7 @@ export type Database = {
           description: string
           distance: number
           elevation: number
+          hidden: boolean
           id: string
           image_key: string
           location: string
@@ -67,6 +135,7 @@ export type Database = {
           description?: string
           distance: number
           elevation?: number
+          hidden?: boolean
           id?: string
           image_key?: string
           location: string
@@ -88,6 +157,7 @@ export type Database = {
           description?: string
           distance?: number
           elevation?: number
+          hidden?: boolean
           id?: string
           image_key?: string
           location?: string
@@ -150,6 +220,39 @@ export type Database = {
         }
         Relationships: []
       }
+      reports: {
+        Row: {
+          id: string
+          kind: string
+          object_id: string
+          profile_id: string
+          reason: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          kind: string
+          object_id: string
+          profile_id: string
+          reason: string
+        }
+        Update: {
+          id?: string
+          kind?: string
+          object_id?: string
+          profile_id?: string
+          reason?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reports_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       requests: {
         Row: {
           contact: string
@@ -202,13 +305,115 @@ export type Database = {
           },
         ]
       }
+      reviews: {
+        Row: {
+          from_profile_id: string
+          id: string
+          meetup_id: string
+          review: string
+          stars: number
+          to_profile_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          from_profile_id: string
+          id?: string
+          meetup_id: string
+          review: string
+          stars: number
+          to_profile_id: string
+        }
+        Update: {
+          from_profile_id?: string
+          id?: string
+          meetup_id?: string
+          review?: string
+          stars?: number
+          to_profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reviews_from_profile_id_fkey"
+            columns: ["from_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reviews_meetup_id_fkey"
+            columns: ["meetup_id"]
+            isOneToOne: false
+            referencedRelation: "meetups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reviews_to_profile_id_fkey"
+            columns: ["to_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sport_votes: {
+        Row: {
+          profile_id: string
+          sport: string
+        }
+        ComputedFields: never
+        Insert: {
+          profile_id: string
+          sport: string
+        }
+        Update: {
+          profile_id?: string
+          sport?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sport_votes_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: string
+          user_id?: string | null
+        }
+        Update: {
+          id?: string
+          role?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      can_review: {
+        Args: { m_id: string; target_id: string }
+        Returns: boolean
+      }
       decide_request: {
         Args: { accept_request: boolean; request_id: string }
+        Returns: undefined
+      }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      moderate_meetup: {
+        Args: { hide: boolean; meetup_id: string }
         Returns: undefined
       }
     }
