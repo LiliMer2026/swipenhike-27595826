@@ -416,6 +416,7 @@ export type Database = {
         Args: { hide: boolean; meetup_id: string }
         Returns: undefined
       }
+      profile_visible: { Args: { p_id: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never

@@ -15,6 +15,13 @@
       "when": 1797071483244,
       "tag": "0001_trust_feedback_moderation",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797071965930,
+      "tag": "0002_moderation_visibility_guards",
+      "breakpoints": true
     }
   ]
 }
