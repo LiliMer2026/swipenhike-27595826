@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Use `src/lib/meetups.ts` for shared validation and eligibility rules so forms and tests share one contract.
+- Keep app mutations in authenticated `meetups.functions.ts`; enforce ownership and private link visibility in database policies.
+- Keep the session provider in the root shell; public pages remain browsable and private actions require a real session.
+- Store WhatsApp separately from public meetups so public discovery never returns private group links.
+- Use flat route filenames and semantic styles in the global design system to keep navigation and presentation consistent.

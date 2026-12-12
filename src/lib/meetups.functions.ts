@@ -1,0 +1,16 @@
+import { createServerFn } from '@tanstack/react-start';
+import { createClient } from '@supabase/supabase-js';
+import { queryOptions } from '@tanstack/react-query';
+import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
+import type { Database } from '@/integrations/supabase/types';
+import { meetupSchema, profileSchema } from './meetups';
+import { z } from 'zod';
+export const listMeetups=createServerFn({method:'GET'}).handler(async()=>{
+ const url=process.env['SUPABASE_URL'];const key=process.env['SUPABASE_PUBLISHABLE_KEY'];if(!url||!key)throw new Error('Conexión no disponible');
+ const client=createClient<Database>(url,key,{auth:{persistSession:false},global:{fetch:(input,init)=>{const headers=new Headers(init?.headers);if(key.startsWith('sb_')&&headers.get('Authorization')===`Bearer ${key}`)headers.delete('Authorization');headers.set('apikey',key);return fetch(input,{...init,headers});}}});
+ const {data,error}=await client.from('meetups').select('*').gte('starts_at',new Date().toISOString()).order('starts_at').limit(80);if(error)throw new Error('No pudimos cargar las quedadas');return data;
+});
+export const meetupsQuery=queryOptions({queryKey:['meetups'],queryFn:()=>listMeetups()});
+export const saveProfile=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(profileSchema).handler(async({data,context})=>{const {terms,...values}=data;const {error}=await context.supabase.from('profiles').upsert({...values,id:context.userId,terms_at:new Date().toISOString()});if(error)throw new Error('No se pudo guardar el perfil');return true;});
+export const publishMeetup=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(meetupSchema).handler(async({data,context})=>{const {whatsapp_url,...values}=data;const {data:profile}=await context.supabase.from('profiles').select('name,gender,adult,terms_at').eq('id',context.userId).single();if(!profile?.adult||!profile.terms_at)throw new Error('Completa primero tu perfil');if(values.women_only&&profile.gender!=='mujer')throw new Error('Solo las cuentas mujer pueden publicar esta quedada');const {data:meetup,error}=await context.supabase.from('meetups').insert({...values,starts_at:new Date(values.starts_at).toISOString(),organizer_id:context.userId,organizer_name:profile.name,image_key:values.sport==='running'?'running':'mountain'}).select().single();if(error||!meetup)throw new Error('No se pudo publicar la quedada');const {error:linkError}=await context.supabase.from('meetup_links').insert({meetup_id:meetup.id,whatsapp_url});if(linkError){await context.supabase.from('meetups').delete().eq('id',meetup.id);throw new Error('No se pudo guardar el grupo de WhatsApp');}return meetup;});
+export const requestJoin=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({meetup_id:z.uuid(),contact:z.string().trim().min(5).max(150),level:z.string().trim().min(2).max(200),transport:z.string().min(2).max(100),wants_car:z.boolean()})).handler(async({data,context})=>{const {error}=await context.supabase.from('requests').insert({...data,profile_id:context.userId});if(error)throw new Error('No se pudo enviar. Revisa tu perfil, las plazas o si ya has solicitado unirte.');return true;});
