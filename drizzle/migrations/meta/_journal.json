@@ -36,6 +36,13 @@
       "when": 1797162239233,
       "tag": "0004_profile_photo_storage",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797164943823,
+      "tag": "0005_trek_pace_zone_saved_stories",
+      "breakpoints": true
     }
   ]
 }

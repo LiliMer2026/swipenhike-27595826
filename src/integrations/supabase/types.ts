@@ -126,6 +126,7 @@ export type Database = {
           starts_at: string
           status: string
           title: string
+          trek_pace: string | null
           women_only: boolean
         }
         ComputedFields: never
@@ -149,6 +150,7 @@ export type Database = {
           starts_at: string
           status?: string
           title: string
+          trek_pace?: string | null
           women_only?: boolean
         }
         Update: {
@@ -171,6 +173,7 @@ export type Database = {
           starts_at?: string
           status?: string
           title?: string
+          trek_pace?: string | null
           women_only?: boolean
         }
         Relationships: [
@@ -195,6 +198,8 @@ export type Database = {
           name: string
           pace: number
           terms_at: string | null
+          trek_pace: string
+          zone: string
         }
         ComputedFields: never
         Insert: {
@@ -208,6 +213,8 @@ export type Database = {
           name?: string
           pace?: number
           terms_at?: string | null
+          trek_pace?: string
+          zone?: string
         }
         Update: {
           adult?: boolean
@@ -220,6 +227,8 @@ export type Database = {
           name?: string
           pace?: number
           terms_at?: string | null
+          trek_pace?: string
+          zone?: string
         }
         Relationships: []
       }
@@ -352,6 +361,40 @@ export type Database = {
           {
             foreignKeyName: "reviews_to_profile_id_fkey"
             columns: ["to_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      saved_stories: {
+        Row: {
+          created_at: string
+          meetup_id: string
+          profile_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          meetup_id: string
+          profile_id: string
+        }
+        Update: {
+          created_at?: string
+          meetup_id?: string
+          profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_stories_meetup_id_fkey"
+            columns: ["meetup_id"]
+            isOneToOne: false
+            referencedRelation: "meetups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "saved_stories_profile_id_fkey"
+            columns: ["profile_id"]
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]

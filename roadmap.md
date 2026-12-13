@@ -1,4 +1,5 @@
 # Swipe & Hike
+- [ ] Valoraciones: ruta y organizador por quien participa, acompañantes por quien organiza; nota y reseñas en el perfil.
 - [ ] Más quedadas de ejemplo con las 7 fotos nuevas, sin repetir imagen entre quedadas.
 - [ ] Stories más grandes y juntos; barra de progreso y toque para pasar al siguiente.
 - [ ] Solicitud de prueba de una persona interesada en la quedada de Lili.

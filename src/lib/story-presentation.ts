@@ -15,15 +15,26 @@ const presentations = [
   { image: peaks.url, alt: 'Cumbres verdes y rocosas', path: 'M105 22 L148 76 L86 127 Q48 155 122 184 L176 237 L101 280 Q63 315 136 340 L190 418' },
 ] as const;
 
+// Builds a different decorative zigzag per plan so no two stories share a drawing.
+function decorativePath(seed: number) {
+  let state = seed || 1;
+  const next = () => { state = (state * 1664525 + 1013904223) >>> 0; return state / 4294967296; };
+  const points = Array.from({ length: 7 }, (_, index) => {
+    const side = index % 2 === 0 ? 1 : -1;
+    return `${Math.round(120 + side * (30 + next() * 62))} ${Math.round(70 + index * 49 + next() * 20)}`;
+  });
+  return `M105 22 L${points.join(' L')} L190 418`;
+}
 function illustrativePresentation(item: Pick<Meetup, 'id' | 'title' | 'location' | 'sport'>) {
   const place = `${item.title} ${item.location}`.toLowerCase();
   if (place.includes('retiro')) return presentations[0];
   if (place.includes('río') || place.includes('rio')) return presentations[1];
   if (place.includes('pedriza')) return presentations[2];
   if (place.includes('cercedilla')) return presentations[3];
-  const choices = item.sport === 'running' ? presentations.slice(0, 2) : presentations.slice(2);
   const hash = [...item.id].reduce((value, char) => (value * 31 + char.charCodeAt(0)) >>> 0, 0);
-  return choices[hash % choices.length] ?? presentations[4];
+  const choices = item.sport === 'running' ? presentations.slice(0, 2) : presentations.slice(2);
+  const base = choices[hash % choices.length] ?? presentations[4];
+  return { ...base, path: decorativePath(hash) };
 }
 export function storyPresentation(item: Pick<Meetup, 'id' | 'title' | 'location' | 'sport'> & { image_key?: string }) {
   const presentation = illustrativePresentation(item);
