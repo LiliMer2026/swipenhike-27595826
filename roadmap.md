@@ -1,3 +1,5 @@
+- [x] Recuperar acento lima conservando la cápsula de pestaña seleccionada.
+- [x] Centrar foto y control de cambiar foto en el perfil.
 - [x] Ocultar «Ver detalle» en las quedadas terminadas.
 - [x] Mis planes: abrir detalle y editar las quedadas propias, conservando solicitudes.
 - [x] Suavizar swipe lateral: salida continua y relevo de tarjeta, comprobar gestos y botones.
