@@ -227,6 +227,7 @@ export type Database = {
           spots: number
           starts_at: string
           status: string
+          terrain: string | null
           title: string
           trek_pace: string | null
           women_only: boolean
@@ -258,6 +259,7 @@ export type Database = {
           spots: number
           starts_at: string
           status?: string
+          terrain?: string | null
           title: string
           trek_pace?: string | null
           women_only?: boolean
@@ -288,6 +290,7 @@ export type Database = {
           spots?: number
           starts_at?: string
           status?: string
+          terrain?: string | null
           title?: string
           trek_pace?: string | null
           women_only?: boolean
