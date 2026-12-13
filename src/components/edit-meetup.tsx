@@ -9,6 +9,7 @@ import { MeetupImagePicker } from './meetup-image-picker';
 import { useRitmoSession } from './ritmo-session';
 import { editMeetup } from '@/lib/meetups.functions';
 import { editMeetupSchema,TERRAINS,TREK_PACES,type Meetup } from '@/lib/meetups';
+import { FilterSelect } from './filter-select';
 import { ZoneField } from './zone-field';
 import { GearPicker } from './gear-picker';
 import { RoutePreview } from './route-preview';
@@ -18,6 +19,7 @@ import { supabase } from '@/integrations/supabase/client';
 export function EditMeetup({meetup,onClose,onSaved}:{meetup:Meetup;onClose:()=>void;onSaved:()=>Promise<void>}){
  const {user,profile}=useRitmoSession();
  const [sport,setSport]=useState(meetup.sport);
+ const [trekPace,setTrekPace]=useState(meetup.trek_pace??'moderado');
  const [picked,setPicked]=useState<MeetupImageKey|'custom'>(meetup.image_path?'custom':selectedMeetupImage(meetup.image_key)?.key??'ridge');
  const [file,setFile]=useState<File|null>(null);
  const [car,setCar]=useState(meetup.car_spots>0);
@@ -49,7 +51,7 @@ export function EditMeetup({meetup,onClose,onSaved}:{meetup:Meetup;onClose:()=>v
  <label>Duración estimada · horas<input name="duration_h" type="number" min={0.25} max={24} step="any" required defaultValue={(meetup.duration_min??60)/60}/></label>
  <label>Distancia · km<input name="distance" type="number" min={1} max={100} step="0.1" required defaultValue={meetup.distance}/></label>
  <label>Desnivel · m<input name="elevation" type="number" min={0} max={5000} required defaultValue={meetup.elevation}/></label>
- {sport==='running'?<label>Ritmo running · min/km<input name="pace" type="number" min={2} max={15} step="0.1" required defaultValue={meetup.pace}/></label>:<><input type="hidden" name="pace" value={meetup.pace}/><label>Ritmo de la ruta<select name="trek_pace" defaultValue={meetup.trek_pace??'moderado'}>{TREK_PACES.map(pace=><option key={pace.value} value={pace.value}>{pace.label}</option>)}</select></label></>}
+ {sport==='running'?<label>Ritmo running · min/km<input name="pace" type="number" min={2} max={15} step="0.1" required defaultValue={meetup.pace}/></label>:<><input type="hidden" name="pace" value={meetup.pace}/><FilterSelect name="trek_pace" label="Ritmo de la ruta" value={trekPace} onChange={setTrekPace} options={TREK_PACES.map(pace=>({value:pace.value,label:pace.label}))}/></>}
  <label>Terreno · opcional<select name="terrain" defaultValue={meetup.terrain??''}><option value="">Sin indicar</option>{TERRAINS.map(terrain=><option key={terrain.value} value={terrain.value}>{terrain.label}</option>)}</select></label>
  <label>Plazas disponibles<input name="spots" type="number" min={0} max={50} required defaultValue={meetup.spots}/></label>
  <label className="check-label"><input type="checkbox" checked={car} onChange={e=>setCar(e.target.checked)}/>Llevo coche</label>

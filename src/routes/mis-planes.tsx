@@ -22,6 +22,7 @@ import { InvitePeople } from '@/components/invite-people';
 import { canInvite } from '@/lib/invitations';
 import { listInvitations,respondInvitation } from '@/lib/invitations.functions';
 import { DropdownMenu,DropdownMenuTrigger,DropdownMenuContent,DropdownMenuItem } from '@/components/ui/dropdown-menu';
+import { Accordion,AccordionItem,AccordionTrigger,AccordionContent } from '@/components/ui/accordion';
 import { meetupImage } from '@/lib/meetup-images';
 type Request=Database['public']['Tables']['requests']['Row'];
 export const Route=createFileRoute('/mis-planes')({head:()=>pageMeta('Mis planes','Consulta tus solicitudes y organiza tus quedadas de Swipe & Hike.'),component:Plans});
@@ -40,15 +41,18 @@ function PlanCard({plan,badge,stage,tone,children}:{plan:Meetup;badge:ReactNode;
 function Plans(){
   const {user}=useRitmoSession();
   const [detail,setDetail]=useState<Meetup|null>(null);const [editing,setEditing]=useState<Meetup|null>(null);const [inviting,setInviting]=useState<Meetup|null>(null);const [accepting,setAccepting]=useState<{id:string;meetup:Meetup}|null>(null);
-  const [plans,setPlans]=useState<Meetup[]>([]);const [requests,setRequests]=useState<Request[]>([]);const [links,setLinks]=useState<Record<string,string>>({});const [names,setNames]=useState<Record<string,string>>({});const [positions,setPositions]=useState<Record<string,number>>({});
+  const [plans,setPlans]=useState<Meetup[]>([]);const [requests,setRequests]=useState<Request[]>([]);const [links,setLinks]=useState<Record<string,string>>({});const [names,setNames]=useState<Record<string,string>>({});const [photos,setPhotos]=useState<Record<string,string>>({});const [positions,setPositions]=useState<Record<string,number>>({});
   const [tab,setTab]=useState<'solicitudes'|'organizo'|'invitaciones'>('solicitudes');const [sport,setSport]=useState('todos');const [loading,setLoading]=useState(true);
   async function load(){
     if(!user)return;setLoading(true);
     const [p,r,l]=await Promise.all([supabase.from('meetups').select('*').order('starts_at').limit(100),supabase.from('requests').select('*').order('created_at',{ascending:false}).limit(100),supabase.from('meetup_links').select('*').limit(100)]);
     if(p.error||r.error)toast.error('No pudimos cargar tus planes.');
     const people=[...new Set((r.data||[]).map(v=>v.profile_id).filter(id=>id!==user.id))];
-    const {data:profiles}=people.length?await supabase.from('profiles').select('id,name').in('id',people):{data:[]};
+    const {data:profiles}=people.length?await supabase.from('profiles').select('id,name,avatar_path').in('id',people):{data:[]};
     setNames(Object.fromEntries((profiles||[]).map(v=>[v.id,v.name])));
+    const paths=(profiles||[]).flatMap(v=>v.avatar_path?[v.avatar_path]:[]);
+    const {data:signed}=paths.length?await supabase.storage.from('profile-photos').createSignedUrls(paths,3600):{data:[]};
+    setPhotos(Object.fromEntries((profiles||[]).map(v=>[v.id,signed?.find(item=>item.path===v.avatar_path)?.signedUrl??''])));
     const waits=await Promise.all((r.data||[]).filter(v=>v.profile_id===user.id&&v.status==='espera').map(async v=>{const {data:place}=await supabase.rpc('waitlist_position',{p_meetup:v.meetup_id});return [v.meetup_id,place??0] as const;}));setPositions(Object.fromEntries(waits));
     setPlans(p.data||[]);setRequests(r.data||[]);setLinks(Object.fromEntries((l.data||[]).map(v=>[v.meetup_id,v.whatsapp_url])));setLoading(false);
   }
@@ -121,12 +125,12 @@ function Plans(){
           </div>
           <div className="plan-requests"><h4>{stage==='terminada'?'Quién se apuntó':'Solicitudes recibidas'}<span>{received.length}</span>{stage==='proxima'&&pending>0&&<em>{pending} por responder</em>}</h4>
             {received.length===0?<p className="plan-requests-empty">{stage==='proxima'?'Todavía no ha llegado ninguna solicitud.':'Nadie pidió unirse.'}</p>
-            :<ul>{received.map(r=>{const name=names[r.profile_id]||'Perfil no disponible';return <li key={r.id} className={`request-item request-item-${r.status}`}>
-              <div className="request-who"><span className="avatar">{name.slice(0,1)}</span><div><b>{name}</b><PublicProfile id={r.profile_id} label="Ver perfil deportivo"/></div><StatusPill status={r.status}/></div>
+            :<Accordion type="single" collapsible className="request-accordion"><ul>{received.map(r=>{const name=names[r.profile_id]||'Perfil no disponible';return <li key={r.id} className={`request-item request-item-${r.status}`}>
+              <AccordionItem value={r.id} className="request-accordion-item"><AccordionTrigger className="request-who request-accordion-trigger" aria-label={`Ver solicitud de ${name}`}><span className="avatar">{photos[r.profile_id]?<img src={photos[r.profile_id]} width={36} height={36} loading="lazy" alt=""/>:name.slice(0,1)}</span><span className="request-name">{name}</span><StatusPill status={r.status}/></AccordionTrigger><AccordionContent className="request-accordion-content"><PublicProfile id={r.profile_id} label="Ver perfil deportivo"/>
               <dl><div><dt>Nivel</dt><dd>{r.level}</dd></div><div><dt>Transporte</dt><dd>{transportLabel(r.transport)}</dd></div><div><dt>Contacto</dt><dd>{r.contact}</dd></div></dl>
               {p.status==='realizada'&&r.status==='aceptada'&&<div className="request-actions"><CompanionReview meetupId={p.id} profileId={r.profile_id}/></div>}
               {stage==='proxima'&&r.status==='pendiente'&&<div className="request-actions">{[true,false].map(accept=><Button key={String(accept)} size="sm" variant={accept?'default':'outline'} onClick={async()=>{const {error}=await supabase.rpc('decide_request',{request_id:r.id,accept_request:accept});if(error)toast.error('No se pudo revisar. Comprueba las plazas disponibles.');else{toast.success(accept?'Solicitud aceptada':'Solicitud rechazada');await load();}}}>{accept?<Check/>:<X/>}{accept?'Aceptar':'Rechazar'}</Button>)}</div>}
-            </li>;})}</ul>}
+            </AccordionContent></AccordionItem></li>;})}</ul></Accordion>}
           </div></PlanCard>;})}
       </section>;})}
   </>;

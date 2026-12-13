@@ -112,3 +112,11 @@
 
 - [x] Quitar el fondo blanco del organizador en las tarjetas de swipe y comprobar su legibilidad.
 - [x] Dividir fecha y hora en dos campos del mismo ancho y reducir ligeramente el texto de los campos.
+
+- [x] Detalle de planes con cristal oscuro como el calendario.
+- [x] Mejorar el contraste de los tags Pendiente y Rechazada.
+- [x] Igualar el campo Zona de salida al resto del formulario.
+- [x] Personalizar el selector de ritmo al publicar y editar.
+- [x] Igualar la tipografía de «Material recomendado» a las etiquetas del formulario.
+- [x] Ocultar «Reportar quedada» en los planes propios, conservándolo en los ajenos.
+- [x] Simplificar los perfiles recibidos en un acordeón compacto con fotos de perfil.

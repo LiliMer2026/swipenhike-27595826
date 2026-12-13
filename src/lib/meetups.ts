@@ -119,4 +119,5 @@ export const editMeetupSchema = z.object(meetupSchema.shape).omit({whatsapp_url:
  spots:z.coerce.number().int().min(0).max(50),
 }).refine(v=>v.sport!=='trekking'||v.safety.length>=10,'Añade material, hora de vuelta y plan B');
 export function canEditMeetup(meetup:Pick<Meetup,'organizer_id'>,userId:string|null|undefined){return !!userId&&meetup.organizer_id===userId;}
+export function canReportMeetup(meetup:Pick<Meetup,'organizer_id'>,userId:string|null|undefined){return !!userId&&!canEditMeetup(meetup,userId);}
 export function validEditedDate(next:string,previous:string,now=Date.now()){return new Date(next).getTime()===new Date(previous).getTime()||new Date(next).getTime()>now;}
