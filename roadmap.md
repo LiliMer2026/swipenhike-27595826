@@ -1,4 +1,9 @@
 # Swipe & Hike
+- [ ] Tarjetas de descubrimiento más grandes, visuales y editoriales.
+- [ ] Duración estimada de la ruta.
+- [ ] Enlace compartible por quedada (WhatsApp).
+- [ ] Lista de espera cuando el grupo está lleno, con un ejemplo a 0 plazas.
+- [ ] Más filtros: zona, distancia de ti, kilómetros, desnivel y duración.
 - [x] Solicitud rechazada de ejemplo; quitar rechazadas y terminadas de Mis solicitudes y terminadas de Organizo sin perder histórico ni valoraciones.
 - [x] «Mejor no» en el aviso de ritmo cierra el plan y lo descarta.
 - [x] Mis planes: una tarjeta por quedada con sus solicitudes dentro, agrupadas por próximas/terminadas, y estados aceptada/pendiente/rechazada bien diferenciados.
