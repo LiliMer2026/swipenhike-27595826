@@ -32,8 +32,8 @@ function sportLine(p:Meetup){return (p.sport==='running'?`Running · ${p.pace} m
 /** One plan = one card: everything inside it (actions, requests) belongs to that plan. */
 function PlanCard({plan,badge,stage,tone,children}:{plan:Meetup;badge:ReactNode;stage:PlanStage;tone?:string;children?:ReactNode}){
   return <article className={`plan-card plan-card-${stage}${tone?` plan-card-tone-${tone}`:''}`} aria-label={plan.title}>
-    <div className="plan-card-head"><img src={meetupImage(plan).url} width={84} height={84} loading="lazy" alt=""/>
-      <div>{typeof badge==='string'?<span className={`plan-badge plan-badge-${stage}`}>{badge}</span>:badge}<h3>{plan.title}</h3><p>{dateLabel(plan.starts_at)} · {plan.location}</p><p>{sportLine(plan)}</p></div></div>
+    <div className="plan-card-head"><div className="plan-card-cover"><img src={meetupImage(plan).url} width={640} height={360} loading="lazy" alt=""/><div className="plan-card-cover-badge">{typeof badge==='string'?<span className={`plan-badge plan-badge-${stage}`}>{badge}</span>:badge}</div></div>
+      <div className="plan-card-copy"><p className="plan-card-date">{dateLabel(plan.starts_at)}</p><h3>{plan.title}</h3><p>{plan.location}</p><p className="plan-card-sport">{sportLine(plan)}</p></div></div>
     {children}
   </article>;
 }

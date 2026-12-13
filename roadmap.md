@@ -1,3 +1,5 @@
+- [x] Afinar campos del perfil: menos voluminosos y más elegantes; aplicar acabado sobrio a Mis planes.
+- [x] Mis planes: tarjetas editoriales con fotografía amplia y mejor jerarquía.
 - [x] Perfil: campos redondeados y luminosos con tinte lima.
 - [x] Descubrir: más espacio entre stories, filtros y tarjetas.
 - [x] Mis planes: destacar y separar títulos de sección.
