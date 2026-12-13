@@ -449,3 +449,4 @@
 .community-reasons li{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;border:1px solid var(--border);font-family:var(--font-sans);font-size:var(--tag-font-size);font-weight:var(--tag-font-weight);line-height:var(--tag-line-height)}
 .community-reasons svg{width:12px;height:12px;color:var(--primary)}
 .community-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.community-who .community-photo{width:56px;height:56px;border-radius:50%;object-fit:cover;font-size:20px}

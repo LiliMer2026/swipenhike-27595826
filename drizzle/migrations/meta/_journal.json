@@ -127,6 +127,13 @@
       "when": 1797190482880,
       "tag": "0017_meetup_no_children",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797190901556,
+      "tag": "0018_profile_photos_visible_to_members",
+      "breakpoints": true
     }
   ]
 }

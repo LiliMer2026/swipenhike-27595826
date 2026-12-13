@@ -50,9 +50,12 @@ export const listCompatibleProfiles = createServerFn({ method: 'GET' }).middlewa
   .handler(async ({ context }) => {
     const { data: me } = await context.supabase.from('profiles').select('zone,pace,trek_pace').eq('id', context.userId).maybeSingle();
     if (!me) return { hasProfile: false, people: [] };
-    const { data: others, error } = await context.supabase.from('profiles').select('id,name,zone,pace,trek_pace').neq('id', context.userId).not('terms_at', 'is', null).limit(300);
+    const { data: others, error } = await context.supabase.from('profiles').select('id,name,zone,pace,trek_pace,avatar_path').neq('id', context.userId).not('terms_at', 'is', null).limit(300);
     if (error) throw new Error('No pudimos cargar los perfiles compatibles.');
-    const people = compatibleProfiles(me, others).map(({ person, reasons }) => ({ id: person.id, name: person.name, zone: person.zone, pace: Number(person.pace), trek_pace: person.trek_pace, reasons }));
+    const matches = compatibleProfiles(me, others);
+    const paths = matches.flatMap(({ person }) => person.avatar_path ? [person.avatar_path] : []);
+    const { data: signed } = paths.length ? await context.supabase.storage.from('profile-photos').createSignedUrls(paths, 3600) : { data: [] };
+    const people = matches.map(({ person, reasons }) => ({ id: person.id, name: person.name, zone: person.zone, pace: Number(person.pace), trek_pace: person.trek_pace, reasons, photo: signed?.find(item => item.path === person.avatar_path)?.signedUrl ?? '' }));
     return { hasProfile: true, people };
   });
 /** Upcoming open plans the caller may invite to (organizer or accepted), with whether this person is already invited by them. */
