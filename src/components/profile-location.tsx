@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
-import { ChevronDown, LocateFixed } from 'lucide-react';
+import { LocateFixed } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { MADRID_ZONES } from '@/lib/meetups';
 import { locationErrorMessage, suggestedProfileZone } from '@/lib/profile-location';
 
 export function ProfileLocation({ initialZone, onZoneChange }: { initialZone: string; onZoneChange: (zone: string) => void }) {
@@ -30,13 +29,13 @@ export function ProfileLocation({ initialZone, onZoneChange }: { initialZone: st
   }
   return <div className="profile-location-control">
     <label htmlFor="profile-zone">¿De qué zona de Madrid eres?</label>
-    <span className="form-select-control"><select id="profile-zone" name="zone" value={zone} aria-describedby="profile-location-privacy profile-location-status" onChange={event => {
+    <input id="profile-zone" name="zone" type="text" value={zone} maxLength={60} placeholder="Tu zona o municipio" autoComplete="address-level2" aria-describedby="profile-location-privacy profile-location-status" onChange={event => {
       request.current++;
       setLocating(false);
       setMessage('');
       setZone(event.target.value);
       onZoneChange(event.target.value);
-    }}><option value="">Sin indicar</option>{MADRID_ZONES.map(item => <option key={item} value={item}>{item}</option>)}</select><ChevronDown aria-hidden="true"/></span>
+    }}/>
     <Button type="button" variant="outline" disabled={locating} onClick={locate}><LocateFixed aria-hidden="true"/>{locating ? 'Buscando ubicación…' : 'Usar mi ubicación'}</Button>
     <p id="profile-location-privacy">Solo se guardará tu zona al guardar el perfil, nunca tu posición exacta.</p>
     <p id="profile-location-status" role="status" aria-live="polite">{message}</p>
