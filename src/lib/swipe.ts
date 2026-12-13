@@ -13,3 +13,8 @@ export function swipeGesture(dx: number, dy: number, width: number): SwipeDecisi
   if (dx <= -threshold) return 'pass';
   return null;
 }
+/** Opening the Discover cover: a clearly upward drag, sized to the screen height. */
+export function coverSwipe(dx: number, dy: number, height: number): boolean {
+  if (-dy <= Math.abs(dx) * 1.15) return false;
+  return -dy >= Math.min(120, Math.max(48, height * 0.12));
+}

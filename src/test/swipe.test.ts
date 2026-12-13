@@ -32,3 +32,15 @@ describe('Swipe móvil', () => {
     expect(swipeGesture(80, 0, 480)).toBe('join');
   });
 });
+import { coverSwipe } from '@/lib/swipe';
+describe('Portada de Descubrir', () => {
+  it('se abre al deslizar hacia arriba', () => {
+    expect(coverSwipe(0, -120, 844)).toBe(true);
+    expect(coverSwipe(10, -75, 589)).toBe(true);
+  });
+  it('no se abre con un gesto corto, hacia abajo o de lado', () => {
+    expect(coverSwipe(0, -40, 844)).toBe(false);
+    expect(coverSwipe(0, 200, 844)).toBe(false);
+    expect(coverSwipe(-150, -100, 844)).toBe(false);
+  });
+});

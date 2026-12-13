@@ -13,7 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { RitmoHeader, RitmoFooter } from "@/components/ritmo-shell";
 import { RitmoSession } from "@/components/ritmo-session";
-import { Onboarding } from "@/components/onboarding";
+import { HomeCover } from "@/components/home-cover";
 import { Toaster } from "sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -130,7 +130,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <RitmoSession><RitmoHeader /><Outlet /><RitmoFooter /><Onboarding /><Toaster richColors /></RitmoSession>
+      <RitmoSession><RitmoHeader /><Outlet /><RitmoFooter /><HomeCover /><Toaster richColors /></RitmoSession>
     </QueryClientProvider>
   );
 }

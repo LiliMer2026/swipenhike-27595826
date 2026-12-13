@@ -12,7 +12,3 @@ export function averageStars(reviews: { stars: number }[]) {
   if (!reviews.length) return null;
   return Math.round((reviews.reduce((sum, review) => sum + review.stars, 0) / reviews.length) * 10) / 10;
 }
-/** The welcome onboarding shows once, right after sign-up: signed in, no profile yet, not seen on this device. */
-export function shouldShowOnboarding(state: { ready: boolean; userId: string | null | undefined; hasProfile: boolean; seen: boolean }) {
-  return state.ready && Boolean(state.userId) && !state.hasProfile && !state.seen;
-}

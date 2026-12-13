@@ -1,5 +1,5 @@
 # Swipe & Hike
-- [x] Mini onboarding animado (cuadrícula de fotos que se cierra en la montaña) tras registrarse.
+- [x] Portada inmersiva al abrir Descubrir: deslizar hacia arriba lanza la animación (cuadrícula que se cierra en la montaña) y queda la cabecera fija. Sustituye al onboarding tras registrarse.
 - [x] Mis planes: pestañas más cerca de las listas de Próximas y Terminadas.
 - [x] Contacto de los perfiles inventados: un email inventado.
 - [x] Quitar el bloque «¿El próximo plan?» de Descubrir.

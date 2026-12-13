@@ -61,4 +61,4 @@ use the editor.
 - The database sets waiting list vs pending (`guard_request`); withdrawing uses `leave_meetup`, which promotes the oldest waiting request. Never set request status from the client.
 - Plan share page is `/quedada/$id` via `getMeetup` and the anonymous `publicClient()`; never share the private WhatsApp link.
 - Discovery card size lives in `.discovery-home .swipe-deck` (page scrolls; `touch-action: pan-y`).
-- Welcome onboarding (`src/components/onboarding.tsx`, root shell) is gated by `shouldShowOnboarding` and the session `ready` flag; seen mark per user in device storage (no profile row yet); CSS-only intro, skippable.
+- Discover cover (`src/components/home-cover.tsx`, root shell, path `/` only) is server-rendered so the app never flashes first; it shows once per app load, its swipe-up rule is `coverSwipe` in `src/lib/swipe.ts`, the animation is CSS-only and skippable, and the header is sticky so the cover can fold into it.
