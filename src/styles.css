@@ -200,7 +200,7 @@
 .plan-card-head img{width:84px;height:84px;object-fit:cover;border-radius:10px;display:block}
 .plan-card-terminada .plan-card-head img,.plan-card-cancelada .plan-card-head img{filter:grayscale(1);opacity:.75}
 .plan-card-head h3{font-size:17px;line-height:1.25;margin:6px 0 4px}
-.plan-card-head p{font-size:12px;color:var(--muted-foreground);margin:2px 0}
+.plan-card-head p{font-size:12px;color:var(--photo);margin:2px 0}
 .plan-badge,.request-pill{display:inline-block;font-size:10px;padding:4px 9px;border-radius:20px;white-space:nowrap}
 .plan-badge-proxima{background:var(--primary);color:var(--primary-foreground)}
 .plan-badge-terminada{background:var(--secondary);color:var(--foreground)}
@@ -460,3 +460,13 @@
 .community-reasons svg{width:12px;height:12px;color:var(--primary)}
 .community-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .community-who .community-photo{width:56px;height:56px;border-radius:50%;object-fit:cover;font-size:20px}
+
+/* Colored My plans cards and locally scoped frosted calendar. */
+:root{--plan-surface:oklch(.34 .045 135);--plan-surface-deep:oklch(.27 .035 135);--plan-surface-border:oklch(.68 .065 130 / .45);--calendar-glass:oklch(.7 .035 130 / .18);--calendar-glass-border:oklch(.98 .005 95 / .28);--calendar-glass-highlight:oklch(.98 .005 95 / .14);--calendar-glass-shadow:0 14px 38px oklch(from var(--overlay) l c h / .18),inset 0 1px 0 var(--calendar-glass-highlight);--calendar-glow:oklch(.7 .09 130 / .16)}
+.plan-card{background:linear-gradient(135deg,var(--plan-surface),var(--plan-surface-deep));border-color:var(--plan-surface-border)}
+.plan-card-foot p,.plan-spots{color:var(--photo)}
+.plan-requests{background:color-mix(in oklch,var(--plan-surface-deep) 72%,transparent)}
+.plans-calendar{background:radial-gradient(ellipse at 0% 0%,var(--calendar-glow),transparent 70%),linear-gradient(135deg,var(--calendar-glass-highlight),transparent 65%),var(--calendar-glass);border-color:var(--calendar-glass-border);border-radius:24px;backdrop-filter:blur(24px) saturate(145%);box-shadow:var(--calendar-glass-shadow);color:var(--photo)}
+.plans-calendar-head button{background:var(--calendar-glass-highlight);border-color:var(--calendar-glass-border);color:var(--photo);box-shadow:inset 0 1px 0 var(--calendar-glass-highlight)}
+.plans-calendar .plans-weekday,.plans-calendar .plans-day,.plans-calendar .plans-day-list span,.plans-calendar .plans-calendar-note{color:var(--photo)}
+.plans-calendar .plans-day.is-today{background:var(--calendar-glass-highlight);outline-color:var(--calendar-glass-border)}

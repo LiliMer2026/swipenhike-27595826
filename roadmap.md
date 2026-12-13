@@ -1,3 +1,5 @@
+- [x] Mis planes: textos de tarjetas en blanco y superficies con color oliva.
+- [x] Calendario de Mis planes: efecto cristal translúcido estilo iOS y comprobación móvil/ordenador.
 - [x] Recuperar el aspecto anterior a crema y oliva, sin cambiar funciones.
 - [x] Enlace de Wikiloc junto a la vista previa del mapa en el detalle y la página compartida (Wikiloc bloquea la carga en el entorno de comprobación).
 - [x] Añadir el enlace enviado a «Un respiro en La Pedriza», identificado como mapa de zona.
