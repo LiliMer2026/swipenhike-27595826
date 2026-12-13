@@ -2,6 +2,7 @@ import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { nameSearchPattern } from './invitations';
+import { compatibleProfiles } from './community';
 
 export const searchInvitees = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth])
   .inputValidator(z.object({ meetupId: z.uuid(), text: z.string().trim().min(2).max(60) }))
@@ -44,4 +45,28 @@ export const respondInvitation = createServerFn({ method: 'POST' }).middleware([
     const { data: done, error } = await context.supabase.rpc('respond_invitation', { p_invitation: data.id, p_accept: data.accept });
     if (error || !done) throw new Error('No pudimos responder a la invitación.');
     return true;
+  });
+export const listCompatibleProfiles = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data: me } = await context.supabase.from('profiles').select('zone,pace,trek_pace').eq('id', context.userId).maybeSingle();
+    if (!me) return { hasProfile: false, people: [] };
+    const { data: others, error } = await context.supabase.from('profiles').select('id,name,zone,pace,trek_pace').neq('id', context.userId).not('terms_at', 'is', null).limit(300);
+    if (error) throw new Error('No pudimos cargar los perfiles compatibles.');
+    const people = compatibleProfiles(me, others).map(({ person, reasons }) => ({ id: person.id, name: person.name, zone: person.zone, pace: Number(person.pace), trek_pace: person.trek_pace, reasons }));
+    return { hasProfile: true, people };
+  });
+/** Upcoming open plans the caller may invite to (organizer or accepted), with whether this person is already invited by them. */
+export const listInvitablePlans = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth])
+  .inputValidator(z.object({ inviteeId: z.uuid() }))
+  .handler(async ({ data, context }) => {
+    const { data: requests } = await context.supabase.from('requests').select('meetup_id').eq('profile_id', context.userId).eq('status', 'aceptada').limit(200);
+    const joined = (requests ?? []).map(row => row.meetup_id);
+    const base = context.supabase.from('meetups').select('id,title,starts_at,location,sport').eq('status', 'activa').gt('starts_at', new Date().toISOString()).order('starts_at').limit(40);
+    const [{ data: plans, error }, sent] = await Promise.all([
+      joined.length ? base.or(`organizer_id.eq.${context.userId},id.in.(${joined.join(',')})`) : base.eq('organizer_id', context.userId),
+      context.supabase.from('invitations').select('meetup_id').eq('inviter_id', context.userId).eq('invitee_id', data.inviteeId),
+    ]);
+    if (error) throw new Error('No pudimos cargar tus quedadas.');
+    const invited = new Set((sent.data ?? []).map(row => row.meetup_id));
+    return plans.map(plan => ({ ...plan, invited: invited.has(plan.id) }));
   });

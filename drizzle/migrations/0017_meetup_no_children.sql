@@ -1,0 +1,1 @@
+ALTER TABLE public.meetups ADD COLUMN no_children boolean NOT NULL DEFAULT false;

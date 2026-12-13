@@ -77,10 +77,14 @@
 - [x] Invitaciones: cualquier persona apuntada (organiza o aceptada) invita a otra; la invitada acepta (envía solicitud) o rechaza desde la pestaña Invitaciones.
 - [x] Alinear «Ver detalle» y «Retirar solicitud» en una fila bajo el texto descriptivo de cada solicitud.
 - [x] Alinear «¿Qué tal la quedada?» y «Eliminar de mi lista» en una misma fila.
-- [ ] Vista previa del mapa de Wikiloc al añadir el enlace de la ruta en quedadas de trekking (publicar, editar y detalle).
+- [x] Vista previa del mapa de Wikiloc al añadir el enlace de la ruta en quedadas de trekking (publicar, editar y detalle).
 - [x] Hacer más legible el botón «Ver plan» de la tarjeta de swipe.
 - [x] Hacer más legibles los textos de la tarjeta de rutas en Descubrir.
-- [ ] Tarjetas de Descubrir: mostrar cuánta gente hay apuntada y la temperatura estimada.
-- [ ] Tags de material sugerido al publicar/editar (base de la futura lista de checks para quien se apunte).
-- [ ] Zona de salida al publicar/editar: campo con autocompletado en lugar de selector.
-- [ ] Padding y flecha de los selectores del formulario de publicar/editar.
+- [x] Tarjetas de Descubrir: mostrar cuánta gente hay apuntada y la temperatura estimada.
+- [x] Tags de material sugerido al publicar/editar (base de la futura lista de checks para quien se apunte).
+- [x] Zona de salida al publicar/editar: campo con autocompletado en lugar de selector.
+- [x] Padding y flecha de los selectores del formulario de publicar/editar.
+- [x] Campo opcional «Terreno» al publicar/editar.
+- [x] Casilla «No se admiten niños» al publicar/editar, visible en la quedada.
+- [x] Mis planes en ordenador: tarjetas en grid de dos columnas, menos alargadas.
+- [x] Renombrar pestaña «Álbumes» a «Comunidad»: sección de perfiles compatibles con invitación a tus rutas; álbumes orientados a «fotos con tu comunidad».

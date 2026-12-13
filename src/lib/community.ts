@@ -1,0 +1,17 @@
+import { TREK_PACES } from './meetups';
+export type PaceProfile = { zone: string; pace: number; trek_pace: string };
+/** Why two people fit: same zone, running pace under 1 min/km apart, same trekking level. Mirrors the pace-warning thresholds. */
+export function compatibility(me: PaceProfile, other: PaceProfile) {
+  const reasons: string[] = [];
+  if (Math.abs(Number(me.pace) - Number(other.pace)) < 1) reasons.push('Ritmo de running parecido');
+  const levels: string[] = TREK_PACES.map(level => level.value);
+  if (levels.includes(me.trek_pace) && me.trek_pace === other.trek_pace) reasons.push('Mismo nivel de trekking');
+  const paceMatch = reasons.length > 0;
+  if (me.zone.trim() && me.zone.trim().toLowerCase() === other.zone.trim().toLowerCase()) reasons.push('Misma zona');
+  return { compatible: paceMatch, score: reasons.length, reasons };
+}
+/** Compatible people first by how much they share, then by name. */
+export function compatibleProfiles<T extends PaceProfile & { name: string }>(me: PaceProfile, others: T[], limit = 12) {
+  return others.map(person => ({ person, ...compatibility(me, person) })).filter(item => item.compatible)
+    .sort((a, b) => b.score - a.score || a.person.name.localeCompare(b.person.name, 'es')).slice(0, limit);
+}

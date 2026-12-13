@@ -70,3 +70,4 @@ use the editor.
 - Finish swipe exits on transform completion, preserving release position; use keyed front cards and inert full-card previews for a seamless handoff.
 
 - Use `EditMeetup`/`editMeetup` with shared validation, ownership and free-place concurrency checks; keep card actions in one row with a secondary menu.
+- Invitations: `invitations` table, `can_invite_to_meetup`/`respond_invitation`, rules in `src/lib/invitations.ts`; accepting opens the normal join request. Community fit lives in `src/lib/community.ts`; Wikiloc/forecast parsing in `wikiloc.ts`/`weather.ts`.

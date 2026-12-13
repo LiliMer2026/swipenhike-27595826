@@ -217,6 +217,7 @@ export type Database = {
           lat: number | null
           lng: number | null
           location: string
+          no_children: boolean
           organizer_archived_at: string | null
           organizer_id: string | null
           organizer_name: string
@@ -249,6 +250,7 @@ export type Database = {
           lat?: number | null
           lng?: number | null
           location: string
+          no_children?: boolean
           organizer_archived_at?: string | null
           organizer_id?: string | null
           organizer_name?: string
@@ -280,6 +282,7 @@ export type Database = {
           lat?: number | null
           lng?: number | null
           location?: string
+          no_children?: boolean
           organizer_archived_at?: string | null
           organizer_id?: string | null
           organizer_name?: string
