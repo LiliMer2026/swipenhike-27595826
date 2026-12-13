@@ -367,3 +367,21 @@
 .page-content .profile-summary{flex-direction:column;align-items:center;text-align:center}
 .page-content .profile-summary .profile-zone{justify-content:center}
 .profile-location-control{display:flex;flex-direction:column;gap:8px;min-width:0}.profile-location-control>button{align-self:flex-start}.profile-location-control>p{margin:0;font-size:12px;line-height:1.5;color:var(--muted-foreground)}.profile-location-control>p:empty{display:none}
+.discovery-home .expanded-filters .filter-day{grid-column:1/-1}
+.filter-day-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filter-day-row .filter-day-trigger{width:auto;flex:1 1 150px;max-width:240px;border-radius:12px;padding:0 14px}
+.filter-day-tags{display:flex;gap:8px}
+.discovery-home .filter-day-tags button{height:44px;padding:0 16px;border-radius:999px;font-family:var(--font-sans);font-size:var(--tag-font-size);font-weight:var(--tag-font-weight);line-height:var(--tag-line-height)}
+.filter-day-row .filter-clear{width:36px;height:36px;border-radius:50%;color:var(--muted-foreground)}
+.filter-day-row .filter-clear svg{width:15px;height:15px}
+.filter-place-field{position:relative;display:flex;align-items:center}
+.filter-place-field>svg{position:absolute;left:14px;width:16px;height:16px;color:var(--primary);pointer-events:none}
+.filter-place-field>input{width:100%;height:44px;padding:0 40px 0 38px;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:12px;font-size:12px;outline:none}
+.filter-place-field>input::placeholder{color:var(--muted-foreground)}
+.filter-place-field>input:focus-visible{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.filter-place-clear{position:absolute;right:6px;width:32px;height:32px;display:grid;place-items:center;background:none;border:0;border-radius:50%;color:var(--muted-foreground)}
+.filter-place-clear svg{width:14px;height:14px}
+.filter-place-list{position:absolute;z-index:30;top:calc(100% + 6px);left:0;right:0;margin:0;padding:6px;list-style:none;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-deck);max-height:260px;overflow:auto}
+.filter-place-list li{padding:12px;font-size:12px;border-radius:8px;cursor:pointer}
+.filter-place-list li:hover,.filter-place-list li[aria-selected=true]{background:var(--accent);color:var(--accent-foreground)}
+@media(max-width:760px){.discovery-home .expanded-filters .filter-place{grid-column:1/-1}}

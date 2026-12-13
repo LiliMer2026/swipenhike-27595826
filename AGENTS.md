@@ -41,7 +41,7 @@ use the editor.
 - Limit public reviews to participants of completed meetups and keep feedback and reports private with RLS.
 - Keep profile action eligibility in `src/lib/profile-actions.ts`; navigate only after the profile mutation and session refresh succeed to avoid leaving failed saves.
 
-- Use the shared Shadcn Calendar and app-styled time popover in `src/components/plan-datetime.tsx`; serialize to the existing local datetime field so publication validation stays unchanged.
+- Use the shared Shadcn Calendar and time popover in `src/components/plan-datetime.tsx`; serialize to the existing local datetime field so validation stays unchanged.
 
 - Keep meetup image keys, per-sport publish templates (`templateImages`) and URL resolution (`meetupImage`) in `src/lib/meetup-images.ts` so every view shows the same cover.
 - Organizer-uploaded covers live in the private `meetup-images` bucket (public buckets are blocked) under the user's folder, stored as `meetups.image_path` and served by `/api/public/meetup-image/$id`, which reads as an anonymous visitor so only publicly visible plans resolve.
@@ -57,7 +57,7 @@ use the editor.
 - Group My plans with `planStage` from `src/lib/plan-calendar.ts` and render each plan as one `PlanCard` holding its requests, so ownership stays visible.
 - Remove requests from the sender's list via authenticated `removeRequest` and `dismiss_request` (`dismissed_at`), never physical deletion, so organizer attendance and review eligibility are preserved; allow rejected or past/cancelled plans only.
 - Remove finished/cancelled organized plans only from the organizer’s list with `archiveMeetup` and `archive_my_meetup` (`organizer_archived_at`), preserving participant lists and history.
-- Keep filter bands, `durationLabel` and waiting-list rules in `src/lib/meetups.ts`, distance math in `src/lib/geo.ts`; the viewer's position stays in component state only.
+- Keep filter rules (bands, `matchesPlace`, `paceLevel`, waiting list) in `src/lib/meetups.ts`, day math in `plan-calendar.ts`, distance in `src/lib/geo.ts`; position stays in component state. Trek pace keeps stored values, labels only change.
 - The database sets waiting list vs pending (`guard_request`); withdrawing uses `leave_meetup`, which promotes the oldest waiting request. Never set request status from the client.
 - Plan share page is `/quedada/$id` via `getMeetup` and the anonymous `publicClient()`; never share the private WhatsApp link.
 - Discovery card size lives in `.discovery-home .swipe-deck` (page scrolls; `touch-action: pan-y`).

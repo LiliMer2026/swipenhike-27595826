@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { MEETUP_IMAGE_KEYS } from './meetup-images';
 import { distanceKm, meetupPoint, type Point } from './geo';
+import { matchesDay } from './plan-calendar';
 import type { Database } from '@/integrations/supabase/types';
 export type Meetup = Database['public']['Tables']['meetups']['Row'];
 export const filtersSchema = z.object({ sport: z.enum(['todos','trekking','running']).default('todos'), women: z.boolean().default(false), day: z.string().default('todos'), pace: z.string().default('todos'), location: z.string().optional(), zone: z.string().default('todos').catch('todos'), near: z.string().default('todos').catch('todos'), km: z.string().default('todos').catch('todos'), climb: z.string().default('todos').catch('todos'), time: z.string().default('todos').catch('todos') });
@@ -26,7 +27,28 @@ function isNear(m: Meetup, near: string | undefined, position: Point | null | un
   const point = meetupPoint(m);
   return point !== null && distanceKm(position, point) <= limit;
 }
-export function filterMeetups(items:Meetup[], filters:MeetupFilters, position?: Point | null) { return items.filter(m=>!m.hidden&&m.status==='activa'&&(filters.sport==='todos'||m.sport===filters.sport)&&(!filters.women||m.women_only)&&(!filters.location||m.location===filters.location)&&(!filters.zone||filters.zone==='todos'||m.zone===filters.zone)&&(filters.day==='todos'||m.starts_at.slice(0,10)===filters.day)&&(filters.pace==='todos'||m.sport==='trekking'||(filters.pace==='tranquilo'?m.pace>=6:m.pace<6))&&inRange('km',filters.km,Number(m.distance))&&inRange('climb',filters.climb,m.elevation)&&inRange('time',filters.time,m.duration_min)&&isNear(m,filters.near,position)).sort((a,b)=>a.starts_at.localeCompare(b.starts_at)); }
+/** Shared level names. Trekking stores lento/moderado/rapido; running is banded by min/km (6:30 or slower, 5:30 to 6:30, faster). */
+export const PACE_LEVELS = [{ value: 'iniciacion', label: 'Iniciación' }, { value: 'intermedio', label: 'Intermedio' }, { value: 'avanzado', label: 'Avanzado' }] as const;
+export type PaceLevel = typeof PACE_LEVELS[number]['value'];
+export function paceLevel(m: Pick<Meetup, 'sport' | 'pace' | 'trek_pace'>): PaceLevel | null {
+  if (m.sport === 'running') { const pace = Number(m.pace); return pace >= 6.5 ? 'iniciacion' : pace >= 5.5 ? 'intermedio' : 'avanzado'; }
+  return m.trek_pace === 'lento' ? 'iniciacion' : m.trek_pace === 'moderado' ? 'intermedio' : m.trek_pace === 'rapido' ? 'avanzado' : null;
+}
+function plain(value: string) { return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
+/** Free-text start filter: matches the zone or the meeting point, ignoring accents and case. */
+export function matchesPlace(m: Pick<Meetup, 'location' | 'zone'>, text: string | undefined) {
+  const wanted = plain(text ?? '');
+  return !wanted || plain(m.location).includes(wanted) || plain(m.zone ?? '').includes(wanted);
+}
+/** Autocomplete options: zones first, then the meeting points of the visible plans. */
+export function placeSuggestions(items: Pick<Meetup, 'location' | 'zone'>[], text: string, limit = 6) {
+  const zones = [...new Set(items.map(item => item.zone).filter((zone): zone is string => Boolean(zone)))].sort((a, b) => a.localeCompare(b, 'es'));
+  const points = [...new Set(items.map(item => item.location))].filter(point => !zones.includes(point)).sort((a, b) => a.localeCompare(b, 'es'));
+  const wanted = plain(text);
+  return [...zones, ...points].filter(option => !wanted || plain(option).includes(wanted)).slice(0, limit);
+}
+function matchesPace(m: Meetup, pace: string) { return !PACE_LEVELS.some(level => level.value === pace) || paceLevel(m) === pace; }
+export function filterMeetups(items:Meetup[], filters:MeetupFilters, position?: Point | null, now: number = Date.now()) { return items.filter(m=>!m.hidden&&m.status==='activa'&&(filters.sport==='todos'||m.sport===filters.sport)&&(!filters.women||m.women_only)&&matchesPlace(m,filters.location)&&(!filters.zone||filters.zone==='todos'||m.zone===filters.zone)&&matchesDay(m.starts_at,filters.day,now)&&matchesPace(m,filters.pace)&&inRange('km',filters.km,Number(m.distance))&&inRange('climb',filters.climb,m.elevation)&&inRange('time',filters.time,m.duration_min)&&isNear(m,filters.near,position)).sort((a,b)=>a.starts_at.localeCompare(b.starts_at)); }
 /** "3 h 30 min", "45 min"; empty when the plan has no estimate. */
 export function durationLabel(minutes: number | null | undefined) {
   if (!minutes || minutes <= 0) return '';
@@ -41,7 +63,8 @@ export function shareText(meetup: Pick<Meetup, 'title' | 'starts_at' | 'location
 export function dateLabel(value:string) { return new Intl.DateTimeFormat('es-ES',{weekday:'short',day:'numeric',month:'short',timeZone:'Europe/Madrid'}).format(new Date(value)); }
 export function timeLabel(value:string) { return new Intl.DateTimeFormat('es-ES',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Madrid'}).format(new Date(value)); }
 
-export const TREK_PACES = [{ value: 'lento', label: 'Lento' }, { value: 'moderado', label: 'Moderado' }, { value: 'rapido', label: 'Rápido' }] as const;
+/** Stored values stay lento/moderado/rapido; people see Iniciación, Intermedio and Avanzado. */
+export const TREK_PACES = [{ value: 'lento', label: 'Iniciación' }, { value: 'moderado', label: 'Intermedio' }, { value: 'rapido', label: 'Avanzado' }] as const;
 export const MADRID_ZONES = ['Centro', 'Norte', 'Sur', 'Este', 'Oeste', 'Sierra Norte', 'Sierra de Guadarrama', 'Fuera de Madrid'] as const;
 export function trekPaceLabel(value: string | null | undefined) { return TREK_PACES.find(pace => pace.value === value)?.label ?? ''; }
 /** Warns when a plan is far from the person's own pace: 1 min/km or more in running, two levels apart in trekking. */

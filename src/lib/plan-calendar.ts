@@ -1,5 +1,5 @@
 /** Calendar day (yyyy-mm-dd) of a plan in Madrid time. */
-export function madridDay(value: string | Date) {
+export function madridDay(value: string | number | Date) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(value));
 }
 /** Monday-first cells of a month; null pads the days before the 1st. `month` is 1-12. */
@@ -20,4 +20,22 @@ export type PlanStage = 'proxima' | 'terminada' | 'cancelada';
 export function planStage(plan: { status: string; starts_at: string }, now: number): PlanStage {
   if (plan.status === 'cancelada') return 'cancelada';
   return plan.status === 'realizada' || new Date(plan.starts_at).getTime() <= now ? 'terminada' : 'proxima';
+}
+
+/** Saturday and Sunday (yyyy-mm-dd, Madrid) of the current weekend; on Sunday only that day is still ahead. */
+export function weekendDays(now: number | Date = Date.now()) {
+  const today = madridDay(now);
+  const base = new Date(`${today}T12:00:00Z`);
+  const weekday = base.getUTCDay();
+  const shift = (days: number) => new Date(base.getTime() + days * 86400000).toISOString().slice(0, 10);
+  if (weekday === 0) return [today];
+  return [shift(6 - weekday), shift(7 - weekday)];
+}
+/** Day filter: 'todos', 'hoy', 'finde' or one yyyy-mm-dd day, always compared in Madrid time. */
+export function matchesDay(startsAt: string, day: string, now: number | Date = Date.now()) {
+  if (day === 'todos') return true;
+  const planDay = madridDay(startsAt);
+  if (day === 'hoy') return planDay === madridDay(now);
+  if (day === 'finde') return weekendDays(now).includes(planDay);
+  return planDay === day;
 }
