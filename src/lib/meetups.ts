@@ -35,5 +35,5 @@ export function ownStories<T extends { id: string; organizer_id: string | null; 
   return plans.filter(plan => plan.status !== 'cancelada' && (plan.organizer_id === userId || joined.has(plan.id)));
 }
 
-/** Only a rejected request can be removed by the person who sent it; pending and accepted ones stay. */
-export function canRemoveRequest(status: string) { return status === 'rechazada'; }
+/** A rejected request or one for a past/cancelled plan can be removed from the sender's list. */
+export function canRemoveRequest(status: string, stage: 'proxima' | 'terminada' | 'cancelada' = 'proxima') { return status === 'rechazada' || stage === 'terminada' || stage === 'cancelada'; }

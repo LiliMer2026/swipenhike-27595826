@@ -16,9 +16,16 @@ describe('album stories', () => {
 });
 
 describe('eliminar solicitudes', () => {
-  it('solo se pueden eliminar las rechazadas', () => {
+  it('de las próximas solo se pueden eliminar las rechazadas', () => {
     expect(canRemoveRequest('rechazada')).toBe(true);
     expect(canRemoveRequest('pendiente')).toBe(false);
     expect(canRemoveRequest('aceptada')).toBe(false);
   });
+});
+
+it('las solicitudes de quedadas terminadas o canceladas se pueden quitar de la lista, sea cual sea su estado', () => {
+  for (const status of ['aceptada', 'pendiente', 'rechazada']) {
+    expect(canRemoveRequest(status, 'terminada')).toBe(true);
+    expect(canRemoveRequest(status, 'cancelada')).toBe(true);
+  }
 });

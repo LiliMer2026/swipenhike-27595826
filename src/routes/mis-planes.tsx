@@ -49,7 +49,7 @@ function Plans(){
   const now=Date.now();
   const allOwned=plans.filter(p=>p.organizer_id===user.id);
   const owned=allOwned.filter(p=>sport==='todos'||p.sport===sport);
-  const mine=requests.filter(r=>r.profile_id===user.id);
+  const mine=requests.filter(r=>r.profile_id===user.id&&!r.dismissed_at);
   const going=new Set(mine.filter(r=>r.status==='pendiente'||r.status==='aceptada').map(r=>r.meetup_id));
   const upcoming=upcomingPlans(plans.filter(p=>p.organizer_id===user.id||going.has(p.id)));
   const update=async(id:string,status:string)=>{const {error}=await supabase.from('meetups').update({status}).eq('id',id);if(error)toast.error('No se pudo actualizar');else await load();};
@@ -63,7 +63,7 @@ function Plans(){
           <div className="plan-card-foot"><p>{r.status==='pendiente'?(stage==='proxima'?'Quien organiza todavía no ha respondido a tu solicitud.':'Tu solicitud se quedó sin respuesta.'):r.status==='aceptada'?(stage==='proxima'?'Tienes plaza en esta quedada.':stage==='terminada'?'Fuiste a esta quedada.':'La quedada se canceló.'):'Quien organiza no aceptó tu solicitud.'}</p>
             {stage==='proxima'&&r.status==='aceptada'&&links[p.id]&&<Button asChild size="sm"><a href={links[p.id]} target="_blank" rel="noreferrer">Abrir grupo de WhatsApp <ArrowUpRight/></a></Button>}
             {p.status==='realizada'&&r.status==='aceptada'&&<Feedback requestId={r.id} meetupId={p.id} organizerId={p.organizer_id}/>}
-            {canRemoveRequest(r.status)&&<Button size="sm" variant="outline" disabled={removing.isPending} onClick={()=>{if(window.confirm('¿Eliminar esta solicitud rechazada de tu lista?'))removing.mutate({data:{id:r.id}});}}><Trash2/>Eliminar solicitud</Button>}
+            {canRemoveRequest(r.status,stage)&&<Button size="sm" variant="outline" disabled={removing.isPending} onClick={()=>{if(window.confirm('¿Quitar esta quedada de tu lista? Se conservarán el histórico y las valoraciones.'))removing.mutate({data:{id:r.id}});}}><Trash2/>{stage==='proxima'?'Eliminar solicitud':'Eliminar de mi lista'}</Button>}
           </div></PlanCard>)}
       </section>;});
   const organizeTab=<>

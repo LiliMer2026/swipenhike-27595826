@@ -25,6 +25,6 @@ export const saveProfilePhoto=createServerFn({method:'POST'}).middleware([requir
  if(error||!profile)throw new Error('Guarda primero tu perfil');return true;
 });
 export const removeRequest=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({id:z.uuid()})).handler(async({data,context})=>{
- const {data:rows,error}=await context.supabase.from('requests').delete().eq('id',data.id).eq('profile_id',context.userId).eq('status','rechazada').select('id');
- if(error||!rows?.length)throw new Error('Solo puedes eliminar tus solicitudes rechazadas.');return true;
+ const {error}=await context.supabase.rpc('dismiss_request',{request_id:data.id});
+ if(error)throw new Error('Solo puedes eliminar solicitudes rechazadas o de quedadas terminadas o canceladas.');return true;
 });

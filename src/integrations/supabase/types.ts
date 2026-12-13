@@ -272,6 +272,7 @@ export type Database = {
         Row: {
           contact: string
           created_at: string
+          dismissed_at: string | null
           id: string
           level: string
           meetup_id: string
@@ -284,6 +285,7 @@ export type Database = {
         Insert: {
           contact: string
           created_at?: string
+          dismissed_at?: string | null
           id?: string
           level: string
           meetup_id: string
@@ -295,6 +297,7 @@ export type Database = {
         Update: {
           contact?: string
           created_at?: string
+          dismissed_at?: string | null
           id?: string
           level?: string
           meetup_id?: string
@@ -503,6 +506,7 @@ export type Database = {
         Args: { accept_request: boolean; request_id: string }
         Returns: undefined
       }
+      dismiss_request: { Args: { request_id: string }; Returns: undefined }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       moderate_meetup: {
         Args: { hide: boolean; meetup_id: string }
