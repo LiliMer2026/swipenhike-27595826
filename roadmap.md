@@ -1,4 +1,7 @@
 # Swipe & Hike
+- [x] Calendario y selector de hora personalizados en Publicar; selección y conservación verificadas en móvil.
+- [x] Borrar cuenta solo aparece con el perfil creado y una sesión activa.
+- [x] Guardar el perfil lleva a Descubrir; persistencia y navegación verificadas con una cuenta temporal.
 - [x] Tarjeta ampliada en móvil, con controles integrados y sin solapamiento con la navegación inferior.
 - [x] Stories con imagen, información del plan y trazado ilustrativo diferentes.
 - [x] Tarjetas verticales; swipe táctil, cancelación, deshacer y controles verificados en móvil.

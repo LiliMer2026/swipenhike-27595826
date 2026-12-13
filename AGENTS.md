@@ -39,3 +39,6 @@ use the editor.
 - Use flat route filenames and semantic styles in the global design system to keep navigation and presentation consistent.
 - Store administrator roles outside profiles and block status in a protected moderation table to prevent self-escalation.
 - Limit public reviews to participants of completed meetups and keep feedback and reports private with RLS.
+- Keep profile action eligibility in `src/lib/profile-actions.ts`; navigate only after the profile mutation and session refresh succeed to avoid leaving failed saves.
+
+- Use the shared Shadcn Calendar and app-styled time popover in `src/components/plan-datetime.tsx`; serialize to the existing local datetime field so publication validation stays unchanged.
