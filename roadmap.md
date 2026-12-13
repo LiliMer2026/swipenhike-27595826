@@ -88,3 +88,4 @@
 - [x] Casilla «No se admiten niños» al publicar/editar, visible en la quedada.
 - [x] Mis planes en ordenador: tarjetas en grid de dos columnas, menos alargadas.
 - [x] Renombrar pestaña «Álbumes» a «Comunidad»: sección de perfiles compatibles con invitación a tus rutas; álbumes orientados a «fotos con tu comunidad».
+- [ ] Mostrar la foto de perfil en los perfiles compatibles de Comunidad.
