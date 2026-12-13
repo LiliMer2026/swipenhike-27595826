@@ -69,5 +69,5 @@ use the editor.
 
 - Finish swipe exits on transform completion, preserving release position; use keyed front cards and inert full-card previews for a seamless handoff.
 
-- Use `EditMeetup`/`editMeetup` with shared validation, ownership and free-place concurrency checks; keep card actions in one row with a secondary menu.
+- Use `EditMeetup`/`editMeetup` with shared validation, ownership, completed-plan guard and free-place concurrency checks; keep actions in one row.
 - Invitation rules: `src/lib/invitations.ts` + `can_invite_to_meetup`; community fit: `src/lib/community.ts`.

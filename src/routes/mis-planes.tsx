@@ -114,15 +114,14 @@ function Plans(){
             <p className="plan-spots">{stage==='proxima'?`${p.spots===0?'Grupo completo':`${p.spots} ${p.spots===1?'plaza libre':'plazas libres'}`}${waiting?` · ${waiting} en lista de espera`:''}${p.car_spots>0?` · coche: ${p.car_spots}`:''}`:stage==='cancelada'?'Quedada cancelada':p.status==='realizada'?'Quedada realizada':'Ya pasó la fecha'}</p>
             <div className="plan-management-actions" role="group" aria-label="Acciones de la quedada">
               {stage!=='terminada'&&<Button size="sm" variant="outline" className="plan-detail-button" onClick={()=>setDetail(p)}><Eye/>Ver detalle</Button>}
-              <Button size="sm" variant="outline" onClick={()=>setEditing(p)}><Pencil/>Editar</Button>
+              {stage==='terminada'?<PlanMemories meetup={p}/>:<Button size="sm" variant="outline" onClick={()=>setEditing(p)}><Pencil/>Editar</Button>}
               <DropdownMenu><DropdownMenuTrigger asChild><Button size="icon" variant="outline" aria-label="Más opciones"><Ellipsis/></Button></DropdownMenuTrigger><DropdownMenuContent align="end">
                 {stage==='proxima'&&<>{canInvite(p,user.id,undefined,now)&&<DropdownMenuItem onSelect={()=>setInviting(p)}><UserPlus/>Invitar a alguien</DropdownMenuItem>}<DropdownMenuItem onSelect={()=>void copyMeetupLink(p.id)}><Link2/>Copiar enlace</DropdownMenuItem><DropdownMenuItem onSelect={()=>void update(p.id,p.status==='cerrada'?'activa':'cerrada')}>{p.status==='cerrada'?'Reabrir inscripciones':'Cerrar inscripciones'}</DropdownMenuItem><DropdownMenuItem onSelect={()=>{if(window.confirm('¿Cancelar esta quedada?'))void update(p.id,'cancelada');}}>Cancelar quedada</DropdownMenuItem></>}
                 {stage==='terminada'&&p.status!=='realizada'&&<DropdownMenuItem onSelect={()=>void update(p.id,'realizada')}>Marcar realizada</DropdownMenuItem>}
                 {stage!=='proxima'&&<DropdownMenuItem disabled={archiving.isPending} onSelect={()=>{if(window.confirm('¿Quitar esta quedada de tu lista? Se conservarán el histórico y las valoraciones.'))archiving.mutate({data:{id:p.id}});}}><Trash2/>Eliminar de mi lista</DropdownMenuItem>}
               </DropdownMenuContent></DropdownMenu>
             </div>
-            {p.status==='realizada'&&<PlanMemories meetup={p}/>}
-          </div>
+                      </div>
           <div className="plan-requests"><h4>{stage==='terminada'?'Quién se apuntó':'Solicitudes recibidas'}<span>{received.length}</span>{stage==='proxima'&&pending>0&&<em>{pending} por responder</em>}</h4>
             {received.length===0?<p className="plan-requests-empty">{stage==='proxima'?'Todavía no ha llegado ninguna solicitud.':'Nadie pidió unirse.'}</p>
             :<Accordion type="single" collapsible className="request-accordion"><ul>{received.map(r=>{const name=names[r.profile_id]||'Perfil no disponible';return <li key={r.id} className={`request-item request-item-${r.status}`}>

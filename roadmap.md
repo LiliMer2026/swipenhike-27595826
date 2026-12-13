@@ -120,3 +120,6 @@
 - [x] Igualar la tipografía de «Material recomendado» a las etiquetas del formulario.
 - [x] Ocultar «Reportar quedada» en los planes propios, conservándolo en los ajenos.
 - [x] Simplificar los perfiles recibidos en un acordeón compacto con fotos de perfil.
+
+- [x] Permitir fotos de la galería móvil con preparación automática de tamaño y formato.
+- [x] Sustituir Editar por Fotos y stories en los planes terminados y bloquear su edición.

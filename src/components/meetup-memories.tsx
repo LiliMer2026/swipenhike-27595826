@@ -5,7 +5,7 @@ import { Images, Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { listMemories, addMemory, makeMemoryStory, removeMemory } from '@/lib/meetup-memories.functions';
-import { profilePhotoError } from '@/lib/profile-photos';
+import { galleryPhotoError,prepareGalleryPhoto,GALLERY_PHOTO_ACCEPT } from '@/lib/photo-upload';
 import type { Meetup } from '@/lib/meetups';
 import { useRitmoSession } from './ritmo-session';
 import { Button } from './ui/button';
@@ -25,12 +25,13 @@ export function MemoriesPanel({ meetup }: { meetup: Meetup }) {
   async function refresh() { await query.invalidateQueries({ queryKey: ['memories'] }); }
   const uploading = useMutation({ mutationFn: async (files: File[]) => {
     if (!user) throw new Error('Entra para añadir tus fotos.');
-    for (const file of files) { const error = profilePhotoError(file); if (error) throw new Error(error); }
-    for (const file of files) {
+    for (const file of files) { const error = galleryPhotoError(file); if (error) throw new Error(error); }
+    for (const original of files) {
+      const file = await prepareGalleryPhoto(original);
       const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
       const path = `${user.id}/${meetup.id}/${crypto.randomUUID()}.${ext}`;
       const { error } = await supabase.storage.from('meetup-memories').upload(path, file, { contentType: file.type });
-      if (error) throw new Error('No se pudo subir la foto. Prueba con un JPG, PNG o WebP de hasta 5 MB.');
+      if (error) throw new Error('No se pudo subir la foto. Comprueba tu conexión e inténtalo de nuevo.');
       try { await add({ data: { meetupId: meetup.id, path } }); }
       catch (error) { await supabase.storage.from('meetup-memories').remove([path]); throw error; }
     }
@@ -40,9 +41,9 @@ export function MemoriesPanel({ meetup }: { meetup: Meetup }) {
   const busy = uploading.isPending || making.isPending || removing.isPending;
   return <section className="memories-panel" aria-label="Fotos y stories de la quedada">
     <p>Añade tus fotos y elige una para el story. Se guardan en tu álbum personal, no se publican en Descubrir.</p>
-    <input ref={input} type="file" className="sr-only" aria-label="Añadir fotos de la quedada" accept="image/jpeg,image/png,image/webp" multiple disabled={busy} onChange={event => { const files = [...(event.target.files ?? [])]; if (files.length) uploading.mutate(files); event.target.value = ''; }}/>
+    <input ref={input} type="file" className="sr-only" aria-label="Añadir fotos de la quedada" accept={GALLERY_PHOTO_ACCEPT} multiple disabled={busy} onChange={event => { const files = [...(event.target.files ?? [])]; if (files.length) uploading.mutate(files); event.target.value = ''; }}/>
     <Button type="button" className="memory-upload" disabled={busy} onClick={() => input.current?.click()}><Plus/>{uploading.isPending ? 'Subiendo fotos…' : 'Añadir fotos'}</Button>
-    <small>JPG, PNG o WebP · hasta 5 MB por foto</small>
+    <small>Fotos de tu galería · hasta 25 MB por foto. Las preparamos automáticamente.</small>
     {isPending ? <p>Cargando tus fotos…</p> : isError ? <p role="alert">No pudimos cargar tus fotos. Cierra la ventana y vuelve a intentarlo.</p> : !photos.length ? <div className="memory-empty"><Images/><p>Aquí empieza el recuerdo de esta quedada.</p></div> : <div className="memory-grid">{photos.map((photo, index) => <article key={photo.id} data-testid={`memory-${photo.id}`} aria-label={`Foto ${index + 1} de la quedada`}><button type="button" className="memory-photo" aria-label={`Ver foto ${index + 1}`} onClick={() => setPreview(photo.url)}><img src={photo.url} alt={`Foto ${index + 1} de ${meetup.title}`} width={400} height={400}/></button><div><Button type="button" size="sm" variant={photo.is_story ? 'default' : 'outline'} disabled={busy} onClick={() => photo.is_story ? setPreview(photo.url) : making.mutate({ data: { id: photo.id } })}>{photo.is_story ? 'Ver story' : 'Crear story'}</Button><Button type="button" variant="ghost" size="icon" aria-label={`Eliminar foto ${index + 1}`} disabled={busy} onClick={() => { if (window.confirm('¿Eliminar esta foto de tu álbum? Si tiene un story, también se quitará.')) removing.mutate({ data: { id: photo.id } }); }}><Trash2/></Button></div></article>)}</div>}
     {photos.some(photo => photo.is_story) && <p className="memory-note">Puedes elegir otra foto: sustituirá la imagen de este story sin borrar las demás fotos.</p>}
     {preview && <StoryViewer items={[meetup]} start={0} imageOverrides={{ [meetup.id]: preview }} onClose={() => setPreview(null)}/>}
@@ -50,5 +51,5 @@ export function MemoriesPanel({ meetup }: { meetup: Meetup }) {
 }
 export function PlanMemories({ meetup }: { meetup: Meetup }) {
   const [open, setOpen] = useState(false);
-  return <><Button variant="outline" size="sm" onClick={() => setOpen(true)}><Images/>Fotos y stories</Button><Dialog open={open} onOpenChange={setOpen}><DialogContent className="experience-dialog"><DialogTitle>Fotos y stories</DialogTitle><DialogDescription>{meetup.title}</DialogDescription>{open && <MemoriesPanel meetup={meetup}/>}</DialogContent></Dialog></>;
+  return <><Button variant="outline" size="sm" onClick={() => setOpen(true)}><Images/>Fotos y stories</Button><Dialog open={open} onOpenChange={setOpen}><DialogContent className="experience-dialog"><DialogTitle>Fotos y stories</DialogTitle><DialogDescription>{meetup.title}</DialogDescription>{open && (meetup.status==='realizada'?<MemoriesPanel meetup={meetup}/>:<p className="notice">Para añadir fotos, marca primero la quedada como realizada desde «Más opciones».</p>)}</DialogContent></Dialog></>;
 }

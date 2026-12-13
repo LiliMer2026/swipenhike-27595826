@@ -49,7 +49,8 @@ export const editMeetup=createServerFn({method:'POST'}).middleware([requireSupab
  .inputValidator(z.object({id:z.uuid(),values:editMeetupSchema,expectedSpots:z.number(),expectedCarSpots:z.number()}))
  .handler(async({data,context})=>{
  const {data:existing,error:readError}=await context.supabase.from('meetups').select('*').eq('id',data.id).maybeSingle();
- if(readError||!existing||!canEditMeetup(existing,context.userId))throw new Error('Solo puedes editar las quedadas que organizas.');
+ if(readError||!existing||existing.organizer_id!==context.userId)throw new Error('Solo puedes editar las quedadas que organizas.');
+ if(!canEditMeetup(existing,context.userId))throw new Error('Las quedadas terminadas no se pueden editar. Puedes añadir fotos y stories.');
  if(!validEditedDate(data.values.starts_at,existing.starts_at))throw new Error('Elige una fecha futura.');
  const {data:profile}=await context.supabase.from('profiles').select('gender').eq('id',context.userId).single();
  if(data.values.women_only&&profile?.gender!=='mujer')throw new Error('Solo las cuentas mujer pueden publicar esta quedada.');

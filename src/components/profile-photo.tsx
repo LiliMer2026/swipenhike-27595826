@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { saveProfilePhoto } from '@/lib/meetups.functions';
-import { profilePhotoError } from '@/lib/profile-photos';
+import { galleryPhotoError,prepareGalleryPhoto,GALLERY_PHOTO_ACCEPT } from '@/lib/photo-upload';
 
 export function ProfilePhoto({ userId, path, name, onSaved }: { userId: string; path: string | null; name: string; onSaved: () => Promise<void> }) {
   const input = useRef<HTMLInputElement>(null);
@@ -20,14 +20,15 @@ export function ProfilePhoto({ userId, path, name, onSaved }: { userId: string; 
     return () => { active = false; };
   }, [path]);
   return <div className="profile-photo-control"><span className="avatar">{url ? <img src={url} alt={`Foto de perfil de ${name}`} width={80} height={80}/> : name.slice(0,1)}</span>
-    <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" aria-label="Elegir foto de perfil" className="sr-only" onChange={async event => {
+    <input ref={input} type="file" accept={GALLERY_PHOTO_ACCEPT} aria-label="Elegir foto de perfil" className="sr-only" onChange={async event => {
       const file = event.target.files?.[0]; event.target.value = ''; if (!file || uploading) return;
-      const error = profilePhotoError(file); if (error) { toast.error(error); return; }
-      setUploading(true); const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
-      const next = `${userId}/${crypto.randomUUID()}.${ext}`;
+      const error = galleryPhotoError(file); if (error) { toast.error(error); return; }
+      setUploading(true);
+      const next = `${userId}/${crypto.randomUUID()}.jpg`;
       let committed = false;
       try {
-        const { error: uploadError } = await supabase.storage.from('profile-photos').upload(next, file, { contentType: file.type, upsert: false });
+        const prepared = await prepareGalleryPhoto(file);
+        const { error: uploadError } = await supabase.storage.from('profile-photos').upload(next, prepared, { contentType: prepared.type, upsert: false });
         if (uploadError) throw new Error('No se pudo subir la foto. Inténtalo de nuevo.');
         await mutation.mutateAsync({ data: { path: next } }); committed = true;
         await onSaved();

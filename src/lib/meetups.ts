@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { MEETUP_IMAGE_KEYS } from './meetup-images';
 import { distanceKm, meetupPoint, type Point } from './geo';
-import { matchesDay } from './plan-calendar';
+import { matchesDay,planStage } from './plan-calendar';
 import type { Database } from '@/integrations/supabase/types';
 /** `going` (accepted people) only comes with the public discovery list. */
 export type Meetup = Database['public']['Tables']['meetups']['Row'] & { going?: number };
@@ -118,6 +118,6 @@ export const editMeetupSchema = z.object(meetupSchema.shape).omit({whatsapp_url:
  starts_at:z.string().refine(v=>Number.isFinite(new Date(v).getTime()),'Elige una fecha válida'),
  spots:z.coerce.number().int().min(0).max(50),
 }).refine(v=>v.sport!=='trekking'||v.safety.length>=10,'Añade material, hora de vuelta y plan B');
-export function canEditMeetup(meetup:Pick<Meetup,'organizer_id'>,userId:string|null|undefined){return !!userId&&meetup.organizer_id===userId;}
-export function canReportMeetup(meetup:Pick<Meetup,'organizer_id'>,userId:string|null|undefined){return !!userId&&!canEditMeetup(meetup,userId);}
+export function canEditMeetup(meetup:Pick<Meetup,'organizer_id'|'status'|'starts_at'>,userId:string|null|undefined,now=Date.now()){return !!userId&&meetup.organizer_id===userId&&planStage(meetup,now)!=='terminada';}
+export function canReportMeetup(meetup:Pick<Meetup,'organizer_id'>,userId:string|null|undefined){return !!userId&&meetup.organizer_id!==userId;}
 export function validEditedDate(next:string,previous:string,now=Date.now()){return new Date(next).getTime()===new Date(previous).getTime()||new Date(next).getTime()>now;}
