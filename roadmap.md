@@ -1,3 +1,8 @@
+- [x] Aplicar cristal iOS a todos los modales, conservando scroll y controles.
+- [x] Publicar: usar el mismo acabado de campos que Perfil.
+- [x] Comunidad: efecto cristal iOS en tarjetas de perfiles compatibles.
+- [x] Descubrir: abrir detalle al tocar tarjeta, sin botón Ver plan ni interferencia con swipe.
+- [x] Añadir detalles de fondo blanco siguiendo la referencia, conservando fotos y lima.
 - [x] Solicitudes rechazadas: tarjeta visualmente desactivada, conservando eliminar.
 - [x] Afinar campos del perfil: menos voluminosos y más elegantes; aplicar acabado sobrio a Mis planes.
 - [x] Mis planes: tarjetas editoriales con fotografía amplia y mejor jerarquía.

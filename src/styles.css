@@ -522,3 +522,20 @@
 .plan-card-tone-rechazada .plan-card-copy{opacity:.55}
 .plan-card-tone-rechazada .plan-card-foot>p{opacity:.6}
 .plan-card-tone-rechazada .plan-card-cover-badge{opacity:.8}
+
+.swipe-card-detail{position:absolute;inset:0;z-index:5;border:0;background:transparent;border-radius:inherit;touch-action:pan-y}
+.swipe-card-detail:focus-visible{outline:3px solid var(--primary);outline-offset:-5px}
+
+:root{--light-panel:oklch(.99 .002 110);--light-panel-ink:oklch(.27 .035 145);--light-panel-muted:oklch(.46 .025 145)}
+.discovery-home .swipe-card .featured-footer{border:0;background:var(--light-panel);color:var(--light-panel-ink);padding:12px 14px;border-radius:12px}
+.discovery-home .swipe-card .organizer b{font-size:13px;font-weight:600}
+.discovery-home .swipe-card .organizer div>span{font-size:11px;color:var(--light-panel-muted);opacity:1}
+.discovery-home .swipe-card .organizer .avatar{background:var(--primary);color:var(--primary-foreground)}
+.detail-dialog{--background:var(--light-panel);--foreground:var(--light-panel-ink);--muted-foreground:var(--light-panel-muted);--muted:oklch(.95 .014 135);--secondary:oklch(.94 .024 135);--secondary-foreground:var(--light-panel-ink);--accent:oklch(.93 .028 135);--accent-foreground:var(--light-panel-ink);--border:oklch(.86 .017 135);background:var(--background);color:var(--foreground)}
+
+:root{--modal-glass-surface:oklch(.22 .018 130 / .82);--modal-glass-edge:oklch(1 0 0 / .22);--modal-glass-shadow:0 24px 70px oklch(.1 .02 130 / .3),inset 0 1px 0 oklch(1 0 0 / .16);--modal-glass-veil:oklch(.12 .02 130 / .38);--community-glass-surface:linear-gradient(135deg,oklch(1 0 0 / .12),oklch(.3 .035 135 / .35))}
+.modal-glass-overlay{background:var(--modal-glass-veil);backdrop-filter:blur(6px)}
+.modal-glass{background:var(--modal-glass-surface);backdrop-filter:blur(28px) saturate(145%);border:1px solid var(--modal-glass-edge);box-shadow:var(--modal-glass-shadow);border-radius:18px}
+.modal-glass.detail-dialog{background:oklch(.99 .002 110 / .88)}
+.community-list>li{background:var(--community-glass-surface);backdrop-filter:blur(24px) saturate(145%);border-color:var(--modal-glass-edge);box-shadow:var(--modal-glass-shadow)}
+.community-list .community-reasons li{background:oklch(from var(--photo) l c h / .06);border-color:var(--modal-glass-edge)}
