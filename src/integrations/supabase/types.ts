@@ -209,6 +209,7 @@ export type Database = {
           distance: number
           duration_min: number | null
           elevation: number
+          gear: string[]
           hidden: boolean
           id: string
           image_key: string
@@ -239,6 +240,7 @@ export type Database = {
           distance: number
           duration_min?: number | null
           elevation?: number
+          gear?: string[]
           hidden?: boolean
           id?: string
           image_key?: string
@@ -268,6 +270,7 @@ export type Database = {
           distance?: number
           duration_min?: number | null
           elevation?: number
+          gear?: string[]
           hidden?: boolean
           id?: string
           image_key?: string
@@ -626,6 +629,13 @@ export type Database = {
       dismiss_request: { Args: { request_id: string }; Returns: undefined }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       leave_meetup: { Args: { request_id: string }; Returns: undefined }
+      meetup_going_counts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          going: number
+          meetup_id: string
+        }[]
+      }
       moderate_meetup: {
         Args: { hide: boolean; meetup_id: string }
         Returns: undefined
