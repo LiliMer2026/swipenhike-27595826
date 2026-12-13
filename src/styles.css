@@ -101,7 +101,7 @@
 .pace-alert>div{display:flex;gap:10px;flex-wrap:wrap}
 .plan-sport-filter{display:flex;gap:6px}
 .plan-sport-filter button{border-radius:30px}
-/* Albums grid: square photos, tall saved stories. */
+/* Albums grid: square photos, tall own stories. */
 .album-intro{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted-foreground);margin-bottom:16px}
 .album-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;grid-auto-flow:dense}
 .album-tile{position:relative;overflow:hidden;border-radius:8px;aspect-ratio:1;padding:0;border:0;background:var(--secondary);cursor:pointer;display:block;color:var(--photo)}
@@ -112,7 +112,6 @@
 .album-story .story-route{left:20%;top:12%;height:58%;width:60%}
 .album-story-label{position:absolute;left:10px;right:10px;bottom:10px;text-align:left;font-size:9px;text-transform:uppercase;color:var(--story-lime);display:grid;gap:3px}
 .album-story-label b{font-weight:400;font-size:13px;text-transform:none;color:var(--photo);line-height:1.2}
-.album-story-mark{position:absolute;top:10px;right:10px;width:16px;height:16px;color:var(--story-lime)}
 .album-full{width:100%;max-height:68dvh;object-fit:contain;border-radius:8px}
 /* Profile: zone, reviews and route history. */
 .profile-zone{display:flex;gap:5px;align-items:center;font-size:12px;color:var(--muted-foreground)}

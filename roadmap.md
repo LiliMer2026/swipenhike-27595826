@@ -1,4 +1,6 @@
 # Swipe & Hike
+- [x] Stories sin botón de guardar; en Álbumes aparecen los stories de tus propias quedadas.
+- [ ] Imagen del plan: 4 plantillas por tipo de actividad y opción de subir una foto propia.
 - [x] Flecha de «Ver ruta» alineada; selector de transporte personalizado con opción de ir en coche.
 - [x] Plan del equipo «La Barranca hasta el mirador» abierto a solicitudes para probar el envío; aviso claro en las quedadas propias.
 - [ ] Ver una solicitud recibida en «Organizo»: hace falta que otra cuenta real pida unirse a la quedada de Lili.

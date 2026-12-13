@@ -48,7 +48,7 @@ use the editor.
 - Keep discovery filters in URL search state and use shared `FilterSelect` controls so location, date and pace remain consistent across reloads.
 - Keep pace-mismatch rules (`paceWarning`) in `src/lib/meetups.ts` and show them through the detail dialog so swipe, stories and buttons warn identically.
 - Reuse `StoryViewer`/`StoryCanvas` from `src/components/meetup-stories.tsx` wherever stories render (discovery, albums); story progress runs on a CSS animation with a visible pause button and starts paused under reduced motion.
-- Saved stories live in `saved_stories` (own rows only) under the `['saved-stories', userId]` query key so discovery and albums stay in sync.
+- Album stories are the viewer's own plans (organized or accepted), selected by `ownStories` in `src/lib/meetups.ts`; stories have no save action and `saved_stories` is unused.
 - Keep calendar day math in `src/lib/plan-calendar.ts` using Madrid time so plan days match what people see.
 - Person reviews go in `reviews` (both directions, gated by `can_review`), route ratings in `route_reviews`; profile averages come from `averageStars`.
 - Keep join-request transport choices and their labels in `src/lib/meetups.ts` (`transportOptions`, `transportLabel`) so the request form and the organizer view never drift apart.

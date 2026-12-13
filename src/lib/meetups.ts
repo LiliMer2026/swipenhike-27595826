@@ -28,3 +28,9 @@ export const TRANSPORT_OPTIONS = [{ value: 'propio', label: 'Voy por mi cuenta' 
 export function transportLabel(value: string) { return TRANSPORT_OPTIONS.find(option => option.value === value)?.label ?? value; }
 /** "Necesito plaza de coche" is only offered while the organizer still has car seats. */
 export function transportOptions(carSpots: number) { return TRANSPORT_OPTIONS.filter(option => option.value !== 'coche' || carSpots > 0); }
+
+// Album stories are your own: plans you organize or were accepted into, never cancelled ones.
+export function ownStories<T extends { id: string; organizer_id: string | null; status: string }>(plans: T[], requests: { meetup_id: string; status: string }[], userId: string) {
+  const joined = new Set(requests.filter(row => row.status === 'aceptada').map(row => row.meetup_id));
+  return plans.filter(plan => plan.status !== 'cancelada' && (plan.organizer_id === userId || joined.has(plan.id)));
+}
