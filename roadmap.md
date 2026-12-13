@@ -1,5 +1,8 @@
 # Swipe & Hike
 - [x] Stories sin botón de guardar; en Álbumes aparecen los stories de tus propias quedadas.
+- [ ] Las quedadas de ejemplo admiten solicitudes, que se quedan como pendientes.
+- [ ] Dos solicitudes de perfiles inventados en «Una mañana entre pinos» para ver cómo llegan en Organizo.
+- [ ] Perfil: botones de sesión separados del histórico y a todo el ancho.
 - [ ] Imagen del plan: 4 plantillas por tipo de actividad y opción de subir una foto propia.
 - [x] Flecha de «Ver ruta» alineada; selector de transporte personalizado con opción de ir en coche.
 - [x] Plan del equipo «La Barranca hasta el mirador» abierto a solicitudes para probar el envío; aviso claro en las quedadas propias.

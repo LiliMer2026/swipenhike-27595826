@@ -1,5 +1,5 @@
 import type { Meetup } from './meetups';
-import { selectedMeetupImage } from './meetup-images';
+import { meetupImage, selectedMeetupImage } from './meetup-images';
 import ridge from '@/assets/sendero-cresta.asset.json';
 import hiking from '@/assets/caminata-montana.asset.json';
 import running from '@/assets/running-grupo.asset.json';
@@ -36,8 +36,8 @@ function illustrativePresentation(item: Pick<Meetup, 'id' | 'title' | 'location'
   const base = choices[hash % choices.length] ?? presentations[4];
   return { ...base, path: decorativePath(hash) };
 }
-export function storyPresentation(item: Pick<Meetup, 'id' | 'title' | 'location' | 'sport'> & { image_key?: string }) {
+export function storyPresentation(item: Pick<Meetup, 'id' | 'title' | 'location' | 'sport'> & { image_key?: string; image_path?: string | null }) {
   const presentation = illustrativePresentation(item);
-  const chosen = selectedMeetupImage(item.image_key);
+  const chosen = item.image_path || selectedMeetupImage(item.image_key) ? meetupImage(item) : undefined;
   return chosen ? { ...presentation, image: chosen.url, alt: chosen.label } : presentation;
 }

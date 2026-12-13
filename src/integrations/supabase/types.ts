@@ -115,6 +115,7 @@ export type Database = {
           hidden: boolean
           id: string
           image_key: string
+          image_path: string | null
           location: string
           organizer_id: string | null
           organizer_name: string
@@ -139,6 +140,7 @@ export type Database = {
           hidden?: boolean
           id?: string
           image_key?: string
+          image_path?: string | null
           location: string
           organizer_id?: string | null
           organizer_name?: string
@@ -162,6 +164,7 @@ export type Database = {
           hidden?: boolean
           id?: string
           image_key?: string
+          image_path?: string | null
           location?: string
           organizer_id?: string | null
           organizer_name?: string

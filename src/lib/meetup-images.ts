@@ -32,12 +32,18 @@ export function selectedMeetupImage(key: string | undefined) {
   return meetupImages.find(image => image.key === key);
 }
 
-export function meetupImage(item: { image_key?: string; sport: string }) {
+/** A photo the organizer uploaded wins over the template key; it is served through the plan's own public image URL. */
+export function meetupImage(item: { id?: string; title?: string; image_path?: string | null; image_key?: string; sport: string }) {
+  if (item.image_path && item.id) return { key: 'custom', url: `/api/public/meetup-image/${item.id}`, label: item.title ?? 'Foto del plan' } as const;
   return selectedMeetupImage(item.image_key) ?? meetupImages[item.sport === 'running' ? 2 : 1];
 }
 
-/** Images no other plan uses yet, so a new plan never repeats a photo while any is free. */
-export function freeMeetupImages(usedKeys: readonly string[]) {
-  const free = meetupImages.filter(image => !usedKeys.includes(image.key));
-  return free.length ? free : [...meetupImages];
+const TEMPLATE_KEYS: Record<string, readonly MeetupImageKey[]> = {
+  trekking: ['ridge', 'hiking', 'meadow', 'hillside'],
+  running: ['runners', 'avenue', 'steps', 'street'],
+};
+/** The short list of cover templates offered when publishing: four per activity. */
+export function templateImages(sport: string) {
+  const keys = TEMPLATE_KEYS[sport] ?? TEMPLATE_KEYS['trekking'] ?? [];
+  return keys.flatMap(key => selectedMeetupImage(key) ?? []);
 }

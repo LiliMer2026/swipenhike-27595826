@@ -18,6 +18,7 @@ import { Route as LegalRouteImport } from './routes/legal'
 import { Route as MisPlanesRouteImport } from './routes/mis-planes'
 import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as PublicarRouteImport } from './routes/publicar'
+import { Route as ApiPublicMeetupImageIdRouteImport } from './routes/api.public.meetup-image.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -64,6 +65,11 @@ const PublicarRoute = PublicarRouteImport.update({
   path: '/publicar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMeetupImageIdRoute = ApiPublicMeetupImageIdRouteImport.update({
+  id: '/api/public/meetup-image/$id',
+  path: '/api/public/meetup-image/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/mis-planes': typeof MisPlanesRoute
   '/perfil': typeof PerfilRoute
   '/publicar': typeof PublicarRoute
+  '/api/public/meetup-image/$id': typeof ApiPublicMeetupImageIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByTo {
   '/mis-planes': typeof MisPlanesRoute
   '/perfil': typeof PerfilRoute
   '/publicar': typeof PublicarRoute
+  '/api/public/meetup-image/$id': typeof ApiPublicMeetupImageIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -98,6 +106,7 @@ export interface FileRoutesById {
   '/mis-planes': typeof MisPlanesRoute
   '/perfil': typeof PerfilRoute
   '/publicar': typeof PublicarRoute
+  '/api/public/meetup-image/$id': typeof ApiPublicMeetupImageIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -111,6 +120,7 @@ export interface FileRouteTypes {
     | '/mis-planes'
     | '/perfil'
     | '/publicar'
+    | '/api/public/meetup-image/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -122,6 +132,7 @@ export interface FileRouteTypes {
     | '/mis-planes'
     | '/perfil'
     | '/publicar'
+    | '/api/public/meetup-image/$id'
   id:
     | '__root__'
     | '/'
@@ -133,6 +144,7 @@ export interface FileRouteTypes {
     | '/mis-planes'
     | '/perfil'
     | '/publicar'
+    | '/api/public/meetup-image/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -145,6 +157,7 @@ export interface RootRouteChildren {
   MisPlanesRoute: typeof MisPlanesRoute
   PerfilRoute: typeof PerfilRoute
   PublicarRoute: typeof PublicarRoute
+  ApiPublicMeetupImageIdRoute: typeof ApiPublicMeetupImageIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -212,6 +225,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/meetup-image/$id': {
+      id: '/api/public/meetup-image/$id'
+      path: '/api/public/meetup-image/$id'
+      fullPath: '/api/public/meetup-image/$id'
+      preLoaderRoute: typeof ApiPublicMeetupImageIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -225,6 +245,7 @@ const rootRouteChildren: RootRouteChildren = {
   MisPlanesRoute: MisPlanesRoute,
   PerfilRoute: PerfilRoute,
   PublicarRoute: PublicarRoute,
+  ApiPublicMeetupImageIdRoute: ApiPublicMeetupImageIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

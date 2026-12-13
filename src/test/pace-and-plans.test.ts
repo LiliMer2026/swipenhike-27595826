@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { paceWarning, transportLabel, transportOptions } from '@/lib/meetups';
-import { freeMeetupImages, meetupImages } from '@/lib/meetup-images';
+import { meetupImage, meetupImages, templateImages } from '@/lib/meetup-images';
 import { averageStars, hasProfileChanges } from '@/lib/profile-actions';
 import { madridDay, monthCells, upcomingPlans } from '@/lib/plan-calendar';
 import { storyPresentation } from '@/lib/story-presentation';
@@ -23,9 +23,16 @@ describe('Imágenes sin repetir', () => {
   it('cada imagen del catálogo es distinta', () => {
     expect(new Set(meetupImages.map(image => image.url)).size).toBe(meetupImages.length);
   });
-  it('al publicar solo se ofrecen las imágenes que ninguna quedada usa', () => {
-    expect(freeMeetupImages(['ridge', 'park']).map(image => image.key)).not.toContain('ridge');
-    expect(freeMeetupImages(['ridge', 'park'])).toHaveLength(meetupImages.length - 2);
+  it('al publicar se ofrecen cuatro plantillas por tipo de actividad, sin mezclar deportes', () => {
+    const trekking = templateImages('trekking').map(image => image.key);
+    const running = templateImages('running').map(image => image.key);
+    expect(trekking).toHaveLength(4);
+    expect(running).toHaveLength(4);
+    expect(trekking.filter(key => running.includes(key))).toEqual([]);
+  });
+  it('la foto subida por quien organiza sustituye a la plantilla', () => {
+    expect(meetupImage({ id: 'plan-1', sport: 'running', image_key: 'steps', image_path: 'u/f.jpg' }).url).toBe('/api/public/meetup-image/plan-1');
+    expect(storyPresentation({ id: 'plan-1', title: 'Plan', location: 'Sierra', sport: 'running', image_key: 'steps', image_path: 'u/f.jpg' }).image).toBe('/api/public/meetup-image/plan-1');
   });
   it('doce planes distintos tienen doce recorridos ilustrativos distintos', () => {
     const paths = Array.from({ length: 12 }, (_, index) => storyPresentation({ id: `plan-${index}`, title: 'Plan', location: 'Sierra', sport: index % 2 ? 'running' : 'trekking' }).path);
