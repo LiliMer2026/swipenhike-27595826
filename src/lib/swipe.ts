@@ -2,7 +2,8 @@ export type SwipeDecision = 'join' | 'pass';
 export type SwipeAxis = 'horizontal' | 'vertical';
 /** Resolve intention after finger jitter, then keep it for the whole gesture. */
 export function swipeAxis(dx: number, dy: number): SwipeAxis | null {
-  if (Math.hypot(dx, dy) <= 8) return null;
+  // Allow initial thumb jitter before locking an axis for the full gesture.
+  if (Math.hypot(dx, dy) < 16) return null;
   if (Math.abs(dx) > Math.abs(dy) * 1.15) return 'horizontal';
   if (Math.abs(dy) > Math.abs(dx) * 1.15) return 'vertical';
   return null;

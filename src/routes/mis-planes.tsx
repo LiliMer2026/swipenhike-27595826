@@ -1,6 +1,6 @@
 import { createFileRoute,Link } from '@tanstack/react-router';
 import { useEffect,useState,type ReactNode } from 'react';
-import { ArrowUpRight,Check,Clock,Hourglass,LogOut,Trash2,Undo2,X,Eye,Pencil,Ellipsis,Link2,UserPlus } from 'lucide-react';
+import { ArrowUpRight,Check,Clock,Hourglass,LogOut,Trash2,Undo2,X,Pencil,Ellipsis,Link2,UserPlus } from 'lucide-react';
 import { useMutation,useQuery,useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { archiveMeetup,leaveMeetup,removeRequest } from '@/lib/meetups.functions';
@@ -8,7 +8,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { useRitmoSession } from '@/components/ritmo-session';
 import { supabase } from '@/integrations/supabase/client';
-import { canLeaveRequest,canRemoveRequest,durationLabel,dateLabel,trekPaceLabel,transportLabel,type Meetup } from '@/lib/meetups';
+import { canLeaveRequest,canRemoveRequest,dateLabel,transportLabel,type Meetup } from '@/lib/meetups';
 import { PlansCalendar } from '@/components/plans-calendar';
 import { planStage,upcomingPlans,type PlanStage } from '@/lib/plan-calendar';
 import { pageMeta } from '@/lib/page-meta';
@@ -24,19 +24,16 @@ import { listInvitations,respondInvitation } from '@/lib/invitations.functions';
 import { DropdownMenu,DropdownMenuTrigger,DropdownMenuContent,DropdownMenuItem } from '@/components/ui/dropdown-menu';
 import { Accordion,AccordionItem,AccordionTrigger,AccordionContent } from '@/components/ui/accordion';
 import { meetupImage } from '@/lib/meetup-images';
-import { PlanAttendees } from '@/components/plan-attendees';
 type Request=Database['public']['Tables']['requests']['Row'];
 export const Route=createFileRoute('/mis-planes')({head:()=>pageMeta('Mis planes','Consulta tus solicitudes y organiza tus quedadas de Swipe & Hike.'),component:Plans});
 const STAGES:{stage:PlanStage;title:string;badge:string}[]=[{stage:'proxima',title:'Próximas',badge:'Próxima'},{stage:'terminada',title:'Terminadas',badge:'Terminada'},{stage:'cancelada',title:'Canceladas',badge:'Cancelada'}];
 const REQUEST_STATUS:Record<string,string>={pendiente:'Pendiente',aceptada:'Aceptada',rechazada:'Rechazada',espera:'Lista de espera',cancelada:'Retirada'};
 function StatusPill({status}:{status:string}){const Icon=status==='aceptada'?Check:status==='rechazada'?X:status==='espera'?Hourglass:status==='cancelada'?Undo2:Clock;return <span className={`request-pill request-pill-${status}`}><Icon aria-hidden="true"/>{REQUEST_STATUS[status]??status}</span>;}
-function sportLine(p:Meetup){return (p.sport==='running'?`Running · ${p.pace} min/km`:`Trekking${p.trek_pace?` · ritmo ${trekPaceLabel(p.trek_pace).toLowerCase()}`:''}`)+(p.duration_min?` · ${durationLabel(p.duration_min)}`:'');}
 /** One plan = one card: everything inside it (actions, requests) belongs to that plan. */
-function PlanCard({plan,badge,stage,tone,children}:{plan:Meetup;badge:ReactNode;stage:PlanStage;tone?:string;children?:ReactNode}){
+function PlanCard({plan,badge,stage,tone,children,onDetail}:{plan:Meetup;badge:ReactNode;stage:PlanStage;tone?:string;children?:ReactNode;onDetail:(plan:Meetup)=>void}){
   return <article className={`plan-card plan-card-${stage}${tone?` plan-card-tone-${tone}`:''}`} aria-label={plan.title}>
-    <div className="plan-card-head"><div className="plan-card-cover"><img src={meetupImage(plan).url} width={640} height={360} loading="lazy" alt=""/><div className="plan-card-cover-badge">{typeof badge==='string'?<span className={`plan-badge plan-badge-${stage}`}>{badge}</span>:badge}</div></div>
-      <div className="plan-card-copy"><p className="plan-card-date">{dateLabel(plan.starts_at)}</p><h3>{plan.title}</h3><p>{plan.location}</p><p className="plan-card-sport">{sportLine(plan)}</p></div></div>
-    <PlanAttendees meetupId={plan.id} variant="expandable"/>
+    <div className="plan-card-head"><button type="button" className="plan-card-open" aria-label={`Ver detalle de ${plan.title}`} onClick={()=>onDetail(plan)}/><div className="plan-card-cover"><img src={meetupImage(plan).url} width={640} height={360} loading="lazy" alt=""/><div className="plan-card-cover-badge">{typeof badge==='string'?<span className={`plan-badge plan-badge-${stage}`}>{badge}</span>:badge}</div></div>
+      <div className="plan-card-copy"><p className="plan-card-date">{dateLabel(plan.starts_at)}</p><h3>{plan.title}</h3><p>{plan.location}</p><p className="plan-card-sport">{plan.sport==='running'?'Running':'Trekking'} · {plan.distance} km</p></div></div>
     {children}
   </article>;
 }
@@ -84,8 +81,8 @@ function Plans(){
       const rows=mine.flatMap(r=>{const p=plans.find(plan=>plan.id===r.meetup_id);return p&&planStage(p,now)===stage?[{r,p}]:[];});
       if(!rows.length)return null;
       return <section key={stage} className="plan-group" aria-label={`Solicitudes · ${title}`}><h2>{title}<span>{rows.length}</span></h2>
-        {rows.map(({r,p})=><PlanCard key={r.id} plan={p} stage={stage} tone={r.status} badge={<StatusPill status={r.status}/>}>
-          <div className="plan-card-foot plan-request-foot"><p>{r.status==='espera'?(stage==='proxima'?`El grupo está completo.${positions[p.id]?` Eres la n.º ${positions[p.id]} en la lista de espera.`:''} Si alguien deja su plaza, tu solicitud pasará a quien organiza.`:'Te quedaste en la lista de espera.'):r.status==='cancelada'?'Retiraste tu solicitud.':r.status==='pendiente'?(stage==='proxima'?'Quien organiza todavía no ha respondido a tu solicitud.':'Tu solicitud se quedó sin respuesta.'):r.status==='aceptada'?(stage==='proxima'?'Tienes plaza en esta quedada.':stage==='terminada'?'Fuiste a esta quedada.':'La quedada se canceló.'):'Quien organiza no aceptó tu solicitud.'}</p>{stage!=='terminada'&&<Button size="sm" variant="outline" className="plan-detail-button" onClick={()=>setDetail(p)}><Eye/>Ver detalle</Button>}
+        {rows.map(({r,p})=><PlanCard onDetail={setDetail} key={r.id} plan={p} stage={stage} tone={r.status} badge={<StatusPill status={r.status}/>}>
+          <div className="plan-card-foot plan-request-foot"><p>{r.status==='espera'?(stage==='proxima'?`El grupo está completo.${positions[p.id]?` Eres la n.º ${positions[p.id]} en la lista de espera.`:''} Si alguien deja su plaza, tu solicitud pasará a quien organiza.`:'Te quedaste en la lista de espera.'):r.status==='cancelada'?'Retiraste tu solicitud.':r.status==='pendiente'?(stage==='proxima'?'Quien organiza todavía no ha respondido a tu solicitud.':'Tu solicitud se quedó sin respuesta.'):r.status==='aceptada'?(stage==='proxima'?'Tienes plaza en esta quedada.':stage==='terminada'?'Fuiste a esta quedada.':'La quedada se canceló.'):'Quien organiza no aceptó tu solicitud.'}</p>
             {stage==='proxima'&&r.status==='aceptada'&&links[p.id]&&<Button asChild size="sm"><a href={links[p.id]} target="_blank" rel="noreferrer">Abrir grupo de WhatsApp <ArrowUpRight/></a></Button>}
             {p.status==='realizada'&&r.status==='aceptada'&&<Feedback meetup={p} requestId={r.id} meetupId={p.id} organizerId={p.organizer_id}/>}
             {canInvite(p,user.id,r.status,now)&&<Button size="sm" variant="outline" onClick={()=>setInviting(p)}><UserPlus/>Invitar</Button>}
@@ -98,7 +95,7 @@ function Plans(){
     :invitations.isError?<div className="empty-state"><h3>No pudimos cargar tus invitaciones.</h3><Button onClick={()=>void invitations.refetch()}>Volver a intentar</Button></div>
     :pendingInvites.length===0?<div className="empty-state"><h3>Todavía no tienes invitaciones.</h3><p>Cuando alguien apuntado a una quedada te invite, aparecerá aquí.</p></div>
     :<section className="plan-group" aria-label="Invitaciones pendientes"><h2>Pendientes<span>{pendingInvites.length}</span></h2>
-      {pendingInvites.map(item=><PlanCard key={item.id} plan={item.meetup} stage="proxima" tone="pendiente" badge={<span className="request-pill request-pill-pendiente"><UserPlus aria-hidden="true"/>Invitación</span>}>
+      {pendingInvites.map(item=><PlanCard onDetail={setDetail} key={item.id} plan={item.meetup} stage="proxima" tone="pendiente" badge={<span className="request-pill request-pill-pendiente"><UserPlus aria-hidden="true"/>Invitación</span>}>
         <div className="plan-card-foot plan-request-foot"><p><b>{item.inviter}</b> te invita a esta quedada. Si aceptas, enviarás tu solicitud a quien organiza.</p>
           <Button size="sm" onClick={()=>setAccepting({id:item.id,meetup:item.meetup})}><Check/>Aceptar</Button>
           <Button size="sm" variant="outline" disabled={responding.isPending} onClick={()=>responding.mutate({data:{id:item.id,accept:false}},{onSuccess:()=>{toast.success('Invitación rechazada.');}})}><X/>Rechazar</Button>
@@ -111,11 +108,11 @@ function Plans(){
       const group=owned.filter(p=>planStage(p,now)===stage);
       if(!group.length)return null;
       return <section key={stage} className="plan-group" aria-label={`Organizo · ${title}`}><h2>{title}<span>{group.length}</span></h2>
-        {group.map(p=>{const order=['pendiente','aceptada','espera','rechazada','cancelada'];const received=requests.filter(r=>r.meetup_id===p.id).sort((a,b)=>order.indexOf(a.status)-order.indexOf(b.status)||a.created_at.localeCompare(b.created_at));const waiting=received.filter(r=>r.status==='espera').length;const pending=received.filter(r=>r.status==='pendiente').length;return <PlanCard key={p.id} plan={p} stage={stage} badge={stage==='proxima'&&p.status==='cerrada'?'Inscripciones cerradas':badge}>
+        {group.map(p=>{const order=['pendiente','aceptada','espera','rechazada','cancelada'];const received=requests.filter(r=>r.meetup_id===p.id).sort((a,b)=>order.indexOf(a.status)-order.indexOf(b.status)||a.created_at.localeCompare(b.created_at));const waiting=received.filter(r=>r.status==='espera').length;const pending=received.filter(r=>r.status==='pendiente').length;return <PlanCard onDetail={setDetail} key={p.id} plan={p} stage={stage} badge={stage==='proxima'&&p.status==='cerrada'?'Inscripciones cerradas':badge}>
           <div className="plan-card-foot plan-management">
             <p className="plan-spots">{stage==='proxima'?`${p.spots===0?'Grupo completo':`${p.spots} ${p.spots===1?'plaza libre':'plazas libres'}`}${waiting?` · ${waiting} en lista de espera`:''}${p.car_spots>0?` · coche: ${p.car_spots}`:''}`:stage==='cancelada'?'Quedada cancelada':p.status==='realizada'?'Quedada realizada':'Ya pasó la fecha'}</p>
             <div className="plan-management-actions" role="group" aria-label="Acciones de la quedada">
-              {stage!=='terminada'&&<Button size="sm" variant="outline" className="plan-detail-button" onClick={()=>setDetail(p)}><Eye/>Ver detalle</Button>}
+              
               {stage==='terminada'?<PlanMemories meetup={p}/>:<Button size="sm" variant="outline" onClick={()=>setEditing(p)}><Pencil/>Editar</Button>}
               <DropdownMenu><DropdownMenuTrigger asChild><Button size="icon" variant="outline" aria-label="Más opciones"><Ellipsis/></Button></DropdownMenuTrigger><DropdownMenuContent align="end">
                 {stage==='proxima'&&<>{canInvite(p,user.id,undefined,now)&&<DropdownMenuItem onSelect={()=>setInviting(p)}><UserPlus/>Invitar a alguien</DropdownMenuItem>}<DropdownMenuItem onSelect={()=>void copyMeetupLink(p.id)}><Link2/>Copiar enlace</DropdownMenuItem><DropdownMenuItem onSelect={()=>void update(p.id,p.status==='cerrada'?'activa':'cerrada')}>{p.status==='cerrada'?'Reabrir inscripciones':'Cerrar inscripciones'}</DropdownMenuItem><DropdownMenuItem onSelect={()=>{if(window.confirm('¿Cancelar esta quedada?'))void update(p.id,'cancelada');}}>Cancelar quedada</DropdownMenuItem></>}
@@ -124,7 +121,7 @@ function Plans(){
               </DropdownMenuContent></DropdownMenu>
             </div>
                       </div>
-          <div className="plan-requests"><h4>{stage==='terminada'?'Quién se apuntó':'Solicitudes recibidas'}<span>{received.length}</span>{stage==='proxima'&&pending>0&&<em>{pending} por responder</em>}</h4>
+          <details className="plan-requests"><summary><h4>{stage==='terminada'?'Quién se apuntó':'Solicitudes recibidas'}<span>{received.length}</span>{stage==='proxima'&&pending>0&&<em>{pending} por responder</em>}</h4></summary>
             {received.length===0?<p className="plan-requests-empty">{stage==='proxima'?'Todavía no ha llegado ninguna solicitud.':'Nadie pidió unirse.'}</p>
             :<Accordion type="single" collapsible className="request-accordion"><ul>{received.map(r=>{const name=names[r.profile_id]||'Perfil no disponible';return <li key={r.id} className={`request-item request-item-${r.status}`}>
               <AccordionItem value={r.id} className="request-accordion-item"><AccordionTrigger className="request-who request-accordion-trigger" aria-label={`Ver solicitud de ${name}`}><span className="avatar">{photos[r.profile_id]?<img src={photos[r.profile_id]} width={36} height={36} loading="lazy" alt=""/>:name.slice(0,1)}</span><span className="request-name">{name}</span><StatusPill status={r.status}/></AccordionTrigger><AccordionContent className="request-accordion-content"><PublicProfile id={r.profile_id} label="Ver perfil deportivo"/>
@@ -132,7 +129,7 @@ function Plans(){
               {p.status==='realizada'&&r.status==='aceptada'&&<div className="request-actions"><CompanionReview meetupId={p.id} profileId={r.profile_id}/></div>}
               {stage==='proxima'&&r.status==='pendiente'&&<div className="request-actions">{[true,false].map(accept=><Button key={String(accept)} size="sm" variant={accept?'default':'outline'} onClick={async()=>{const {error}=await supabase.rpc('decide_request',{request_id:r.id,accept_request:accept});if(error)toast.error('No se pudo revisar. Comprueba las plazas disponibles.');else{toast.success(accept?'Solicitud aceptada':'Solicitud rechazada');await load();}}}>{accept?<Check/>:<X/>}{accept?'Aceptar':'Rechazar'}</Button>)}</div>}
             </AccordionContent></AccordionItem></li>;})}</ul></Accordion>}
-          </div></PlanCard>;})}
+          </details></PlanCard>;})}
       </section>;})}
   </>;
   return <main className="page-content"><div className="eyebrow">CAMINOS POR COMPARTIR</div><h1>Mis planes.</h1><p>Tus próximos encuentros, en un mismo lugar.</p>

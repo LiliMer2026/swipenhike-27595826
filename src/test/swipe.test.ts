@@ -24,6 +24,13 @@ describe('Swipe móvil', () => {
     expect(swipeAxis(8, -30)).toBe('vertical');
     expect(swipeAxis(20, 20)).toBeNull();
   });
+  it('no bloquea como vertical el pequeño inicio diagonal de un swipe lateral', () => {
+    expect(swipeAxis(-9, 11)).toBeNull();
+    expect(swipeAxis(-30, 14)).toBe('horizontal');
+    expect(swipeAxis(9, 11)).toBeNull();
+    expect(swipeAxis(30, 14)).toBe('horizontal');
+    expect(swipeAxis(3, 20)).toBe('vertical');
+  });
   it('adapta el recorrido mínimo a una tarjeta estrecha', () => {
     expect(swipeGesture(60, 8, 240)).toBe('join');
     expect(swipeGesture(-60, 8, 240)).toBe('pass');

@@ -138,3 +138,8 @@
 - [x] Quitar START en todos los stories.
 
 - [x] Recuperar las imágenes anteriores de Comunidad, conservando las fotos personales.
+
+- [x] Quitar «Quiénes van» del pie de la tarjeta de swipe, conservándolo en el detalle.
+- [x] Reproducir y corregir el bloqueo inicial del swipe móvil; comprobar izquierda, derecha y scroll vertical con gestos táctiles reales.
+
+- [x] Reducir las tarjetas de Mis planes, abrir el detalle al tocar y ampliar su información; solicitudes desplegables.
