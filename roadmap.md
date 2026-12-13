@@ -123,3 +123,6 @@
 
 - [x] Permitir fotos de la galería móvil con preparación automática de tamaño y formato.
 - [x] Sustituir Editar por Fotos y stories en los planes terminados y bloquear su edición.
+
+- [ ] Añadir opción de subir el story: pendiente de confirmar el destino.
+- [ ] Mostrar quiénes van en los planes, solo asistentes aceptados y sin contactos privados.
