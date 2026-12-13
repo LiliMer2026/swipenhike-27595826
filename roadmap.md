@@ -1,4 +1,4 @@
-- [x] Aclarar la app con superficies cálidas, conservar lima y comprobar fotos, navegación y formularios en móvil/ordenador.
+- [x] Recuperar el aspecto anterior a crema y oliva, sin cambiar funciones.
 - [x] Enlace de Wikiloc junto a la vista previa del mapa en el detalle y la página compartida (Wikiloc bloquea la carga en el entorno de comprobación).
 - [x] Añadir el enlace enviado a «Un respiro en La Pedriza», identificado como mapa de zona.
 - [ ] Vista previa del recorrido de La Pedriza: falta el enlace de una ruta concreta (el enviado es un mapa de zona).
