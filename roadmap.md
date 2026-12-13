@@ -1,6 +1,8 @@
 # Swipe & Hike
-- [ ] Elegir y guardar la imagen del plan al publicar; mostrarla en Mis planes, swipe y stories.
-- [ ] Unificar márgenes laterales y espacio entre stories y filtros.
+- [x] Subida de foto de perfil privada, con persistencia tras recargar y limpieza al borrar la cuenta.
+- [x] Selectores personalizados de día, ritmo y ubicación; ubicación conserva la selección tras recargar.
+- [x] Elegir una de las cinco imágenes aportadas al publicar; misma foto verificada en Mis planes, swipe y stories.
+- [x] Márgenes de stories, chips y filtros alineados y comprobados en móvil y ordenador.
 - [x] Calendario y selector de hora personalizados en Publicar; selección y conservación verificadas en móvil.
 - [x] Borrar cuenta solo aparece con el perfil creado y una sesión activa.
 - [x] Guardar el perfil lleva a Descubrir; persistencia y navegación verificadas con una cuenta temporal.
@@ -23,5 +25,5 @@
 - [ ] Quedadas reales: faltan datos confirmados; las visibles son ejemplos.
 - [ ] Emails de solicitudes y recordatorios: falta dominio/remitente confirmado.
 - [ ] Aviso legal definitivo: faltan responsable y contacto, y revisión jurídica.
-- [ ] Segunda fase aún no implementada: foto de perfil, subida de fotos y stories propios, edición completa de quedadas y analítica de visitantes.
+- [ ] Segunda fase aún no implementada: subida de fotos a álbumes y stories propios, edición completa de quedadas y analítica de visitantes.
 - [ ] Verificación de aceptación entre dos cuentas, moderación y feedback pendiente: las sesiones temporales expiraron durante la comprobación.

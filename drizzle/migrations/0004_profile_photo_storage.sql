@@ -1,0 +1,5 @@
+ALTER TABLE public.profiles ADD COLUMN avatar_path text;
+ALTER TABLE public.profiles ADD CONSTRAINT profiles_avatar_path_owned CHECK (avatar_path IS NULL OR (split_part(avatar_path, '/', 1) = id::text AND avatar_path ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}\.(jpg|png|webp)$'));
+CREATE POLICY profile_photos_read ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'profile-photos' AND (storage.foldername(name))[1] = (SELECT auth.uid())::text);
+CREATE POLICY profile_photos_insert ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'profile-photos' AND (storage.foldername(name))[1] = (SELECT auth.uid())::text);
+CREATE POLICY profile_photos_delete ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'profile-photos' AND (storage.foldername(name))[1] = (SELECT auth.uid())::text);

@@ -186,6 +186,7 @@ export type Database = {
       profiles: {
         Row: {
           adult: boolean
+          avatar_path: string | null
           bio: string
           gender: string
           id: string
@@ -198,6 +199,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           adult?: boolean
+          avatar_path?: string | null
           bio?: string
           gender?: string
           id: string
@@ -209,6 +211,7 @@ export type Database = {
         }
         Update: {
           adult?: boolean
+          avatar_path?: string | null
           bio?: string
           gender?: string
           id?: string

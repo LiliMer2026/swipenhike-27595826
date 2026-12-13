@@ -42,3 +42,7 @@ use the editor.
 - Keep profile action eligibility in `src/lib/profile-actions.ts`; navigate only after the profile mutation and session refresh succeed to avoid leaving failed saves.
 
 - Use the shared Shadcn Calendar and app-styled time popover in `src/components/plan-datetime.tsx`; serialize to the existing local datetime field so publication validation stays unchanged.
+
+- Keep selectable meetup image keys and URL resolution in `src/lib/meetup-images.ts`; persist `image_key` and resolve it consistently in discovery, stories and My plans.
+- Store profile photos in the private `profile-photos` bucket under the authenticated user's folder; verify ownership and file existence before saving the profile path.
+- Keep discovery filters in URL search state and use shared `FilterSelect` controls so location, date and pace remain consistent across reloads.
