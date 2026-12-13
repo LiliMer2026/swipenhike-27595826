@@ -75,5 +75,9 @@
 - [ ] Punto de salida exacto al publicar: hoy la distancia de las quedadas nuevas se calcula con la zona elegida (aproximada).
 - [x] Mis planes: unificar las acciones y evitar botones en dos niveles.
 - [ ] Invitaciones: cualquier persona apuntada (organiza o aceptada) invita a otra; la invitada acepta (envía solicitud) o rechaza desde la pestaña Invitaciones.
-- [ ] Alinear «Ver detalle» y «Retirar solicitud» en una fila bajo el texto descriptivo de cada solicitud.
-- [ ] Alinear «¿Qué tal la quedada?» y «Eliminar de mi lista» en una misma fila.
+- [x] Alinear «Ver detalle» y «Retirar solicitud» en una fila bajo el texto descriptivo de cada solicitud.
+- [x] Alinear «¿Qué tal la quedada?» y «Eliminar de mi lista» en una misma fila.
+- [ ] Vista previa del mapa de Wikiloc al añadir el enlace de la ruta en quedadas de trekking (publicar, editar y detalle).
+- [x] Hacer más legible el botón «Ver plan» de la tarjeta de swipe.
+- [x] Hacer más legibles los textos de la tarjeta de rutas en Descubrir.
+- [ ] Tarjetas de Descubrir: mostrar cuánta gente hay apuntada y la temperatura estimada.

@@ -99,6 +99,13 @@
       "when": 1797181674104,
       "tag": "0013_private_meetup_memories",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1797190060739,
+      "tag": "0014_meetup_invitations",
+      "breakpoints": true
     }
   ]
 }

@@ -388,3 +388,28 @@
 .plan-tabs>button{min-width:0;padding-inline:8px}
 .plan-request-foot>p{order:-1}
 .plan-request-foot>button,.plan-request-foot>a{flex:1 1 0;min-width:0;height:40px}
+.invite-dialog{max-width:520px;max-height:calc(100dvh - 32px);overscroll-behavior:contain}
+.invite-search{display:grid;gap:8px;font-size:12px}
+.invite-search-field{position:relative;display:flex;align-items:center}
+.invite-search-field svg{position:absolute;left:14px;width:16px;height:16px;color:var(--primary);pointer-events:none}
+.invite-search-field input{width:100%;height:46px;padding:0 14px 0 40px;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:12px;font-size:13px;outline:none}
+.invite-search-field input:focus-visible{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.invite-results{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.invite-results li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+.invite-results li div{display:grid;min-width:0}.invite-results li div b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.invite-results li div span{font-size:11px;color:var(--muted-foreground)}
+.invite-retry{background:none;border:0;padding:0;color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.plan-request-foot>p b{color:var(--foreground);font-weight:500}
+.plan-tab-count{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--primary);color:var(--primary-foreground);font-size:10px;line-height:18px;text-align:center}
+.plan-tabs>button[aria-pressed=true] .plan-tab-count{background:var(--background);color:var(--foreground)}
+.discovery-home .swipe-card .featured-footer button{height:44px;padding:0 20px;gap:8px;background:var(--primary);color:var(--primary-foreground);border:0;font-size:14px;font-weight:600;letter-spacing:0;box-shadow:0 6px 18px oklch(0 0 0 / .35)}
+.discovery-home .swipe-card .featured-footer button svg{width:16px;height:16px}
+.discovery-home .swipe-card .card-shade{background:linear-gradient(180deg,oklch(0 0 0 / .42) 0%,oklch(0 0 0 / .08) 22%,oklch(0 0 0 / .3) 42%,oklch(0 0 0 / .78) 68%,oklch(0 0 0 / .92) 100%)}
+.discovery-home .swipe-card .featured-content{text-shadow:0 1px 3px oklch(0 0 0 / .55)}
+.discovery-home .swipe-card .featured-content .featured-date{font-size:13px;font-weight:500;opacity:1}
+.discovery-home .swipe-card .featured-content>p{font-size:14px;opacity:1}
+.discovery-home .swipe-card .featured-stats>span{font-size:11px;font-weight:500;opacity:1}
+.discovery-home .swipe-card .featured-stats small{font-size:13px}
+.discovery-home .swipe-card .featured-footer .organizer b{font-size:13px}
+.discovery-home .swipe-card .featured-footer .organizer span:not(.avatar){font-size:12px;opacity:.92}
+.discovery-home .swipe-card .featured-footer button{text-shadow:none}
+.discovery-home .swipe-card .featured-stats>span{font-size:10.5px;letter-spacing:.03em;white-space:nowrap}

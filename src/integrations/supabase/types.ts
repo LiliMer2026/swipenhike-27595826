@@ -81,6 +81,59 @@ export type Database = {
           },
         ]
       }
+      invitations: {
+        Row: {
+          created_at: string
+          id: string
+          invitee_id: string
+          inviter_id: string
+          meetup_id: string
+          responded_at: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          invitee_id: string
+          inviter_id: string
+          meetup_id: string
+          responded_at?: string | null
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          invitee_id?: string
+          inviter_id?: string
+          meetup_id?: string
+          responded_at?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invitations_invitee_id_fkey"
+            columns: ["invitee_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invitations_inviter_id_fkey"
+            columns: ["inviter_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invitations_meetup_id_fkey"
+            columns: ["meetup_id"]
+            isOneToOne: false
+            referencedRelation: "meetups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       meetup_links: {
         Row: {
           meetup_id: string
@@ -558,6 +611,10 @@ export type Database = {
     Functions: {
       archive_my_meetup: { Args: { meetup_id: string }; Returns: undefined }
       can_add_meetup_memory: { Args: { p_meetup: string }; Returns: boolean }
+      can_invite_to_meetup: {
+        Args: { p_invitee: string; p_meetup: string }
+        Returns: boolean
+      }
       can_review: {
         Args: { m_id: string; target_id: string }
         Returns: boolean
@@ -574,6 +631,10 @@ export type Database = {
         Returns: undefined
       }
       profile_visible: { Args: { p_id: string }; Returns: boolean }
+      respond_invitation: {
+        Args: { p_accept: boolean; p_invitation: string }
+        Returns: boolean
+      }
       set_meetup_memory_story: { Args: { p_photo: string }; Returns: undefined }
       waitlist_position: { Args: { p_meetup: string }; Returns: number }
     }
