@@ -1,3 +1,5 @@
+- [x] Perfil: campos redondeados y luminosos con tinte lima.
+- [x] Descubrir: más espacio entre stories, filtros y tarjetas.
 - [x] Mis planes: destacar y separar títulos de sección.
 - [x] Ver detalle: verde al pasar el cursor; contador de Descubrir con letra mayor.
 - [x] Mis planes: textos de tarjetas en blanco y superficies con color oliva.
