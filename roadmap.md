@@ -109,3 +109,6 @@
 - [x] Mis planes en ordenador: tarjetas en grid de dos columnas, menos alargadas.
 - [x] Renombrar pestaña «Álbumes» a «Comunidad»: sección de perfiles compatibles con invitación a tus rutas; álbumes orientados a «fotos con tu comunidad».
 - [x] Mostrar la foto de perfil en los perfiles compatibles de Comunidad.
+
+- [x] Quitar el fondo blanco del organizador en las tarjetas de swipe y comprobar su legibilidad.
+- [x] Dividir fecha y hora en dos campos del mismo ancho y reducir ligeramente el texto de los campos.
