@@ -3,7 +3,7 @@ import { useServerFn } from '@tanstack/react-start';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { ArrowUpRight, LogOut, MapPin } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, LogOut, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useRitmoSession } from '@/components/ritmo-session';
 import { saveProfile, deleteAccount } from '@/lib/meetups.functions';
@@ -68,10 +68,10 @@ function Profile() {
       setBusy(false);
     }}>
       <label>Nombre<input name="name" required minLength={2} maxLength={80} defaultValue={profile?.name || ''}/></label>
-      <label>Género declarado<select name="gender" defaultValue={profile?.gender || 'mujer'}><option value="mujer">Mujer</option><option value="hombre">Hombre</option><option value="otro">Otro</option></select></label>
-      <label>¿De qué zona de Madrid eres?<select name="zone" defaultValue={profile?.zone || ''}><option value="">Sin indicar</option>{MADRID_ZONES.map(zone => <option key={zone} value={zone}>{zone}</option>)}</select></label>
+      <label>Género declarado<span className="form-select-control"><select name="gender" defaultValue={profile?.gender || 'mujer'}><option value="mujer">Mujer</option><option value="hombre">Hombre</option><option value="otro">Otro</option></select><ChevronDown aria-hidden="true"/></span></label>
+      <label>¿De qué zona de Madrid eres?<span className="form-select-control"><select name="zone" defaultValue={profile?.zone || ''}><option value="">Sin indicar</option>{MADRID_ZONES.map(zone => <option key={zone} value={zone}>{zone}</option>)}</select><ChevronDown aria-hidden="true"/></span></label>
       <label>Ritmo running · min/km<input type="number" name="pace" min={2} max={15} step="0.1" defaultValue={profile?.pace || 6}/></label>
-      <label>Ritmo trekking<select name="trek_pace" defaultValue={profile?.trek_pace || 'moderado'}>{TREK_PACES.map(pace => <option key={pace.value} value={pace.value}>{pace.label}</option>)}</select></label>
+      <label>Ritmo trekking<span className="form-select-control"><select name="trek_pace" defaultValue={profile?.trek_pace || 'moderado'}>{TREK_PACES.map(pace => <option key={pace.value} value={pace.value}>{pace.label}</option>)}</select><ChevronDown aria-hidden="true"/></span></label>
       <label>Última ruta · km<input type="number" name="last_km" min={0} max={200} step="0.1" defaultValue={profile?.last_km || 10}/></label>
       <label>Desnivel de tu última ruta · m<input type="number" name="last_elevation" min={0} max={10000} defaultValue={profile?.last_elevation || 300}/></label>
       <label className="wide">Sobre ti<textarea name="bio" maxLength={1000} defaultValue={profile?.bio || ''} placeholder="Qué te gusta hacer ahí fuera…"/></label>
