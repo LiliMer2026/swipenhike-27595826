@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { canAddMemory, ownsMemoryPath } from '@/lib/meetup-memories';
+import { canAddMemory, canPublishMemory, ownsMemoryPath } from '@/lib/meetup-memories';
 describe('Fotos de una quedada', () => {
+  it('solo permite publicar el story elegido por su propietario', () => {
+    expect(canPublishMemory({ profile_id: 'lili', is_story: true }, 'lili')).toBe(true);
+    expect(canPublishMemory({ profile_id: 'lili', is_story: false }, 'lili')).toBe(false);
+    expect(canPublishMemory({ profile_id: 'paula', is_story: true }, 'lili')).toBe(false);
+  });
   it('permite recuerdos de una realizada a quien organiza o fue aceptado', () => {
     expect(canAddMemory('realizada', true, false)).toBe(true);
     expect(canAddMemory('realizada', false, true)).toBe(true);

@@ -1,7 +1,7 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
-import { ownsMemoryPath } from './meetup-memories';
+import { canPublishMemory, ownsMemoryPath } from './meetup-memories';
 
 export const listMemories = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth])
   .inputValidator(z.object({ meetupId: z.uuid().optional() }))
@@ -13,7 +13,10 @@ export const listMemories = createServerFn({ method: 'GET' }).middleware([requir
     if (!photos.length) return [];
     const { data: signed, error: urlError } = await context.supabase.storage.from('meetup-memories').createSignedUrls(photos.map(photo => photo.path), 3600);
     if (urlError) throw new Error('No pudimos abrir tus fotos.');
-    return photos.map(photo => ({ ...photo, url: signed?.find(item => item.path === photo.path)?.signedUrl ?? '' }));
+    const { data: published, error: publishedError } = await context.supabase.from('published_stories').select('memory_id').eq('profile_id', context.userId).in('memory_id', photos.map(photo => photo.id));
+    if (publishedError) throw new Error('No pudimos comprobar tus stories publicados.');
+    const publishedIds = new Set((published ?? []).map(story => story.memory_id));
+    return photos.map(photo => ({ ...photo, published: publishedIds.has(photo.id), url: signed?.find(item => item.path === photo.path)?.signedUrl ?? '' }));
   });
 export const addMemory = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
   .inputValidator(z.object({ meetupId: z.uuid(), path: z.string().max(160) }))
@@ -43,5 +46,22 @@ export const removeMemory = createServerFn({ method: 'POST' }).middleware([requi
     if (fileError) throw new Error('No se pudo eliminar la foto.');
     const { error } = await context.supabase.from('meetup_memories').delete().eq('id', data.id).eq('profile_id', context.userId);
     if (error) throw new Error('No se pudo quitar la foto del álbum.');
+    return true;
+  });
+
+export const publishMemoryStory = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator(z.object({ id: z.uuid() }))
+  .handler(async ({ data, context }) => {
+    const { data: memory } = await context.supabase.from('meetup_memories').select('id,profile_id,meetup_id,path,is_story').eq('id', data.id).eq('profile_id', context.userId).maybeSingle();
+    if (!memory || !canPublishMemory(memory, context.userId)) throw new Error('Elige primero una foto tuya para crear el story.');
+    const { error } = await context.supabase.from('published_stories').upsert({ memory_id: memory.id, meetup_id: memory.meetup_id, profile_id: context.userId, photo_path: memory.path, published_at: new Date().toISOString() }, { onConflict: 'profile_id,meetup_id' });
+    if (error) throw new Error('No pudimos publicar el story. La quedada debe estar realizada.');
+    return true;
+  });
+export const unpublishMemoryStory = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator(z.object({ id: z.uuid() }))
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase.from('published_stories').delete().eq('memory_id', data.id).eq('profile_id', context.userId);
+    if (error) throw new Error('No pudimos retirar el story.');
     return true;
   });

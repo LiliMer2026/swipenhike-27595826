@@ -559,3 +559,19 @@
 .request-accordion-trigger .request-name{min-width:0;overflow-wrap:anywhere}
 .request-accordion-trigger>svg{width:14px;height:14px}
 .request-accordion-content{padding:0 0 14px}
+
+/* Confirmed group shared by discovery, plan cards and detail. */
+.plan-attendees{min-width:0;color:inherit;font-size:13px}
+.plan-attendees h3{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:500;margin:0 0 12px}.plan-attendees h3 svg{width:18px;height:18px}
+.plan-attendees>p{font-size:13px;line-height:1.6}
+.attendee-summary{display:flex;align-items:center;gap:10px;min-width:0;text-align:left}
+.attendee-summary>span:last-child{min-width:0;display:grid;gap:4px}.attendee-summary b{font-size:13px;font-weight:500}.attendee-summary>span:last-child>span{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.attendee-avatars{display:flex;flex-shrink:0}.attendee-avatars:empty{display:none}.attendee-avatars .avatar{width:30px;height:30px;border:2px solid var(--card);margin-left:-8px}.attendee-avatars .avatar:first-child{margin-left:0}
+.plan-attendees .avatar{overflow:hidden}.plan-attendees .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.attendee-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0}.attendee-list li{display:flex;align-items:center;gap:9px;min-width:0;overflow-wrap:anywhere}.attendee-list li>span:last-child{min-width:0}.attendee-list small{display:block;font-size:12px;color:var(--primary);margin-top:3px}
+.plan-card>.plan-attendees{margin:0 20px 18px;padding-top:14px;border-top:1px solid var(--border)}.attendee-expandable summary{cursor:pointer;list-style:none;min-height:40px}.attendee-expandable summary:after{content:'+';margin-left:auto;color:var(--primary);font-size:20px}.attendee-expandable[open] summary:after{content:'−'}.attendee-expandable[open] .attendee-list{margin-top:16px}
+.discovery-home .swipe-card .featured-footer{flex-direction:column;align-items:stretch;gap:12px}.discovery-home .swipe-card .featured-content{bottom:24px}.discovery-home .swipe-card .attendee-summary{color:var(--photo)}
+.memory-publication{display:grid;gap:8px;padding-top:12px}.memory-publication p{font-size:12px;line-height:1.5}.memory-publication button{width:100%;height:auto;min-height:38px;white-space:normal}
+.story-publication{position:absolute;bottom:18px;left:24px;right:24px;z-index:4}.story-publication .memory-publication{padding:12px;border:1px solid var(--modal-glass-edge);border-radius:12px;background:var(--modal-glass-surface);backdrop-filter:blur(16px);color:var(--photo)}.story-with-publication .story-caption{bottom:180px}.story-with-publication .story-bottom{bottom:146px}
+.plan-tabs{gap:8px}.plan-tabs>button{min-height:44px;padding-inline:12px;gap:6px;font-size:13px;white-space:nowrap}.plan-tab-count{flex-shrink:0;font-size:11px}
+@media(max-width:420px){.plan-tabs{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.8fr) minmax(0,1.1fr);gap:6px}.plan-tabs>button{width:100%;padding-inline:8px;gap:5px;font-size:12px}.attendee-list{grid-template-columns:1fr}.discovery-home .swipe-card .featured-content{left:20px;right:20px}.plan-card>.plan-attendees{margin-inline:18px}}

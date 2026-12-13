@@ -24,6 +24,7 @@ import { listInvitations,respondInvitation } from '@/lib/invitations.functions';
 import { DropdownMenu,DropdownMenuTrigger,DropdownMenuContent,DropdownMenuItem } from '@/components/ui/dropdown-menu';
 import { Accordion,AccordionItem,AccordionTrigger,AccordionContent } from '@/components/ui/accordion';
 import { meetupImage } from '@/lib/meetup-images';
+import { PlanAttendees } from '@/components/plan-attendees';
 type Request=Database['public']['Tables']['requests']['Row'];
 export const Route=createFileRoute('/mis-planes')({head:()=>pageMeta('Mis planes','Consulta tus solicitudes y organiza tus quedadas de Swipe & Hike.'),component:Plans});
 const STAGES:{stage:PlanStage;title:string;badge:string}[]=[{stage:'proxima',title:'Próximas',badge:'Próxima'},{stage:'terminada',title:'Terminadas',badge:'Terminada'},{stage:'cancelada',title:'Canceladas',badge:'Cancelada'}];
@@ -35,6 +36,7 @@ function PlanCard({plan,badge,stage,tone,children}:{plan:Meetup;badge:ReactNode;
   return <article className={`plan-card plan-card-${stage}${tone?` plan-card-tone-${tone}`:''}`} aria-label={plan.title}>
     <div className="plan-card-head"><div className="plan-card-cover"><img src={meetupImage(plan).url} width={640} height={360} loading="lazy" alt=""/><div className="plan-card-cover-badge">{typeof badge==='string'?<span className={`plan-badge plan-badge-${stage}`}>{badge}</span>:badge}</div></div>
       <div className="plan-card-copy"><p className="plan-card-date">{dateLabel(plan.starts_at)}</p><h3>{plan.title}</h3><p>{plan.location}</p><p className="plan-card-sport">{sportLine(plan)}</p></div></div>
+    <PlanAttendees meetupId={plan.id} variant="expandable"/>
     {children}
   </article>;
 }
@@ -54,7 +56,7 @@ function Plans(){
     const {data:signed}=paths.length?await supabase.storage.from('profile-photos').createSignedUrls(paths,3600):{data:[]};
     setPhotos(Object.fromEntries((profiles||[]).map(v=>[v.id,signed?.find(item=>item.path===v.avatar_path)?.signedUrl??''])));
     const waits=await Promise.all((r.data||[]).filter(v=>v.profile_id===user.id&&v.status==='espera').map(async v=>{const {data:place}=await supabase.rpc('waitlist_position',{p_meetup:v.meetup_id});return [v.meetup_id,place??0] as const;}));setPositions(Object.fromEntries(waits));
-    setPlans(p.data||[]);setRequests(r.data||[]);setLinks(Object.fromEntries((l.data||[]).map(v=>[v.meetup_id,v.whatsapp_url])));setLoading(false);
+    setPlans(p.data||[]);setRequests(r.data||[]);setLinks(Object.fromEntries((l.data||[]).map(v=>[v.meetup_id,v.whatsapp_url])));setLoading(false);void client.invalidateQueries({queryKey:['plan-attendees']});
   }
   useEffect(()=>{void load();},[user?.id]);
   const client=useQueryClient();

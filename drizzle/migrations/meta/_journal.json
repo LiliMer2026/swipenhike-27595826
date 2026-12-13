@@ -134,6 +134,13 @@
       "when": 1797190901556,
       "tag": "0018_profile_photos_visible_to_members",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797195890762,
+      "tag": "0019_published_stories_and_plan_attendees",
+      "breakpoints": true
     }
   ]
 }

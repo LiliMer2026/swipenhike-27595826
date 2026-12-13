@@ -124,5 +124,9 @@
 - [x] Permitir fotos de la galería móvil con preparación automática de tamaño y formato.
 - [x] Sustituir Editar por Fotos y stories en los planes terminados y bloquear su edición.
 
-- [ ] Añadir opción de subir el story: pendiente de confirmar el destino.
+- [ ] Publicar voluntariamente el story en la app y poder retirarlo.
 - [ ] Mostrar quiénes van en los planes, solo asistentes aceptados y sin contactos privados.
+
+- [ ] Corregir los gestos de la tarjeta de swipe en móvil y verificarlos con movimientos táctiles.
+
+- [ ] Ajustar el espacio lateral del tab Invitaciones y su contador en Mis planes.

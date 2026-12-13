@@ -20,6 +20,7 @@ import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as PublicarRouteImport } from './routes/publicar'
 import { Route as QuedadaIdRouteImport } from './routes/quedada.$id'
 import { Route as ApiPublicMeetupImageIdRouteImport } from './routes/api.public.meetup-image.$id'
+import { Route as ApiPublicStoryImageIdRouteImport } from './routes/api.public.story-image.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +77,11 @@ const ApiPublicMeetupImageIdRoute = ApiPublicMeetupImageIdRouteImport.update({
   path: '/api/public/meetup-image/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicStoryImageIdRoute = ApiPublicStoryImageIdRouteImport.update({
+  id: '/api/public/story-image/$id',
+  path: '/api/public/story-image/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/publicar': typeof PublicarRoute
   '/quedada/$id': typeof QuedadaIdRoute
   '/api/public/meetup-image/$id': typeof ApiPublicMeetupImageIdRoute
+  '/api/public/story-image/$id': typeof ApiPublicStoryImageIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -102,6 +109,7 @@ export interface FileRoutesByTo {
   '/publicar': typeof PublicarRoute
   '/quedada/$id': typeof QuedadaIdRoute
   '/api/public/meetup-image/$id': typeof ApiPublicMeetupImageIdRoute
+  '/api/public/story-image/$id': typeof ApiPublicStoryImageIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -116,6 +124,7 @@ export interface FileRoutesById {
   '/publicar': typeof PublicarRoute
   '/quedada/$id': typeof QuedadaIdRoute
   '/api/public/meetup-image/$id': typeof ApiPublicMeetupImageIdRoute
+  '/api/public/story-image/$id': typeof ApiPublicStoryImageIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,6 +140,7 @@ export interface FileRouteTypes {
     | '/publicar'
     | '/quedada/$id'
     | '/api/public/meetup-image/$id'
+    | '/api/public/story-image/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -144,6 +154,7 @@ export interface FileRouteTypes {
     | '/publicar'
     | '/quedada/$id'
     | '/api/public/meetup-image/$id'
+    | '/api/public/story-image/$id'
   id:
     | '__root__'
     | '/'
@@ -157,6 +168,7 @@ export interface FileRouteTypes {
     | '/publicar'
     | '/quedada/$id'
     | '/api/public/meetup-image/$id'
+    | '/api/public/story-image/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -171,6 +183,7 @@ export interface RootRouteChildren {
   PublicarRoute: typeof PublicarRoute
   QuedadaIdRoute: typeof QuedadaIdRoute
   ApiPublicMeetupImageIdRoute: typeof ApiPublicMeetupImageIdRoute
+  ApiPublicStoryImageIdRoute: typeof ApiPublicStoryImageIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -252,6 +265,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMeetupImageIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/story-image/$id': {
+      id: '/api/public/story-image/$id'
+      path: '/api/public/story-image/$id'
+      fullPath: '/api/public/story-image/$id'
+      preLoaderRoute: typeof ApiPublicStoryImageIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -267,6 +287,7 @@ const rootRouteChildren: RootRouteChildren = {
   PublicarRoute: PublicarRoute,
   QuedadaIdRoute: QuedadaIdRoute,
   ApiPublicMeetupImageIdRoute: ApiPublicMeetupImageIdRoute,
+  ApiPublicStoryImageIdRoute: ApiPublicStoryImageIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

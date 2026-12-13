@@ -355,6 +355,56 @@ export type Database = {
         }
         Relationships: []
       }
+      published_stories: {
+        Row: {
+          id: string
+          meetup_id: string
+          memory_id: string
+          photo_path: string
+          profile_id: string
+          published_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          meetup_id: string
+          memory_id: string
+          photo_path: string
+          profile_id: string
+          published_at?: string
+        }
+        Update: {
+          id?: string
+          meetup_id?: string
+          memory_id?: string
+          photo_path?: string
+          profile_id?: string
+          published_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "published_stories_meetup_id_fkey"
+            columns: ["meetup_id"]
+            isOneToOne: false
+            referencedRelation: "meetups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "published_stories_memory_id_fkey"
+            columns: ["memory_id"]
+            isOneToOne: true
+            referencedRelation: "meetup_memories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "published_stories_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       reports: {
         Row: {
           id: string
@@ -635,6 +685,16 @@ export type Database = {
       dismiss_request: { Args: { request_id: string }; Returns: undefined }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       leave_meetup: { Args: { request_id: string }; Returns: undefined }
+      meetup_attendees: {
+        Args: { p_meetup: string }
+        Returns: {
+          avatar_path: string
+          is_organizer: boolean
+          name: string
+          profile_id: string
+          request_status: string
+        }[]
+      }
       meetup_going_counts: {
         Args: Record<PropertyKey, never>
         Returns: {

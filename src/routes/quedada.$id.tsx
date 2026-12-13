@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { MeetupDetail } from '@/components/meetup-detail';
 import { MeetupMap } from '@/components/meetup-map';
 import { ShareMeetup } from '@/components/share-meetup';
+import { PlanAttendees } from '@/components/plan-attendees';
 import { meetupQuery } from '@/lib/meetups.functions';
 import { dateLabel, durationLabel, isFull, timeLabel, trekPaceLabel } from '@/lib/meetups';
 import { meetupImage } from '@/lib/meetup-images';
@@ -45,6 +46,7 @@ function SharedMeetup() {
       {(running || meetup.trek_pace) && <li><Gauge/>{running ? `Ritmo ${meetup.pace} min/km` : `Ritmo ${trekPaceLabel(meetup.trek_pace).toLowerCase()}`}</li>}
       <li><Users/>{closed ? (meetup.status === 'cancelada' ? 'Quedada cancelada' : past ? 'Esta quedada ya pasó' : 'Inscripciones cerradas') : isFull(meetup) ? 'Grupo completo · hay lista de espera' : `${meetup.spots} ${meetup.spots === 1 ? 'plaza libre' : 'plazas libres'}`}</li>
     </ul>
+    <PlanAttendees meetupId={meetup.id}/>
     {meetup.description && <p>{meetup.description}</p>}
     <MeetupMap routeUrl={meetup.route_url}/>
     <div className="shared-plan-actions">
