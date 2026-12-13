@@ -57,6 +57,13 @@
       "when": 1797166209547,
       "tag": "0007_meetup_custom_images",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797166391434,
+      "tag": "0008_demo_meetups_accept_requests",
+      "breakpoints": true
     }
   ]
 }

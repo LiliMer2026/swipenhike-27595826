@@ -43,7 +43,9 @@ use the editor.
 
 - Use the shared Shadcn Calendar and app-styled time popover in `src/components/plan-datetime.tsx`; serialize to the existing local datetime field so publication validation stays unchanged.
 
-- Keep selectable meetup image keys and URL resolution in `src/lib/meetup-images.ts`; persist `image_key` and resolve it consistently in discovery, stories and My plans.
+- Keep meetup image keys, per-sport publish templates (`templateImages`) and URL resolution (`meetupImage`) in `src/lib/meetup-images.ts` so every view shows the same cover.
+- Organizer-uploaded covers live in the private `meetup-images` bucket (public buckets are blocked) under the user's folder, stored as `meetups.image_path` and served by `/api/public/meetup-image/$id`, which reads as an anonymous visitor so only publicly visible plans resolve.
+- Demo meetups accept join requests (they stay pending, having no organizer); the detail dialog says so.
 - Store profile photos in the private `profile-photos` bucket under the authenticated user's folder; verify ownership and file existence before saving the profile path.
 - Keep discovery filters in URL search state and use shared `FilterSelect` controls so location, date and pace remain consistent across reloads.
 - Keep pace-mismatch rules (`paceWarning`) in `src/lib/meetups.ts` and show them through the detail dialog so swipe, stories and buttons warn identically.

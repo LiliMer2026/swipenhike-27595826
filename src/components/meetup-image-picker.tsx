@@ -18,7 +18,7 @@ export function MeetupImagePicker({ sport, value, onChange, file, onFile }: {
   }, [file]);
   return <fieldset className="meetup-image-picker wide"><legend>Imagen del plan</legend>
     <p>Elige una plantilla o sube una foto tuya (JPG, PNG o WebP, hasta 5 MB).</p>
-    <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" aria-label="Subir foto propia" className="sr-only" onChange={event => {
+    <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" aria-hidden="true" tabIndex={-1} className="sr-only" onChange={event => {
       const next = event.target.files?.[0]; event.target.value = ''; if (!next) return;
       const error = profilePhotoError(next); if (error) { toast.error(error); return; }
       onFile(next); onChange('custom');

@@ -1,7 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
-import { Images } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Images } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { StoryCanvas, StoryViewer } from '@/components/meetup-stories';
 import { useRitmoSession } from '@/components/ritmo-session';
@@ -47,7 +48,30 @@ function Albums() {
       ? <button type="button" key={tile.photo.key} className="album-tile" onClick={() => setPhoto(tile.photo)} aria-label={`Ver foto: ${tile.photo.label}`}><img src={tile.photo.url} alt="" width={400} height={400} loading={index < 6 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'auto'}/></button>
       : <button type="button" key={`story-${tile.story.id}`} className="album-tile album-story" onClick={() => setStory(tile.index)} aria-label={`Ver tu story: ${tile.story.title}`}><StoryCanvas story={tile.story}/><span className="album-story-label"><b>{tile.story.title}</b>{dateLabel(tile.story.starts_at)}</span></button>)}</div>
     <p>Las fotos son de ejemplo: todavía no hay fotografías de quedadas reales.</p>
-    {photo && <Dialog open onOpenChange={open => { if (!open) setPhoto(null); }}><DialogContent className="album-dialog"><DialogTitle>{photo.label}</DialogTitle><DialogDescription>Foto de ejemplo</DialogDescription><img className="album-full" src={photo.url} alt={photo.label}/></DialogContent></Dialog>}
+    {photo && <PhotoCarousel start={meetupImages.findIndex(item => item.key === photo.key)} onClose={() => setPhoto(null)}/>}
     {story !== null && <StoryViewer items={stories} start={story} onClose={() => setStory(null)}/>}
   </main>;
+}
+
+/** Opened photo as a carousel: swipe (native scroll snap), arrows or keyboard move between the album photos. */
+function PhotoCarousel({ start, onClose }: { start: number; onClose: () => void }) {
+  const track = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(Math.max(0, start));
+  const go = (index: number, smooth = true) => {
+    const node = track.current; if (!node) return;
+    node.scrollTo({ left: index * node.clientWidth, behavior: smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+  };
+  const current = meetupImages[active] ?? meetupImages[0];
+  return <Dialog open onOpenChange={open => { if (!open) onClose(); }}><DialogContent className="album-dialog" onOpenAutoFocus={() => go(Math.max(0, start), false)}
+    onKeyDown={event => { if (event.key === 'ArrowRight') go(Math.min(meetupImages.length - 1, active + 1)); if (event.key === 'ArrowLeft') go(Math.max(0, active - 1)); }}>
+    <DialogTitle>{current.label}</DialogTitle><DialogDescription>Foto de ejemplo · {active + 1} de {meetupImages.length}</DialogDescription>
+    <div className="album-carousel">
+      <div ref={track} className="album-track" role="group" aria-roledescription="carrusel" aria-label="Fotos del álbum" onScroll={event => { const node = event.currentTarget; if (node.clientWidth) setActive(Math.round(node.scrollLeft / node.clientWidth)); }}>
+        {meetupImages.map((item, index) => <div key={item.key} className="album-slide" aria-hidden={index !== active}><img src={item.url} alt={item.label} loading={Math.abs(index - start) < 2 ? 'eager' : 'lazy'}/></div>)}
+      </div>
+      <Button type="button" variant="ghost" size="icon" className="album-arrow album-arrow-prev" aria-label="Foto anterior" disabled={active === 0} onClick={() => go(active - 1)}><ChevronLeft/></Button>
+      <Button type="button" variant="ghost" size="icon" className="album-arrow album-arrow-next" aria-label="Foto siguiente" disabled={active === meetupImages.length - 1} onClick={() => go(active + 1)}><ChevronRight/></Button>
+    </div>
+    <div className="album-dots" aria-hidden="true">{meetupImages.map((item, index) => <i key={item.key} className={index === active ? 'is-active' : ''}/>)}</div>
+  </DialogContent></Dialog>;
 }

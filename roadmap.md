@@ -1,14 +1,15 @@
 # Swipe & Hike
+- [x] Dos quedadas terminadas de ejemplo (una organizada por Lili, otra a la que fue) para ver las valoraciones.
+- [x] Álbumes: la foto abierta es un carrusel para pasar entre fotos.
+- [x] Icono del logo eliminado.
 - [x] Stories sin botón de guardar; en Álbumes aparecen los stories de tus propias quedadas.
-- [ ] Las quedadas de ejemplo admiten solicitudes, que se quedan como pendientes.
-- [ ] Dos solicitudes de perfiles inventados en «Una mañana entre pinos» para ver cómo llegan en Organizo.
-- [ ] Perfil: botones de sesión separados del histórico y a todo el ancho.
-- [ ] Imagen del plan: 4 plantillas por tipo de actividad y opción de subir una foto propia.
+- [x] Las quedadas de ejemplo admiten solicitudes, que se quedan como pendientes.
+- [x] Dos solicitudes de perfiles inventados en «Una mañana entre pinos» para ver cómo llegan en Organizo.
+- [x] Perfil: botones de sesión separados del histórico y a todo el ancho; sin el enlace de privacidad (ya está en el pie).
+- [x] Imagen del plan: 4 plantillas por tipo de actividad y opción de subir una foto propia.
 - [x] Flecha de «Ver ruta» alineada; selector de transporte personalizado con opción de ir en coche.
 - [x] Plan del equipo «La Barranca hasta el mirador» abierto a solicitudes para probar el envío; aviso claro en las quedadas propias.
-- [ ] Ver una solicitud recibida en «Organizo»: hace falta que otra cuenta real pida unirse a la quedada de Lili.
 - [x] Valoraciones: ruta y organizador por quien participa, acompañantes por quien organiza; nota y reseñas en el perfil.
-- [ ] Comprobar las valoraciones en la app con una quedada ya realizada: todavía no existe ninguna.
 - [x] Más quedadas de ejemplo con las 7 fotos nuevas, sin repetir imagen entre quedadas.
 - [x] Stories más grandes y juntos; barra de progreso y toque para pasar al siguiente.
 - [x] Recorrido como persona interesada en la quedada de Lili, comprobado con una cuenta temporal (la solicitud de prueba desaparece al terminar).
@@ -45,3 +46,4 @@
 - [ ] Aviso legal definitivo: faltan responsable y contacto, y revisión jurídica.
 - [ ] Segunda fase aún no implementada: subida de fotos a álbumes y stories propios, edición completa de quedadas y analítica de visitantes.
 - [ ] Verificación de aceptación entre dos cuentas, moderación y feedback pendiente: las sesiones temporales expiraron durante la comprobación.
+- [ ] Retirar antes de lanzar los perfiles inventados (Paula, Inés), sus solicitudes y las dos quedadas «ejemplo terminado».
