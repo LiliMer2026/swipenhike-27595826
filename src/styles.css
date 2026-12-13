@@ -280,3 +280,6 @@
 .discovery-home .deck-actions{position:absolute;bottom:16px;left:0;right:0;z-index:3;padding:0;pointer-events:none}
 .discovery-home .deck-actions button{pointer-events:auto}
 @media(max-width:760px){.discovery-home .expanded-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+/* Tabs sit close to the lists they switch */
+.page-content .plan-list{margin-top:14px;gap:14px}
+.page-content .plan-group>h2{margin:0}

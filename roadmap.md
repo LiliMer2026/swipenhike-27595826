@@ -1,4 +1,5 @@
 # Swipe & Hike
+- [x] Mis planes: pestañas más cerca de las listas de Próximas y Terminadas.
 - [x] Contacto de los perfiles inventados: un email inventado.
 - [x] Quitar el bloque «¿El próximo plan?» de Descubrir.
 - [x] Tarjetas de descubrimiento más grandes, visuales y editoriales.
