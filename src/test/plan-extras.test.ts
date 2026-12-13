@@ -1,9 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { cleanGear, gearSuggestions, goingLabel, meetupSchema, terrainLabel } from '@/lib/meetups';
-import { wikilocEmbedUrl, wikilocTrailId } from '@/lib/wikiloc';
+import { isWikilocAreaMap, wikilocEmbedUrl, wikilocTrailId } from '@/lib/wikiloc';
 import { forecastUrl, readTemperature } from '@/lib/weather';
 
 describe('Vista previa de Wikiloc', () => {
+  it('distingue el mapa de una zona y no inventa un recorrido', () => {
+    const link = 'https://es.wikiloc.com/wikiloc/map.do?sw=40.74646536653542%2C-3.875031864565139&ne=40.751891585400955%2C-3.8678691514776395&place=Collado%20de%20la%20Pedriza&page=1';
+    expect(isWikilocAreaMap(link)).toBe(true);
+    expect(wikilocEmbedUrl(link)).toBeNull();
+    expect(isWikilocAreaMap('https://wikiloc.com.evil.com/wikiloc/map.do')).toBe(false);
+    expect(isWikilocAreaMap('https://es.wikiloc.com/rutas-senderismo/ruta-16926316')).toBe(false);
+  });
   it('reconoce enlaces de rutas de Wikiloc y saca su mapa', () => {
     expect(wikilocTrailId('https://es.wikiloc.com/rutas-senderismo/siete-picos-desde-cercedilla-16926316')).toBe('16926316');
     expect(wikilocEmbedUrl('https://www.wikiloc.com/hiking-trails/la-pedriza-9876543')).toBe('https://www.wikiloc.com/wikiloc/embedv2.do?id=9876543&elevation=off&images=off&maptype=H');

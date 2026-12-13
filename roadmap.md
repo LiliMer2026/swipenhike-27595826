@@ -1,5 +1,6 @@
 - [x] Enlace de Wikiloc junto a la vista previa del mapa en el detalle y la página compartida (Wikiloc bloquea la carga en el entorno de comprobación).
-- [ ] Añadir Wikiloc a «Un respiro en La Pedriza»: falta el enlace real de la usuaria.
+- [x] Añadir el enlace enviado a «Un respiro en La Pedriza», identificado como mapa de zona.
+- [ ] Vista previa del recorrido de La Pedriza: falta el enlace de una ruta concreta (el enviado es un mapa de zona).
 - [x] Perfil: detectar barrio en Madrid o municipio fuera, sin guardar coordenadas (comprobación con respuestas simuladas).
 - [x] Publicar: evitar el azul claro del navegador en los campos rellenados.
 - [x] Detectar zona aproximada en el perfil con permiso, selección manual y comprobación móvil/ordenador.

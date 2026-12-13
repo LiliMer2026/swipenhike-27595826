@@ -12,3 +12,12 @@ export function wikilocEmbedUrl(value: string | null | undefined) {
   const id = wikilocTrailId(value);
   return id ? `https://www.wikiloc.com/wikiloc/embedv2.do?id=${id}&elevation=off&images=off&maptype=H` : null;
 }
+
+/** An area search is not a trail and cannot use Wikiloc's trail embed. */
+export function isWikilocAreaMap(value: string | null | undefined): boolean {
+  if (!value) return false;
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === 'https:' && (url.hostname === 'wikiloc.com' || url.hostname.endsWith('.wikiloc.com')) && url.pathname === '/wikiloc/map.do' && !wikilocTrailId(value);
+  } catch { return false; }
+}
