@@ -1,0 +1,3 @@
+- Keep meetup image keys, per-sport publish templates (`templateImages`) and URL resolution (`meetupImage`) in `src/lib/meetup-images.ts` so every view shows the same cover.
+- Keep calendar day math in `src/lib/plan-calendar.ts` using Madrid time so plan days match what people see.
+- Invitation rules: `src/lib/invitations.ts` + `can_invite_to_meetup`; community fit: `src/lib/community.ts`.

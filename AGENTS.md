@@ -43,7 +43,6 @@ use the editor.
 
 - Use the shared Shadcn Calendar and time popover in `src/components/plan-datetime.tsx`; serialize to the existing local datetime field so validation stays unchanged.
 
-- Keep meetup image keys, per-sport publish templates (`templateImages`) and URL resolution (`meetupImage`) in `src/lib/meetup-images.ts` so every view shows the same cover.
 - Organizer-uploaded covers live in the private `meetup-images` bucket (public buckets are blocked) under the user's folder, stored as `meetups.image_path` and served by `/api/public/meetup-image/$id`, which reads as an anonymous visitor so only publicly visible plans resolve.
 - Demo meetups accept join requests (they stay pending, having no organizer); do not display example badges or explanatory demo copy.
 - Store profile photos in the private `profile-photos` bucket under the authenticated user's folder; verify ownership and file existence before saving the profile path.
@@ -51,7 +50,6 @@ use the editor.
 - Keep pace-mismatch rules (`paceWarning`) in `src/lib/meetups.ts` and show them through the detail dialog so swipe, stories and buttons warn identically.
 - Reuse `StoryViewer`/`StoryCanvas` in discovery, albums and memories so presentation stays consistent; CSS progress starts paused under reduced motion and manual navigation stops autoplay.
 - Album stories are the viewer's own plans (organized or accepted), selected by `ownStories` in `src/lib/meetups.ts`; stories have no save action and `saved_stories` is unused.
-- Keep calendar day math in `src/lib/plan-calendar.ts` using Madrid time so plan days match what people see.
 - Person reviews go in `reviews` (both directions, gated by `can_review`), route ratings in `route_reviews`; profile averages come from `averageStars`.
 - Keep join-request transport choices and their labels in `src/lib/meetups.ts` (`transportOptions`, `transportLabel`) so the request form and the organizer view never drift apart.
 - Group My plans with `planStage` from `src/lib/plan-calendar.ts` and render each plan as one `PlanCard` holding its requests, so ownership stays visible.
@@ -60,7 +58,7 @@ use the editor.
 - Keep filter rules (bands, `matchesPlace`, `paceLevel`, waiting list) in `src/lib/meetups.ts`, day math in `plan-calendar.ts`, distance in `src/lib/geo.ts`; position stays in component state. Trek pace keeps stored values, labels only change.
 - The database sets waiting list vs pending (`guard_request`); withdrawing uses `leave_meetup`, which promotes the oldest waiting request. Never set request status from the client.
 - Plan share page is `/quedada/$id` via `getMeetup` and the anonymous `publicClient()`; never share the private WhatsApp link.
-- Discovery card size lives in `.discovery-home .swipe-deck` (page scrolls; `touch-action: pan-y`).
+- Discovery card size lives in `.discovery-home .swipe-deck` (page scrolls; `.swipe-card` uses `touch-action: none`).
 - Discover cover (`home-cover.tsx`, root shell, `/` only) renders before the app and folds straight into the sticky header on `coverSwipe`; keep the logo position stable, lock background focus/scroll, and show it once per app load.
 - Personal memories use `meetup-memories.functions.ts`, `meetup_memories` and the private `meetup-memories` bucket; only the uploader reads them, and only organizers or accepted members of completed plans may add them. Use signed URLs and `set_meetup_memory_story` for one story per person and plan.
 - Reuse `MemoriesPanel` for experience/organizer dialogs and `StoryViewer` image overrides for personal photos, so Albums and plan memories have the same view. `storyDismissSwipe` owns the downward-close rule; manual navigation stops autoplay without a pause button.
@@ -70,4 +68,3 @@ use the editor.
 - Finish swipe exits on transform completion, preserving release position; use keyed front cards and inert full-card previews for a seamless handoff.
 
 - Use `EditMeetup`/`editMeetup` with shared validation, ownership, completed-plan guard and free-place concurrency checks; keep actions in one row.
-- Invitation rules: `src/lib/invitations.ts` + `can_invite_to_meetup`; community fit: `src/lib/community.ts`.
