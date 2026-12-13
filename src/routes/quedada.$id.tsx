@@ -5,6 +5,7 @@ import { ArrowUpRight, CalendarDays, Clock, Gauge, MapPin, Mountain, Users } fro
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { MeetupDetail } from '@/components/meetup-detail';
+import { MeetupMap } from '@/components/meetup-map';
 import { ShareMeetup } from '@/components/share-meetup';
 import { meetupQuery } from '@/lib/meetups.functions';
 import { dateLabel, durationLabel, isFull, timeLabel, trekPaceLabel } from '@/lib/meetups';
@@ -45,6 +46,7 @@ function SharedMeetup() {
       <li><Users/>{closed ? (meetup.status === 'cancelada' ? 'Quedada cancelada' : past ? 'Esta quedada ya pasó' : 'Inscripciones cerradas') : isFull(meetup) ? 'Grupo completo · hay lista de espera' : `${meetup.spots} ${meetup.spots === 1 ? 'plaza libre' : 'plazas libres'}`}</li>
     </ul>
     {meetup.description && <p>{meetup.description}</p>}
+    <MeetupMap routeUrl={meetup.route_url}/>
     <div className="shared-plan-actions">
       {closed ? <Button asChild><Link to="/">Descubrir otras quedadas <ArrowUpRight/></Link></Button> : <Button onClick={() => setOpen(true)}>{isFull(meetup) ? 'Ver plan y lista de espera' : 'Ver plan y pedir unirme'} <ArrowUpRight/></Button>}
       <ShareMeetup meetup={meetup}/>

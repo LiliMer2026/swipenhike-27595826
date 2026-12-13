@@ -438,6 +438,13 @@
 .form-grid input,.form-grid select,.form-grid textarea{color-scheme:dark;caret-color:var(--foreground)}
 .form-grid input:autofill,.form-grid textarea:autofill{box-shadow:0 0 0 1000px var(--card) inset;color:var(--foreground);caret-color:var(--foreground)}
 .route-preview figcaption a{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.meetup-map{display:grid;gap:12px;min-width:0;margin:6px 0}
+.meetup-map>h3{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+.meetup-map>h3 svg{width:17px;height:17px;color:var(--primary)}
+.meetup-map .route-preview figcaption{line-height:1.6}
+.meetup-map .route-preview figcaption a{display:inline-flex;align-items:center;gap:4px}
+.meetup-map .route-preview figcaption svg{width:12px;height:12px}
+@media(max-width:760px){.meetup-map .route-preview iframe{height:250px}}
 .community-profiles{display:grid;gap:14px;margin-top:22px}
 .community-profiles>h2,.community-photos-title{font-size:20px;font-weight:400;margin:0}
 .community-photos-title{margin-top:36px}
