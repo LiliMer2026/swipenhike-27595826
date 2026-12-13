@@ -482,11 +482,15 @@
 :root{--profile-field-surface:color-mix(in oklch,var(--primary) 8%,var(--card));--profile-field-border:color-mix(in oklch,var(--primary) 18%,var(--border));--profile-field-ring:color-mix(in oklch,var(--primary) 22%,transparent)}
 .profile-form{gap:20px}
 .profile-form label{font-size:13px;gap:8px}
-.profile-form input:not([type="checkbox"]),.profile-form select,.profile-form textarea{background:var(--profile-field-surface);border-color:var(--profile-field-border);border-radius:12px;padding:11px 14px;font-size:16px;line-height:1.4;color:var(--foreground);transition:border-color .18s,box-shadow .18s}
+.profile-form input:not([type="checkbox"]),.profile-form select,.profile-form textarea,.form-grid .datetime-trigger{background:var(--profile-field-surface);border-color:var(--profile-field-border);border-radius:12px;padding:11px 14px;font-size:16px;line-height:1.4;color:var(--foreground);transition:border-color .18s,box-shadow .18s}
 .profile-form .form-select-control>select{padding-left:14px;padding-right:42px}
 .profile-form .form-select-control>svg{right:14px;color:var(--primary)}
+.form-grid .datetime-trigger{height:auto;min-height:46px;font-weight:400;gap:8px}
+.form-grid .datetime-trigger span{font-size:16px;line-height:1.4}
+.form-grid .plan-datetime legend{font-size:13px;margin-bottom:8px}
+.form-grid .datetime-trigger:hover{background:var(--profile-field-surface);border-color:var(--primary);color:var(--foreground)}
 .profile-form textarea{border-radius:12px;min-height:100px}
-.profile-form input:not([type="checkbox"]):focus-visible,.profile-form select:focus-visible,.profile-form textarea:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-color:var(--primary);box-shadow:0 0 0 5px var(--profile-field-ring)}
+.profile-form input:not([type="checkbox"]):focus-visible,.profile-form select:focus-visible,.profile-form textarea:focus-visible,.form-grid .datetime-trigger:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-color:var(--primary);box-shadow:0 0 0 5px var(--profile-field-ring)}
 .profile-form input::placeholder,.profile-form textarea::placeholder{color:var(--muted-foreground);opacity:1}
 .profile-form input:autofill,.profile-form textarea:autofill{box-shadow:0 0 0 1000px var(--profile-field-surface) inset}
 
