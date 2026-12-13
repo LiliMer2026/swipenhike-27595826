@@ -151,4 +151,4 @@
 
 - [x] Ampliar la portada con descripción y onboarding breve; la animación aportada es solo una referencia, sin vídeo insertado.
 
-- [x] Animación propia de mosaico fotográfico en la portada, inspirada en el vídeo sin incrustarlo.
+- [x] Retirar el mosaico animado de la portada a petición, conservando descripción y guía.
