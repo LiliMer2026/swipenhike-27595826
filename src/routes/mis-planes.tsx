@@ -84,7 +84,7 @@ function Plans(){
             {p.status==='realizada'&&r.status==='aceptada'&&<Feedback meetup={p} requestId={r.id} meetupId={p.id} organizerId={p.organizer_id}/>}
             {canInvite(p,user.id,r.status,now)&&<Button size="sm" variant="outline" onClick={()=>setInviting(p)}><UserPlus/>Invitar</Button>}
             {canLeaveRequest(r.status,stage)&&<Button size="sm" variant="outline" disabled={leaving.isPending} onClick={()=>{if(window.confirm(r.status==='aceptada'?'¿Dejar tu plaza en esta quedada? No podrás volver a pedirla.':'¿Retirar tu solicitud? No podrás volver a pedir unirte a esta quedada.'))leaving.mutate({data:{id:r.id}});}}><LogOut/>{r.status==='aceptada'?'Dejar mi plaza':r.status==='espera'?'Salir de la lista de espera':'Retirar solicitud'}</Button>}
-            {canRemoveRequest(r.status,stage)&&<Button size="sm" variant="outline" disabled={removing.isPending} onClick={()=>{if(window.confirm('¿Quitar esta quedada de tu lista? Se conservarán el histórico y las valoraciones.'))removing.mutate({data:{id:r.id}});}}><Trash2/>{stage==='proxima'?'Eliminar solicitud':'Eliminar de mi lista'}</Button>}
+            {canRemoveRequest(r.status,stage)&&<Button size="sm" variant="outline" disabled={removing.isPending} onClick={()=>{if(window.confirm('¿Quitar esta quedada de tu lista? Se conservarán el histórico y las valoraciones.'))removing.mutate({data:{id:r.id}});}}><Trash2/>Eliminar</Button>}
           </div></PlanCard>)}
       </section>;});
   const pendingInvites=invitations.data??[];
