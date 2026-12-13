@@ -367,6 +367,49 @@ export type Database = {
           },
         ]
       }
+      route_reviews: {
+        Row: {
+          comment: string
+          created_at: string
+          id: string
+          meetup_id: string
+          profile_id: string
+          stars: number
+        }
+        ComputedFields: never
+        Insert: {
+          comment?: string
+          created_at?: string
+          id?: string
+          meetup_id: string
+          profile_id: string
+          stars: number
+        }
+        Update: {
+          comment?: string
+          created_at?: string
+          id?: string
+          meetup_id?: string
+          profile_id?: string
+          stars?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "route_reviews_meetup_id_fkey"
+            columns: ["meetup_id"]
+            isOneToOne: false
+            referencedRelation: "meetups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "route_reviews_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       saved_stories: {
         Row: {
           created_at: string

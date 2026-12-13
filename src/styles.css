@@ -69,3 +69,105 @@
 .story-trigger{align-items:flex-start}.discovery-home .story-strip{padding-inline:0}.discovery-home .filter-bar{padding-top:12px}
 @media(max-width:760px){.swipe-home-content,.page-content{padding-left:20px;padding-right:20px}.discovery-home .expanded-filters{grid-template-columns:minmax(0,1fr);gap:14px}.discovery-home .expanded-filters label{width:auto}.meetup-image-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.meetup-image-option>img{height:110px}.profile-summary{align-items:flex-start;flex-wrap:wrap}.discovery-home .filter-bar{padding-top:10px}}
 @media(max-width:760px) and (max-height:700px){.swipe-deck{--deck-height:clamp(330px,calc(100dvh - 228px),480px)}}
+
+/* Larger, tighter stories with a tappable progress bar. */
+.discovery-home .story-strip{gap:9px;padding-bottom:2px}
+.story-trigger{width:78px;min-width:78px}
+.story-trigger>span:last-child{width:78px}
+.story-ring{width:76px;height:76px;padding:3px}
+.story-progress{top:8px;gap:3px;z-index:3}
+.story-progress button{flex:1;padding:7px 0;background:none;border:0;cursor:pointer}
+.story-progress i{display:block;height:3px;border-radius:3px;background:var(--photo-border);overflow:hidden}
+.story-progress i>span{display:block;height:100%;width:0;background:var(--story-lime)}
+.story-progress .story-seen{background:none}
+.story-progress .story-seen i>span{width:100%}
+.story-progress .story-current i>span{animation:story-fill 6s linear forwards;animation-play-state:paused}
+.story-progress[data-playing=true] .story-current i>span{animation-play-state:running}
+@keyframes story-fill{from{width:0}to{width:100%}}
+.story-tap{position:absolute;inset:0;z-index:1;background:none;border:0;cursor:pointer;color:var(--photo);display:flex;align-items:center;justify-content:flex-end;padding-right:12px}
+.story-tap svg{width:34px;height:34px;padding:7px;border-radius:50%;background:var(--glass)}
+.story-heading,.story-route,.story-caption{pointer-events:none;z-index:2}
+.story-heading{right:132px}
+.story-tools{position:absolute;top:28px;right:44px;z-index:3;display:flex;gap:2px}
+.story-tools button{color:var(--photo);border-radius:50%;height:34px;width:34px}
+.story-bottom,.story-prev{z-index:3}
+.story-bottom>span{pointer-events:none}
+.story-dialog>button:last-child{z-index:4;color:var(--photo)}
+/* Pace warning, car and sport filter. */
+.pace-alert{border:1px solid var(--primary);border-radius:12px;padding:18px;display:grid;gap:10px;background:var(--muted)}
+.pace-alert>svg{color:var(--primary);width:26px;height:26px}
+.pace-alert h3{font-size:17px;line-height:1.3}
+.pace-alert p{font-size:12px;line-height:1.7;color:var(--muted-foreground)}
+.pace-alert>div{display:flex;gap:10px;flex-wrap:wrap}
+.plan-sport-filter{display:flex;gap:6px}
+.plan-sport-filter button{border-radius:30px}
+/* Albums grid: square photos, tall saved stories. */
+.album-intro{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted-foreground);margin-bottom:16px}
+.album-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;grid-auto-flow:dense}
+.album-tile{position:relative;overflow:hidden;border-radius:8px;aspect-ratio:1;padding:0;border:0;background:var(--secondary);cursor:pointer;display:block;color:var(--photo)}
+.album-tile>img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.album-tile:hover>img,.album-tile:focus-visible>img{transform:scale(1.04)}
+.album-tile:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.album-story{grid-row:span 2;aspect-ratio:auto;height:100%;min-height:0}
+.album-story .story-route{left:20%;top:12%;height:58%;width:60%}
+.album-story-label{position:absolute;left:10px;right:10px;bottom:10px;text-align:left;font-size:9px;text-transform:uppercase;color:var(--story-lime);display:grid;gap:3px}
+.album-story-label b{font-weight:400;font-size:13px;text-transform:none;color:var(--photo);line-height:1.2}
+.album-story-mark{position:absolute;top:10px;right:10px;width:16px;height:16px;color:var(--story-lime)}
+.album-full{width:100%;max-height:68dvh;object-fit:contain;border-radius:8px}
+/* Profile: zone, reviews and route history. */
+.profile-zone{display:flex;gap:5px;align-items:center;font-size:12px;color:var(--muted-foreground)}
+.profile-reviews,.route-history{margin-top:38px;border-top:1px solid var(--border);padding-top:6px}
+.profile-reviews h3{font-size:24px;font-weight:500;margin:24px 0 14px}
+.profile-reviews>p,.route-history>p{font-size:13px;line-height:1.7}
+.profile-rating{display:flex;align-items:center;gap:10px}
+.profile-rating b{font-size:30px;font-weight:500}
+.profile-rating>span:last-child{font-size:12px;color:var(--muted-foreground)}
+.profile-reviews blockquote{margin:12px 0;padding:14px;border-radius:10px;background:var(--muted);font-size:13px;line-height:1.6;display:grid;gap:6px}
+.stars-display{display:inline-flex;gap:2px}
+.stars-display svg{width:14px;height:14px;color:var(--border)}
+.stars-display svg.is-on{color:var(--primary);fill:var(--primary)}
+.star-input{border:0;padding:0;margin:0;min-width:0}
+.star-input legend{font-size:12px;margin-bottom:7px}
+.star-input>div{display:flex;gap:4px}
+.star-input button{height:40px;width:40px;display:grid;place-items:center;border-radius:50%;background:none;border:0;cursor:pointer;color:var(--muted-foreground)}
+.star-input button.is-on{color:var(--primary)}
+.star-input button.is-on svg{fill:var(--primary)}
+.route-history ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.route-history li{display:flex;gap:14px;align-items:center}
+.route-history li img{width:72px;height:72px;object-fit:cover;border-radius:10px;flex-shrink:0}
+.route-history li div{display:grid;gap:4px;min-width:0;font-size:12px;color:var(--muted-foreground)}
+.route-history li b{font-size:15px;font-weight:500;color:var(--foreground)}
+/* Calendar of upcoming plans. */
+.plans-calendar{margin:8px 0 30px;padding:18px;border:1px solid var(--border);border-radius:16px;background:var(--card)}
+.plans-calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.page-content .plans-calendar-head h2{margin:0;font-size:20px}
+.plans-calendar-head>div{display:flex;gap:6px}
+.plans-calendar-head button{border-radius:50%;height:34px;width:34px}
+.plans-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.plans-weekday{text-align:center;font-size:10px;color:var(--muted-foreground);padding-bottom:4px}
+.plans-day{position:relative;aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-size:12px;color:var(--muted-foreground);overflow:hidden;padding:0;border:0;background:none}
+.plans-day.is-today{outline:1px solid var(--border);color:var(--foreground)}
+.plans-day.has-plan{cursor:pointer;color:var(--photo)}
+.plans-day.has-plan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plans-day.has-plan::after{content:'';position:absolute;inset:0;background:oklch(from var(--overlay) l c h / .35)}
+.plans-day.has-plan b{position:relative;z-index:1;font-size:15px;font-weight:600}
+.plans-day.has-plan small{position:absolute;z-index:1;right:4px;bottom:3px;font-size:9px}
+.plans-day.is-selected{outline:2px solid var(--primary);outline-offset:1px}
+.plans-day-list{display:grid;gap:10px;margin-top:16px}
+.plans-day-list article{display:flex;gap:12px;align-items:center}
+.plans-day-list img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.plans-day-list div{display:grid;gap:4px;min-width:0}
+.plans-day-list span,.plans-calendar-note{font-size:12px;color:var(--muted-foreground)}
+.plans-calendar-note{margin-top:14px;line-height:1.6}
+@media(min-width:761px){.album-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.plans-calendar{max-width:520px}}
+@media(max-width:760px){
+ .discovery-home .story-strip{gap:7px}
+ .story-trigger{width:62px;min-width:62px}.story-ring{width:62px;height:62px;padding:2px}
+ .swipe-deck{--deck-height:clamp(280px,calc(100dvh - 332px),560px)}
+ .plans-calendar{padding:14px}
+}
+@media(max-width:760px) and (max-height:700px){
+ .story-trigger{width:54px;min-width:54px}.story-ring{width:54px;height:54px}
+ .swipe-deck{--deck-height:clamp(330px,calc(100dvh - 252px),480px)}
+}
+@media(prefers-reduced-motion:reduce){.album-tile>img{transition:none}}

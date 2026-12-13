@@ -1,26 +1,51 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { ArrowUpRight, Images } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Bookmark, Images } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import { StoryCanvas, StoryViewer } from '@/components/meetup-stories';
+import { useRitmoSession } from '@/components/ritmo-session';
+import { supabase } from '@/integrations/supabase/client';
+import { meetupImages } from '@/lib/meetup-images';
+import { dateLabel, type Meetup } from '@/lib/meetups';
 import { pageMeta } from '@/lib/page-meta';
-import ridge from '@/assets/sendero-cresta.asset.json';
-import hiking from '@/assets/caminata-montana.asset.json';
-import running from '@/assets/running-grupo.asset.json';
-import park from '@/assets/parque-estanque.asset.json';
-import peaks from '@/assets/paisaje-cumbres.asset.json';
 
-const albums = [
-  { month: 'Diciembre', photos: [{ url: ridge.url, caption: 'Sendero entre cumbres' }, { url: hiking.url, caption: 'Caminando en buena compañía' }] },
-  { month: 'Noviembre', photos: [{ url: park.url, caption: 'Una pausa junto al agua' }, { url: running.url, caption: 'Kilómetros compartidos' }] },
-  { month: 'Octubre', photos: [{ url: peaks.url, caption: 'Horizontes de montaña' }] },
-];
 export const Route = createFileRoute('/albumes')({
-  head: () => pageMeta('Álbumes', 'Recuerdos de caminos compartidos en Swipe & Hike, organizados por mes.'),
+  head: () => pageMeta('Álbumes', 'Fotos de caminos compartidos y tus stories guardados en Swipe & Hike.'),
   component: Albums,
 });
+type Tile = { kind: 'photo'; photo: (typeof meetupImages)[number] } | { kind: 'story'; story: Meetup; index: number };
 function Albums() {
-  const [active, setActive] = useState<number | null>(null);
-  const album = active === null ? undefined : albums[active];
-  return <main className="page-content album-page"><div className="eyebrow">CAMINOS QUE SE QUEDAN CONTIGO</div><div className="album-heading"><h1>Álbumes · 2026</h1><Images/></div><div className="album-stack">{albums.map((item, index) => <Button variant="ghost" className="album-cover" key={item.month} onClick={() => setActive(index)} aria-label={`Abrir álbum de ${item.month}`}><img width={750} height={1125} fetchPriority={index === 0 ? 'high' : 'auto'} loading={index === 0 ? 'eager' : 'lazy'} src={item.photos[0]?.url} alt={`Álbum de ${item.month}`}/><span className="card-shade"/><span className="album-badge">Ejemplo · {item.photos.length} {item.photos.length === 1 ? 'foto' : 'fotos'}</span><ArrowUpRight className="album-arrow"/><span className="album-month">{item.month}</span></Button>)}</div><p>Álbumes de ejemplo, sin fotografías de quedadas reales todavía.</p>{album && <Dialog open onOpenChange={open => { if (!open) setActive(null); }}><DialogContent className="album-dialog"><DialogTitle>{album.month} · 2026</DialogTitle><DialogDescription>Álbum de ejemplo · {album.photos.length} fotos</DialogDescription><div className="album-photos">{album.photos.map(photo => <figure key={photo.url}><img width={750} height={1125} src={photo.url} alt={photo.caption}/><figcaption>{photo.caption}</figcaption></figure>)}</div></DialogContent></Dialog>}</main>;
+  const { user } = useRitmoSession();
+  const [photo, setPhoto] = useState<(typeof meetupImages)[number] | null>(null);
+  const [story, setStory] = useState<number | null>(null);
+  const { data } = useQuery({
+    queryKey: ['saved-stories', user?.id, 'plans'], enabled: Boolean(user),
+    queryFn: async () => {
+      const { data: rows, error } = await supabase.from('saved_stories').select('meetup_id').order('created_at', { ascending: false }).limit(60);
+      if (error) throw new Error('No pudimos cargar tus stories');
+      if (!rows.length) return [];
+      const { data: plans, error: planError } = await supabase.from('meetups').select('*').in('id', rows.map(row => row.meetup_id));
+      if (planError) throw new Error('No pudimos cargar tus stories');
+      return rows.flatMap(row => plans.find(plan => plan.id === row.meetup_id) ?? []);
+    },
+  });
+  const stories = data ?? [];
+  // One tall story after every two square photos, so both formats share the grid.
+  const tiles: Tile[] = [];
+  let next = 0;
+  meetupImages.forEach((item, index) => {
+    if (index % 2 === 0 && stories[next]) { tiles.push({ kind: 'story', story: stories[next] as Meetup, index: next }); next += 1; }
+    tiles.push({ kind: 'photo', photo: item });
+  });
+  stories.slice(next).forEach((item, offset) => tiles.push({ kind: 'story', story: item, index: next + offset }));
+  return <main className="page-content album-page"><div className="eyebrow">CAMINOS QUE SE QUEDAN CONTIGO</div><div className="album-heading"><h1>Álbumes · 2026</h1><Images/></div>
+    <p className="album-intro"><Bookmark size={14}/>{stories.length ? `${stories.length} ${stories.length === 1 ? 'story guardado' : 'stories guardados'} entre las fotos.` : 'Guarda un story con el marcador y aparecerá aquí, en formato alargado, entre las fotos.'}</p>
+    <div className="album-grid">{tiles.map((tile, index) => tile.kind === 'photo'
+      ? <button type="button" key={tile.photo.key} className="album-tile" onClick={() => setPhoto(tile.photo)} aria-label={`Ver foto: ${tile.photo.label}`}><img src={tile.photo.url} alt="" width={400} height={400} loading={index < 6 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'auto'}/></button>
+      : <button type="button" key={`story-${tile.story.id}`} className="album-tile album-story" onClick={() => setStory(tile.index)} aria-label={`Ver story guardado: ${tile.story.title}`}><StoryCanvas story={tile.story}/><span className="album-story-label"><b>{tile.story.title}</b>{dateLabel(tile.story.starts_at)}</span><Bookmark className="album-story-mark" aria-hidden="true"/></button>)}</div>
+    <p>Las fotos son de ejemplo: todavía no hay fotografías de quedadas reales.</p>
+    {photo && <Dialog open onOpenChange={open => { if (!open) setPhoto(null); }}><DialogContent className="album-dialog"><DialogTitle>{photo.label}</DialogTitle><DialogDescription>Foto de ejemplo</DialogDescription><img className="album-full" src={photo.url} alt={photo.label}/></DialogContent></Dialog>}
+    {story !== null && <StoryViewer items={stories} start={story} onClose={() => setStory(null)}/>}
+  </main>;
 }

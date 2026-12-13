@@ -46,3 +46,8 @@ use the editor.
 - Keep selectable meetup image keys and URL resolution in `src/lib/meetup-images.ts`; persist `image_key` and resolve it consistently in discovery, stories and My plans.
 - Store profile photos in the private `profile-photos` bucket under the authenticated user's folder; verify ownership and file existence before saving the profile path.
 - Keep discovery filters in URL search state and use shared `FilterSelect` controls so location, date and pace remain consistent across reloads.
+- Keep pace-mismatch rules (`paceWarning`) in `src/lib/meetups.ts` and show them through the detail dialog so swipe, stories and buttons warn identically.
+- Reuse `StoryViewer`/`StoryCanvas` from `src/components/meetup-stories.tsx` wherever stories render (discovery, albums); story progress runs on a CSS animation with a visible pause button and starts paused under reduced motion.
+- Saved stories live in `saved_stories` (own rows only) under the `['saved-stories', userId]` query key so discovery and albums stay in sync.
+- Keep calendar day math in `src/lib/plan-calendar.ts` using Madrid time so plan days match what people see.
+- Person reviews go in `reviews` (both directions, gated by `can_review`), route ratings in `route_reviews`; profile averages come from `averageStars`.

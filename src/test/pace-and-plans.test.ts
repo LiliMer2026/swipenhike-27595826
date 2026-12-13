@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { paceWarning } from '@/lib/meetups';
 import { freeMeetupImages, meetupImages } from '@/lib/meetup-images';
-import { hasProfileChanges } from '@/lib/profile-actions';
+import { averageStars, hasProfileChanges } from '@/lib/profile-actions';
 import { madridDay, monthCells, upcomingPlans } from '@/lib/plan-calendar';
 import { storyPresentation } from '@/lib/story-presentation';
 
@@ -33,6 +33,10 @@ describe('Imágenes sin repetir', () => {
   });
 });
 describe('Perfil y calendario', () => {
+  it('la valoración del perfil es la media de sus estrellas', () => {
+    expect(averageStars([])).toBeNull();
+    expect(averageStars([{ stars: 5 }, { stars: 4 }, { stars: 4 }])).toBe(4.3);
+  });
   it('guardar solo procede cuando hay cambios', () => {
     expect(hasProfileChanges({ name: 'Lili', zone: '' }, { name: 'Lili' })).toBe(false);
     expect(hasProfileChanges({ name: 'Lili', zone: '' }, { name: 'Lili', zone: 'Centro' })).toBe(true);

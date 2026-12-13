@@ -17,7 +17,7 @@ export function PlansCalendar({ plans }: { plans: Meetup[] }) {
   const today = madridDay(new Date());
   const dayPlans = byDay.get(selected) ?? [];
   return <section className="plans-calendar" aria-label="Calendario de próximos planes">
-    <div className="plans-calendar-head"><h2>{title}</h2><div><Button variant="outline" size="icon" aria-label="Mes anterior" onClick={() => move(-1)}><ChevronLeft/></Button><Button variant="outline" size="icon" aria-label="Mes siguiente" onClick={() => move(1)}><ChevronRight/></Button></div></div>
+    <div className="plans-calendar-head"><h2>{title.charAt(0).toUpperCase() + title.slice(1)}</h2><div><Button variant="outline" size="icon" aria-label="Mes anterior" onClick={() => move(-1)}><ChevronLeft/></Button><Button variant="outline" size="icon" aria-label="Mes siguiente" onClick={() => move(1)}><ChevronRight/></Button></div></div>
     <div className="plans-calendar-grid">{weekdays.map(day => <span className="plans-weekday" key={day}>{day}</span>)}
       {monthCells(year, monthNumber).map((day, index) => {
         if (!day) return <span key={`pad-${index}`}/>;

@@ -6,7 +6,7 @@ export function MeetupImagePicker({ value, onChange, images = meetupImages }: {
   images?: readonly (typeof meetupImages)[number][];
 }) {
   return <fieldset className="meetup-image-picker wide"><legend>Imagen del plan</legend>
-    <p>Elige la portada de tu quedada. Solo aparecen las fotos que ningún otro plan está usando.</p>
+    <p>Elige la portada de tu quedada. Mientras queden fotos libres, se ocultan las que ya usa otro plan.</p>
     <div className="meetup-image-options">{images.map(image => <label key={image.key} className="meetup-image-option">
       <input type="radio" name="image_key" value={image.key} checked={value === image.key} onChange={() => onChange(image.key)}/>
       <img src={image.url} alt="" width={160} height={200} loading="lazy"/>
