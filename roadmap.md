@@ -1,3 +1,4 @@
+- [x] Solicitudes rechazadas: tarjeta visualmente desactivada, conservando eliminar.
 - [x] Afinar campos del perfil: menos voluminosos y más elegantes; aplicar acabado sobrio a Mis planes.
 - [x] Mis planes: tarjetas editoriales con fotografía amplia y mejor jerarquía.
 - [x] Perfil: campos redondeados y luminosos con tinte lima.

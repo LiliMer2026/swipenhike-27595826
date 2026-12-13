@@ -516,3 +516,9 @@
 .plan-card{background:linear-gradient(135deg,color-mix(in oklch,var(--primary) 9%,var(--card)),var(--plan-surface-deep));border-color:var(--profile-field-border)}
 .plan-card-copy h3{font-size:24px;letter-spacing:-.3px}
 @media(min-width:900px){.plan-card-copy h3{font-size:26px}}
+
+.plan-card-tone-rechazada{background:var(--card);border-color:var(--border)}
+.plan-card-tone-rechazada .plan-card-cover img{filter:grayscale(1);opacity:.4}
+.plan-card-tone-rechazada .plan-card-copy{opacity:.55}
+.plan-card-tone-rechazada .plan-card-foot>p{opacity:.6}
+.plan-card-tone-rechazada .plan-card-cover-badge{opacity:.8}
