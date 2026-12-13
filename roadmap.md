@@ -1,3 +1,4 @@
+- [x] Detectar zona aproximada en el perfil con permiso, selección manual y comprobación móvil/ordenador.
 - [x] Recuperar acento lima conservando la cápsula de pestaña seleccionada.
 - [x] Centrar foto y control de cambiar foto en el perfil.
 - [x] Ocultar «Ver detalle» en las quedadas terminadas.

@@ -366,3 +366,4 @@
 
 .page-content .profile-summary{flex-direction:column;align-items:center;text-align:center}
 .page-content .profile-summary .profile-zone{justify-content:center}
+.profile-location-control{display:flex;flex-direction:column;gap:8px;min-width:0}.profile-location-control>button{align-self:flex-start}.profile-location-control>p{margin:0;font-size:12px;line-height:1.5;color:var(--muted-foreground)}.profile-location-control>p:empty{display:none}

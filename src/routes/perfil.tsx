@@ -7,13 +7,14 @@ import { ArrowUpRight, ChevronDown, LogOut, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useRitmoSession } from '@/components/ritmo-session';
 import { saveProfile, deleteAccount } from '@/lib/meetups.functions';
-import { MADRID_ZONES, TREK_PACES, dateLabel, profileSchema } from '@/lib/meetups';
+import { TREK_PACES, dateLabel, profileSchema } from '@/lib/meetups';
 import { supabase } from '@/integrations/supabase/client';
 import { pageMeta } from '@/lib/page-meta';
 import { canDeleteAccount, hasProfileChanges } from '@/lib/profile-actions';
 import { ProfilePhoto } from '@/components/profile-photo';
 import { ProfileReviews } from '@/components/trust-controls';
 import { meetupImage } from '@/lib/meetup-images';
+import { ProfileLocation } from '@/components/profile-location';
 
 export const Route = createFileRoute('/perfil')({ head: () => pageMeta('Mi perfil deportivo', 'Tu ritmo, tus rutas y tus próximos encuentros en Swipe & Hike.'), component: Profile });
 
@@ -69,7 +70,7 @@ function Profile() {
     }}>
       <label>Nombre<input name="name" required minLength={2} maxLength={80} defaultValue={profile?.name || ''}/></label>
       <label>Género declarado<span className="form-select-control"><select name="gender" defaultValue={profile?.gender || 'mujer'}><option value="mujer">Mujer</option><option value="hombre">Hombre</option><option value="otro">Otro</option></select><ChevronDown aria-hidden="true"/></span></label>
-      <label>¿De qué zona de Madrid eres?<span className="form-select-control"><select name="zone" defaultValue={profile?.zone || ''}><option value="">Sin indicar</option>{MADRID_ZONES.map(zone => <option key={zone} value={zone}>{zone}</option>)}</select><ChevronDown aria-hidden="true"/></span></label>
+      <ProfileLocation initialZone={profile?.zone || ''} onZoneChange={zone => { if (form.current) setDirty(hasProfileChanges(saved.current, { ...snapshot(form.current), zone })); }}/>
       <label>Ritmo running · min/km<input type="number" name="pace" min={2} max={15} step="0.1" defaultValue={profile?.pace || 6}/></label>
       <label>Ritmo trekking<span className="form-select-control"><select name="trek_pace" defaultValue={profile?.trek_pace || 'moderado'}>{TREK_PACES.map(pace => <option key={pace.value} value={pace.value}>{pace.label}</option>)}</select><ChevronDown aria-hidden="true"/></span></label>
       <label>Última ruta · km<input type="number" name="last_km" min={0} max={200} step="0.1" defaultValue={profile?.last_km || 10}/></label>
