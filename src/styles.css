@@ -403,8 +403,9 @@
 .plan-tabs>button[aria-pressed=true] .plan-tab-count{background:var(--background);color:var(--foreground)}
 .discovery-home .swipe-card .featured-footer button{height:44px;padding:0 20px;gap:8px;background:var(--primary);color:var(--primary-foreground);border:0;font-size:14px;font-weight:600;letter-spacing:0;box-shadow:0 6px 18px oklch(0 0 0 / .35)}
 .discovery-home .swipe-card .featured-footer button svg{width:16px;height:16px}
-.discovery-home .swipe-card .card-shade{background:linear-gradient(180deg,oklch(0 0 0 / .42) 0%,oklch(0 0 0 / .08) 22%,oklch(0 0 0 / .3) 42%,oklch(0 0 0 / .78) 68%,oklch(0 0 0 / .92) 100%)}
-.discovery-home .swipe-card .featured-content{text-shadow:0 1px 3px oklch(0 0 0 / .55)}
+:root{--swipe-photo-overlay:linear-gradient(180deg,oklch(from var(--overlay) l c h / .28) 0%,oklch(from var(--overlay) l c h / .28) 20%,oklch(from var(--overlay) l c h / .64) 38%,oklch(from var(--overlay) l c h / .78) 65%,oklch(from var(--overlay) l c h / .86) 100%)}
+.discovery-home .swipe-card .card-shade{background:var(--swipe-photo-overlay)}
+.discovery-home .swipe-card .featured-content{text-shadow:none}
 .discovery-home .swipe-card .featured-content .featured-date{font-size:13px;font-weight:500;opacity:1}
 .discovery-home .swipe-card .featured-content>p{font-size:14px;opacity:1}
 .discovery-home .swipe-card .featured-stats>span{font-size:11px;font-weight:500;opacity:1}
