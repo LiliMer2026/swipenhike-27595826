@@ -1,9 +1,15 @@
 # Swipe & Hike
-- [ ] Descubrimiento editorial con fotografía, filtros, swipe y detalle.
-- [ ] Cuentas reales, perfil y solicitudes persistentes.
-- [ ] Publicación y gestión de quedadas y aceptación con plazas atómicas.
-- [ ] Mis planes, perfil y aviso legal.
-- [ ] Verificar navegación y reglas del MVP.
-- [ ] Pendiente de datos externos: quedadas reales, remitente de emails y revisión jurídica.
-- [ ] Siguiente entrega: galerías/story, valoraciones, feedback y administración completa.
-- [ ] Aplicar el nombre elegido Swipe & Hike en todas las pantallas.
+- [x] Descubrimiento editorial, fotografía, filtros, swipe y detalle.
+- [x] Nombre elegido Swipe & Hike en todas las pantallas.
+- [x] Google y enlace mágico, perfil deportivo y solicitudes persistentes.
+- [x] Publicación, cierre/reapertura, cancelación y aceptación con plazas atómicas.
+- [x] Mis planes, perfiles públicos, reportes y borrado de cuenta.
+- [x] Feedback, reseñas tras la quedada y votación del siguiente deporte.
+- [x] Administración protegida: ocultar, bloquear y revisar reportes.
+- [x] Verificar filtros, móvil, perfil y publicación con cuenta de prueba; 5 pruebas automatizadas pasan.
+- [ ] Activar administración: falta que la fundadora cree su cuenta para asignarle el permiso.
+- [ ] Quedadas reales: faltan datos confirmados; las visibles son ejemplos.
+- [ ] Emails de solicitudes y recordatorios: falta dominio/remitente confirmado.
+- [ ] Aviso legal definitivo: faltan responsable y contacto, y revisión jurídica.
+- [ ] Segunda fase aún no implementada: foto de perfil, galería/álbumes/story, edición completa de quedadas y analítica de visitantes.
+- [ ] Verificación de aceptación entre dos cuentas, moderación y feedback pendiente: las sesiones temporales expiraron durante la comprobación.

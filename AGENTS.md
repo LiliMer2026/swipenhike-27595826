@@ -35,3 +35,5 @@ use the editor.
 - Keep the session provider in the root shell; public pages remain browsable and private actions require a real session.
 - Store WhatsApp separately from public meetups so public discovery never returns private group links.
 - Use flat route filenames and semantic styles in the global design system to keep navigation and presentation consistent.
+- Store administrator roles outside profiles and block status in a protected moderation table to prevent self-escalation.
+- Limit public reviews to participants of completed meetups and keep feedback and reports private with RLS.
