@@ -1,20 +1,22 @@
 import { createServerFn } from '@tanstack/react-start';
-import { createClient } from '@supabase/supabase-js';
+import { publicClient } from './public-client.server';
 import { queryOptions } from '@tanstack/react-query';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
-import type { Database } from '@/integrations/supabase/types';
 import { meetupSchema, profileSchema } from './meetups';
 import { z } from 'zod';
 import { ownsProfilePhoto } from './profile-photos';
 export const listMeetups=createServerFn({method:'GET'}).handler(async()=>{
- const url=process.env['SUPABASE_URL'];const key=process.env['SUPABASE_PUBLISHABLE_KEY'];if(!url||!key)throw new Error('Conexión no disponible');
- const client=createClient<Database>(url,key,{auth:{persistSession:false},global:{fetch:(input,init)=>{const headers=new Headers(init?.headers);if(key.startsWith('sb_')&&headers.get('Authorization')===`Bearer ${key}`)headers.delete('Authorization');headers.set('apikey',key);return fetch(input,{...init,headers});}}});
- const {data,error}=await client.from('meetups').select('*').gte('starts_at',new Date().toISOString()).order('starts_at').limit(80);if(error)throw new Error('No pudimos cargar las quedadas');return data;
+ const {data,error}=await publicClient().from('meetups').select('*').gte('starts_at',new Date().toISOString()).order('starts_at').limit(80);if(error)throw new Error('No pudimos cargar las quedadas');return data;
 });
+/** One plan by id for its shareable page; null when it does not exist or is not publicly visible. */
+export const getMeetup=createServerFn({method:'GET'}).inputValidator(z.object({id:z.uuid()})).handler(async({data})=>{
+ const {data:meetup,error}=await publicClient().from('meetups').select('*').eq('id',data.id).maybeSingle();if(error)throw new Error('No pudimos cargar la quedada');return meetup;
+});
+export const meetupQuery=(id:string)=>queryOptions({queryKey:['meetup',id],queryFn:()=>getMeetup({data:{id}})});
 export const meetupsQuery=queryOptions({queryKey:['meetups'],queryFn:()=>listMeetups()});
 export const saveProfile=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(profileSchema).handler(async({data,context})=>{const {terms,...values}=data;const {error}=await context.supabase.from('profiles').upsert({...values,id:context.userId,terms_at:new Date().toISOString()});if(error)throw new Error('No se pudo guardar el perfil');return true;});
 export const publishMeetup=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(meetupSchema).handler(async({data,context})=>{const {whatsapp_url,...values}=data;const {data:profile}=await context.supabase.from('profiles').select('name,gender,adult,terms_at').eq('id',context.userId).single();if(!profile?.adult||!profile.terms_at)throw new Error('Completa primero tu perfil');if(values.women_only&&profile.gender!=='mujer')throw new Error('Solo las cuentas mujer pueden publicar esta quedada');if(values.image_path){if(!ownsProfilePhoto(values.image_path,context.userId))throw new Error('La foto no pertenece a tu cuenta');const {data:files,error:fileError}=await context.supabase.storage.from('meetup-images').list(context.userId,{search:values.image_path.split('/')[1]??'',limit:100});if(fileError||!files?.some(file=>values.image_path===`${context.userId}/${file.name}`))throw new Error('No encontramos la foto que has subido');}const {data:meetup,error}=await context.supabase.from('meetups').insert({...values,starts_at:new Date(values.starts_at).toISOString(),organizer_id:context.userId,organizer_name:profile.name,image_key:values.image_key??(values.sport==='running'?'runners':'hiking'),image_path:values.image_path??null,trek_pace:values.sport==='trekking'?(values.trek_pace??'moderado'):null}).select().single();if(error||!meetup)throw new Error('No se pudo publicar la quedada');const {error:linkError}=await context.supabase.from('meetup_links').insert({meetup_id:meetup.id,whatsapp_url});if(linkError){await context.supabase.from('meetups').delete().eq('id',meetup.id);throw new Error('No se pudo guardar el grupo de WhatsApp');}return meetup;});
-export const requestJoin=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({meetup_id:z.uuid(),contact:z.string().trim().min(5).max(150),level:z.string().trim().min(2).max(200),transport:z.string().min(2).max(100),wants_car:z.boolean()})).handler(async({data,context})=>{const {error}=await context.supabase.from('requests').insert({...data,profile_id:context.userId});if(error)throw new Error('No se pudo enviar. Revisa tu perfil, las plazas o si ya has solicitado unirte.');return true;});
+export const requestJoin=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({meetup_id:z.uuid(),contact:z.string().trim().min(5).max(150),level:z.string().trim().min(2).max(200),transport:z.string().min(2).max(100),wants_car:z.boolean()})).handler(async({data,context})=>{const {data:row,error}=await context.supabase.from('requests').insert({...data,profile_id:context.userId}).select('status').single();if(error||!row)throw new Error('No se pudo enviar. Revisa tu perfil o si ya has solicitado unirte.');return {waitlist:row.status==='espera'};});
 export const deleteAccount=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).handler(async({context})=>{const {supabaseAdmin}=await import('@/integrations/supabase/client.server');const {data:photos,error:listError}=await context.supabase.storage.from('profile-photos').list(context.userId,{limit:100});if(listError)throw new Error('No se pudieron revisar tus fotos');if(photos?.length){const {error:photoError}=await context.supabase.storage.from('profile-photos').remove(photos.map(photo=>`${context.userId}/${photo.name}`));if(photoError)throw new Error('No se pudieron borrar tus fotos');}const {data:covers}=await context.supabase.storage.from('meetup-images').list(context.userId,{limit:1000});if(covers?.length){const {error:coverError}=await context.supabase.storage.from('meetup-images').remove(covers.map(cover=>`${context.userId}/${cover.name}`));if(coverError)throw new Error('No se pudieron borrar tus fotos');}const {error}=await supabaseAdmin.auth.admin.deleteUser(context.userId);if(error)throw new Error('No se pudo borrar tu cuenta');return true;});
 
 export const saveProfilePhoto=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({path:z.string().max(120)})).handler(async({data,context})=>{
@@ -32,4 +34,9 @@ export const removeRequest=createServerFn({method:'POST'}).middleware([requireSu
 export const archiveMeetup=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({id:z.uuid()})).handler(async({data,context})=>{
  const {error}=await context.supabase.rpc('archive_my_meetup',{meetup_id:data.id});
  if(error)throw new Error('Solo puedes quitar tus quedadas terminadas o canceladas.');return true;
+});
+
+export const leaveMeetup=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({id:z.uuid()})).handler(async({data,context})=>{
+ const {error}=await context.supabase.rpc('leave_meetup',{request_id:data.id});
+ if(error)throw new Error('No se pudo retirar. Solo puedes hacerlo antes de la quedada.');return true;
 });

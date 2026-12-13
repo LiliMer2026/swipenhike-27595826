@@ -1,9 +1,11 @@
 # Swipe & Hike
-- [ ] Tarjetas de descubrimiento más grandes, visuales y editoriales.
-- [ ] Duración estimada de la ruta.
-- [ ] Enlace compartible por quedada (WhatsApp).
-- [ ] Lista de espera cuando el grupo está lleno, con un ejemplo a 0 plazas.
-- [ ] Más filtros: zona, distancia de ti, kilómetros, desnivel y duración.
+- [x] Contacto de los perfiles inventados: un email inventado.
+- [x] Quitar el bloque «¿El próximo plan?» de Descubrir.
+- [x] Tarjetas de descubrimiento más grandes, visuales y editoriales.
+- [x] Duración estimada de la ruta.
+- [x] Enlace compartible por quedada (WhatsApp).
+- [x] Lista de espera cuando el grupo está lleno, con un ejemplo a 0 plazas.
+- [x] Más filtros: zona, distancia de ti, kilómetros, desnivel y duración.
 - [x] Solicitud rechazada de ejemplo; quitar rechazadas y terminadas de Mis solicitudes y terminadas de Organizo sin perder histórico ni valoraciones.
 - [x] «Mejor no» en el aviso de ritmo cierra el plan y lo descarta.
 - [x] Mis planes: una tarjeta por quedada con sus solicitudes dentro, agrupadas por próximas/terminadas, y estados aceptada/pendiente/rechazada bien diferenciados.
@@ -55,3 +57,4 @@
 - [ ] Segunda fase aún no implementada: subida de fotos a álbumes y stories propios, edición completa de quedadas y analítica de visitantes.
 - [ ] Verificación de aceptación entre dos cuentas, moderación y feedback pendiente: las sesiones temporales expiraron durante la comprobación.
 - [ ] Retirar antes de lanzar los perfiles inventados (Paula, Inés), sus solicitudes las dos quedadas «ejemplo terminado» y la de «ejemplo rechazado».
+- [ ] Punto de salida exacto al publicar: hoy la distancia de las quedadas nuevas se calcula con la zona elegida (aproximada).

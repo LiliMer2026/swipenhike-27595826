@@ -111,11 +111,14 @@ export type Database = {
           demo: boolean
           description: string
           distance: number
+          duration_min: number | null
           elevation: number
           hidden: boolean
           id: string
           image_key: string
           image_path: string | null
+          lat: number | null
+          lng: number | null
           location: string
           organizer_archived_at: string | null
           organizer_id: string | null
@@ -130,6 +133,7 @@ export type Database = {
           title: string
           trek_pace: string | null
           women_only: boolean
+          zone: string | null
         }
         ComputedFields: never
         Insert: {
@@ -137,11 +141,14 @@ export type Database = {
           demo?: boolean
           description?: string
           distance: number
+          duration_min?: number | null
           elevation?: number
           hidden?: boolean
           id?: string
           image_key?: string
           image_path?: string | null
+          lat?: number | null
+          lng?: number | null
           location: string
           organizer_archived_at?: string | null
           organizer_id?: string | null
@@ -156,17 +163,21 @@ export type Database = {
           title: string
           trek_pace?: string | null
           women_only?: boolean
+          zone?: string | null
         }
         Update: {
           car_spots?: number
           demo?: boolean
           description?: string
           distance?: number
+          duration_min?: number | null
           elevation?: number
           hidden?: boolean
           id?: string
           image_key?: string
           image_path?: string | null
+          lat?: number | null
+          lng?: number | null
           location?: string
           organizer_archived_at?: string | null
           organizer_id?: string | null
@@ -181,6 +192,7 @@ export type Database = {
           title?: string
           trek_pace?: string | null
           women_only?: boolean
+          zone?: string | null
         }
         Relationships: [
           {
@@ -512,11 +524,13 @@ export type Database = {
       }
       dismiss_request: { Args: { request_id: string }; Returns: undefined }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      leave_meetup: { Args: { request_id: string }; Returns: undefined }
       moderate_meetup: {
         Args: { hide: boolean; meetup_id: string }
         Returns: undefined
       }
       profile_visible: { Args: { p_id: string }; Returns: boolean }
+      waitlist_position: { Args: { p_meetup: string }; Returns: number }
     }
     Enums: {
       [_ in never]: never

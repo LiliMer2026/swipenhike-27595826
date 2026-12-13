@@ -232,3 +232,51 @@
 .plan-card-tone-rechazada h3{text-decoration:line-through;text-decoration-color:var(--muted-foreground)}
 .request-item-pendiente{border-left-style:dashed}.request-item-rechazada{border-left-color:var(--border);opacity:.7}
 .plan-card-foot>p{flex:1 1 100%}
+/* Sharing, waiting list and extended filters */
+.share-row{display:flex;flex-wrap:wrap;gap:8px}.share-row button{border-radius:30px;font-size:12px}
+.full-badge{background:var(--photo);color:var(--primary);border-color:var(--photo)}
+.request-pill-espera{background:var(--secondary);color:var(--secondary-foreground)}
+.request-pill-cancelada{background:transparent;border:1px solid var(--border);color:var(--muted-foreground)}
+.plan-card-tone-espera{border-style:dotted;border-color:var(--primary)}
+.plan-card-tone-cancelada{opacity:.7}.plan-card-tone-cancelada .plan-card-head img{filter:grayscale(1)}
+.request-item-espera{border-left-style:dotted}.request-item-cancelada{border-left-color:var(--border);opacity:.7}
+.filters-toggle{position:relative}.filters-toggle>span{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;border-radius:9px;background:var(--foreground);color:var(--background);font-size:9px;line-height:17px;text-align:center}
+.filters-note{grid-column:1/-1;font-size:12px;line-height:1.6;color:var(--muted-foreground)}.filters-note button{background:none;border:0;padding:0;color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.expanded-filters>button{grid-column:1/-1}
+@media(max-width:760px){.expanded-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.shared-plan{max-width:640px}
+.shared-plan-cover{position:relative;height:min(62dvh,520px);min-height:320px;border-radius:14px;overflow:hidden;color:var(--photo);isolation:isolate}
+.shared-plan-cover>img,.shared-plan-cover>.card-shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.shared-plan-cover>div:last-child{position:absolute;left:22px;right:22px;bottom:22px}
+.page-content .shared-plan-cover h1{font-size:36px;line-height:1.08;margin:0 0 8px;overflow-wrap:anywhere}.shared-plan-cover p{font-size:12px;opacity:.85}
+.shared-plan-facts{list-style:none;padding:0;margin:22px 0;display:grid;gap:11px;font-size:13px}.shared-plan-facts li{display:flex;gap:10px;align-items:center}.shared-plan-facts svg{width:16px;height:16px;color:var(--muted-foreground)}
+.shared-plan-actions{display:grid;gap:14px;justify-items:start}
+/* Larger, editorial discovery card: it no longer shrinks to fit the screen; the page scrolls instead. */
+.discovery-home .swipe-experience{max-width:560px}
+.discovery-home .swipe-deck{--deck-height:clamp(540px,calc(100dvh - 290px),760px);height:var(--deck-height);width:100%}
+.discovery-home .swipe-card{touch-action:pan-y;border-radius:22px}
+.discovery-home .deck-back{border-radius:22px}
+.discovery-home .swipe-card .card-shade{background:linear-gradient(180deg,oklch(from var(--overlay) l c h / .42) 0%,oklch(from var(--overlay) l c h / 0) 26%,oklch(from var(--overlay) l c h / .18) 48%,oklch(from var(--overlay) l c h / .94) 100%)}
+.discovery-home .swipe-card .featured-top{top:18px;left:18px;right:18px;gap:8px}
+.discovery-home .swipe-card .photo-badge{font-size:10px;padding:7px 12px;letter-spacing:.4px}
+.discovery-home .swipe-card .featured-content{left:22px;right:22px;bottom:92px}
+.discovery-home .swipe-card .featured-date{font-size:11px;letter-spacing:1.6px;margin-bottom:12px;opacity:.9}
+.discovery-home .swipe-card .featured-content h2{font-size:clamp(36px,10vw,50px);line-height:1;letter-spacing:-.02em;font-weight:400;text-wrap:balance}
+.discovery-home .swipe-card .featured-content>p{font-size:13px;margin-top:14px;opacity:.9}.discovery-home .swipe-card .featured-content>p+p{margin-top:7px}
+.discovery-home .swipe-card .featured-stats{gap:0;padding:20px 0 18px;margin-top:6px}
+.discovery-home .swipe-card .featured-stats>span{flex:1;min-width:0;gap:6px;font-size:9px;letter-spacing:1.2px;text-transform:uppercase;padding-left:14px;border-left:1px solid var(--photo-border)}
+.discovery-home .swipe-card .featured-stats>span:first-child{padding-left:0;border-left:0}
+.discovery-home .swipe-card .featured-stats b{font-size:26px;font-weight:400;letter-spacing:-.01em;text-transform:none;white-space:nowrap}
+.discovery-home .swipe-card .featured-stats small{font-size:12px;letter-spacing:0}
+.discovery-home .swipe-card .featured-footer{padding-top:16px;gap:12px}
+.discovery-home .swipe-card .organizer{gap:10px}
+.discovery-home .swipe-card .avatar{width:34px;height:34px;font-size:13px}
+.discovery-home .swipe-card .organizer b{max-width:150px;font-size:12px}
+.discovery-home .swipe-card .organizer div>span{display:block;font-size:10px}
+.discovery-home .swipe-card .featured-footer button{height:38px;font-size:12px;padding:0 16px;gap:6px}
+.discovery-home .swipe-stamp{top:120px;font-size:34px}
+@media(max-width:370px){.discovery-home .swipe-card .featured-stats b{font-size:21px}.discovery-home .swipe-card .organizer b{max-width:100px}}
+.discovery-home .swipe-experience{position:relative}
+.discovery-home .deck-actions{position:absolute;bottom:16px;left:0;right:0;z-index:3;padding:0;pointer-events:none}
+.discovery-home .deck-actions button{pointer-events:auto}
+@media(max-width:760px){.discovery-home .expanded-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}

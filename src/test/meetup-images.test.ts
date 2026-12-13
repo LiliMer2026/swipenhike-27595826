@@ -13,7 +13,7 @@ describe('Imagen elegida del plan', () => {
     expect(storyPresentation(item).image).toBe(meetupImage(item).url);
   });
   it('la publicación conserva una elección válida y rechaza una imagen desconocida', () => {
-    const input = { title: 'Plan de prueba', sport: 'running', starts_at: '2099-01-01T10:00', location: 'Retiro', distance: 6, elevation: 0, pace: 6, spots: 5, car_spots: 0, women_only: false, description: '', safety: '', route_url: '', whatsapp_url: 'https://chat.whatsapp.com/Test123', image_key: 'park' };
+    const input = { title: 'Plan de prueba', sport: 'running', starts_at: '2099-01-01T10:00', location: 'Retiro', distance: 6, elevation: 0, pace: 6, duration_min: 60, zone: 'Centro', spots: 5, car_spots: 0, women_only: false, description: '', safety: '', route_url: '', whatsapp_url: 'https://chat.whatsapp.com/Test123', image_key: 'park' };
     expect(meetupSchema.parse(input).image_key).toBe('park');
     expect(meetupSchema.safeParse({ ...input, image_key: 'https://example.com/other.jpg' }).success).toBe(false);
   });

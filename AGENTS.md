@@ -57,3 +57,7 @@ use the editor.
 - Group My plans with `planStage` from `src/lib/plan-calendar.ts` and render each plan as one `PlanCard` holding its requests, so ownership stays visible.
 - Remove requests from the sender's list via authenticated `removeRequest` and `dismiss_request` (`dismissed_at`), never physical deletion, so organizer attendance and review eligibility are preserved; allow rejected or past/cancelled plans only.
 - Remove finished/cancelled organized plans only from the organizer’s list with `archiveMeetup` and `archive_my_meetup` (`organizer_archived_at`), preserving participant lists and history.
+- Keep discovery range bands (`RANGE_FILTERS`), `durationLabel`, `shareText` and waiting-list rules (`isFull`, `canLeaveRequest`) in `src/lib/meetups.ts`; distance math and zone reference points in `src/lib/geo.ts`. The viewer's position stays in component state, never in the URL or database.
+- The database decides waiting list vs pending (`guard_request` sets `espera` when spots are 0); withdrawing goes through `leave_meetup`, which frees the spot and promotes the oldest waiting request to pending. Never set request status from the client.
+- Each plan's shareable page is `/quedada/$id`, read through `getMeetup` with the anonymous `publicClient()` (`src/lib/public-client.server.ts`); shared text never includes the private WhatsApp group link.
+- The discovery card is sized by `.discovery-home .swipe-deck` (not fitted to the viewport; page scrolls) and uses `touch-action: pan-y` so vertical scrolling works over it.

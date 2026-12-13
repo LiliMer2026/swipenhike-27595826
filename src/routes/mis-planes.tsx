@@ -1,26 +1,27 @@
 import { createFileRoute,Link } from '@tanstack/react-router';
 import { useEffect,useState,type ReactNode } from 'react';
-import { ArrowUpRight,Check,Clock,Trash2,X } from 'lucide-react';
+import { ArrowUpRight,Check,Clock,Hourglass,LogOut,Trash2,Undo2,X } from 'lucide-react';
 import { useMutation } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
-import { archiveMeetup,removeRequest } from '@/lib/meetups.functions';
+import { archiveMeetup,leaveMeetup,removeRequest } from '@/lib/meetups.functions';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { useRitmoSession } from '@/components/ritmo-session';
 import { supabase } from '@/integrations/supabase/client';
-import { canRemoveRequest,dateLabel,trekPaceLabel,transportLabel,type Meetup } from '@/lib/meetups';
+import { canLeaveRequest,canRemoveRequest,durationLabel,dateLabel,trekPaceLabel,transportLabel,type Meetup } from '@/lib/meetups';
 import { PlansCalendar } from '@/components/plans-calendar';
 import { planStage,upcomingPlans,type PlanStage } from '@/lib/plan-calendar';
 import { pageMeta } from '@/lib/page-meta';
 import type { Database } from '@/integrations/supabase/types';
 import { Feedback,PublicProfile,CompanionReview } from '@/components/trust-controls';
+import { ShareMeetup } from '@/components/share-meetup';
 import { meetupImage } from '@/lib/meetup-images';
 type Request=Database['public']['Tables']['requests']['Row'];
 export const Route=createFileRoute('/mis-planes')({head:()=>pageMeta('Mis planes','Consulta tus solicitudes y organiza tus quedadas de Swipe & Hike.'),component:Plans});
 const STAGES:{stage:PlanStage;title:string;badge:string}[]=[{stage:'proxima',title:'Próximas',badge:'Próxima'},{stage:'terminada',title:'Terminadas',badge:'Terminada'},{stage:'cancelada',title:'Canceladas',badge:'Cancelada'}];
-const REQUEST_STATUS:Record<string,string>={pendiente:'Pendiente',aceptada:'Aceptada',rechazada:'Rechazada'};
-function StatusPill({status}:{status:string}){const Icon=status==='aceptada'?Check:status==='rechazada'?X:Clock;return <span className={`request-pill request-pill-${status}`}><Icon aria-hidden="true"/>{REQUEST_STATUS[status]??status}</span>;}
-function sportLine(p:Meetup){return p.sport==='running'?`Running · ${p.pace} min/km`:`Trekking${p.trek_pace?` · ritmo ${trekPaceLabel(p.trek_pace).toLowerCase()}`:''}`;}
+const REQUEST_STATUS:Record<string,string>={pendiente:'Pendiente',aceptada:'Aceptada',rechazada:'Rechazada',espera:'Lista de espera',cancelada:'Retirada'};
+function StatusPill({status}:{status:string}){const Icon=status==='aceptada'?Check:status==='rechazada'?X:status==='espera'?Hourglass:status==='cancelada'?Undo2:Clock;return <span className={`request-pill request-pill-${status}`}><Icon aria-hidden="true"/>{REQUEST_STATUS[status]??status}</span>;}
+function sportLine(p:Meetup){return (p.sport==='running'?`Running · ${p.pace} min/km`:`Trekking${p.trek_pace?` · ritmo ${trekPaceLabel(p.trek_pace).toLowerCase()}`:''}`)+(p.duration_min?` · ${durationLabel(p.duration_min)}`:'');}
 /** One plan = one card: everything inside it (actions, requests) belongs to that plan. */
 function PlanCard({plan,badge,stage,tone,children}:{plan:Meetup;badge:ReactNode;stage:PlanStage;tone?:string;children?:ReactNode}){
   return <article className={`plan-card plan-card-${stage}${tone?` plan-card-tone-${tone}`:''}`} aria-label={plan.title}>
@@ -31,7 +32,7 @@ function PlanCard({plan,badge,stage,tone,children}:{plan:Meetup;badge:ReactNode;
 }
 function Plans(){
   const {user}=useRitmoSession();
-  const [plans,setPlans]=useState<Meetup[]>([]);const [requests,setRequests]=useState<Request[]>([]);const [links,setLinks]=useState<Record<string,string>>({});const [names,setNames]=useState<Record<string,string>>({});
+  const [plans,setPlans]=useState<Meetup[]>([]);const [requests,setRequests]=useState<Request[]>([]);const [links,setLinks]=useState<Record<string,string>>({});const [names,setNames]=useState<Record<string,string>>({});const [positions,setPositions]=useState<Record<string,number>>({});
   const [tab,setTab]=useState('solicitudes');const [sport,setSport]=useState('todos');const [loading,setLoading]=useState(true);
   async function load(){
     if(!user)return;setLoading(true);
@@ -40,11 +41,14 @@ function Plans(){
     const people=[...new Set((r.data||[]).map(v=>v.profile_id).filter(id=>id!==user.id))];
     const {data:profiles}=people.length?await supabase.from('profiles').select('id,name').in('id',people):{data:[]};
     setNames(Object.fromEntries((profiles||[]).map(v=>[v.id,v.name])));
+    const waits=await Promise.all((r.data||[]).filter(v=>v.profile_id===user.id&&v.status==='espera').map(async v=>{const {data:place}=await supabase.rpc('waitlist_position',{p_meetup:v.meetup_id});return [v.meetup_id,place??0] as const;}));setPositions(Object.fromEntries(waits));
     setPlans(p.data||[]);setRequests(r.data||[]);setLinks(Object.fromEntries((l.data||[]).map(v=>[v.meetup_id,v.whatsapp_url])));setLoading(false);
   }
   useEffect(()=>{void load();},[user?.id]);
   const archive=useServerFn(archiveMeetup);
   const archiving=useMutation({mutationFn:archive,onSuccess:async()=>{toast.success('Quedada quitada de tu lista.');await load();},onError:error=>toast.error(error instanceof Error?error.message:'No se pudo quitar.')});
+  const leave=useServerFn(leaveMeetup);
+  const leaving=useMutation({mutationFn:leave,onSuccess:async()=>{toast.success('Solicitud retirada.');await load();},onError:error=>{toast.error(error instanceof Error?error.message:'No se pudo retirar.');}});
   const remove=useServerFn(removeRequest);
   const removing=useMutation({mutationFn:remove,onSuccess:async()=>{toast.success('Solicitud eliminada.');await load();},onError:error=>{toast.error(error instanceof Error?error.message:'No se pudo eliminar.');}});
   if(!user)return <main className="page-content"><div className="eyebrow">CAMINOS POR COMPARTIR</div><h1>Tu próxima historia empieza aquí.</h1><p>Entra para ver tus solicitudes y gestionar tus quedadas.</p><Button asChild><Link to="/auth">Entrar <ArrowUpRight/></Link></Button></main>;
@@ -62,9 +66,10 @@ function Plans(){
       if(!rows.length)return null;
       return <section key={stage} className="plan-group" aria-label={`Solicitudes · ${title}`}><h2>{title}<span>{rows.length}</span></h2>
         {rows.map(({r,p})=><PlanCard key={r.id} plan={p} stage={stage} tone={r.status} badge={<StatusPill status={r.status}/>}>
-          <div className="plan-card-foot"><p>{r.status==='pendiente'?(stage==='proxima'?'Quien organiza todavía no ha respondido a tu solicitud.':'Tu solicitud se quedó sin respuesta.'):r.status==='aceptada'?(stage==='proxima'?'Tienes plaza en esta quedada.':stage==='terminada'?'Fuiste a esta quedada.':'La quedada se canceló.'):'Quien organiza no aceptó tu solicitud.'}</p>
+          <div className="plan-card-foot"><p>{r.status==='espera'?(stage==='proxima'?`El grupo está completo.${positions[p.id]?` Eres la n.º ${positions[p.id]} en la lista de espera.`:''} Si alguien deja su plaza, tu solicitud pasará a quien organiza.`:'Te quedaste en la lista de espera.'):r.status==='cancelada'?'Retiraste tu solicitud.':r.status==='pendiente'?(stage==='proxima'?'Quien organiza todavía no ha respondido a tu solicitud.':'Tu solicitud se quedó sin respuesta.'):r.status==='aceptada'?(stage==='proxima'?'Tienes plaza en esta quedada.':stage==='terminada'?'Fuiste a esta quedada.':'La quedada se canceló.'):'Quien organiza no aceptó tu solicitud.'}</p>
             {stage==='proxima'&&r.status==='aceptada'&&links[p.id]&&<Button asChild size="sm"><a href={links[p.id]} target="_blank" rel="noreferrer">Abrir grupo de WhatsApp <ArrowUpRight/></a></Button>}
             {p.status==='realizada'&&r.status==='aceptada'&&<Feedback requestId={r.id} meetupId={p.id} organizerId={p.organizer_id}/>}
+            {canLeaveRequest(r.status,stage)&&<Button size="sm" variant="outline" disabled={leaving.isPending} onClick={()=>{if(window.confirm(r.status==='aceptada'?'¿Dejar tu plaza en esta quedada? No podrás volver a pedirla.':'¿Retirar tu solicitud? No podrás volver a pedir unirte a esta quedada.'))leaving.mutate({data:{id:r.id}});}}><LogOut/>{r.status==='aceptada'?'Dejar mi plaza':r.status==='espera'?'Salir de la lista de espera':'Retirar solicitud'}</Button>}
             {canRemoveRequest(r.status,stage)&&<Button size="sm" variant="outline" disabled={removing.isPending} onClick={()=>{if(window.confirm('¿Quitar esta quedada de tu lista? Se conservarán el histórico y las valoraciones.'))removing.mutate({data:{id:r.id}});}}><Trash2/>{stage==='proxima'?'Eliminar solicitud':'Eliminar de mi lista'}</Button>}
           </div></PlanCard>)}
       </section>;});
@@ -75,11 +80,12 @@ function Plans(){
       const group=owned.filter(p=>planStage(p,now)===stage);
       if(!group.length)return null;
       return <section key={stage} className="plan-group" aria-label={`Organizo · ${title}`}><h2>{title}<span>{group.length}</span></h2>
-        {group.map(p=>{const received=requests.filter(r=>r.meetup_id===p.id);const pending=received.filter(r=>r.status==='pendiente').length;return <PlanCard key={p.id} plan={p} stage={stage} badge={stage==='proxima'&&p.status==='cerrada'?'Inscripciones cerradas':badge}>
-          {stage!=='cancelada'&&<div className="plan-card-foot"><span className="plan-spots">{stage==='proxima'?`${p.spots} ${p.spots===1?'plaza libre':'plazas libres'}${p.car_spots>0?` · coche: ${p.car_spots}`:''}`:p.status==='realizada'?'Quedada realizada':'Ya pasó la fecha'}</span>
+        {group.map(p=>{const order=['pendiente','aceptada','espera','rechazada','cancelada'];const received=requests.filter(r=>r.meetup_id===p.id).sort((a,b)=>order.indexOf(a.status)-order.indexOf(b.status)||a.created_at.localeCompare(b.created_at));const waiting=received.filter(r=>r.status==='espera').length;const pending=received.filter(r=>r.status==='pendiente').length;return <PlanCard key={p.id} plan={p} stage={stage} badge={stage==='proxima'&&p.status==='cerrada'?'Inscripciones cerradas':badge}>
+          {stage!=='cancelada'&&<div className="plan-card-foot"><span className="plan-spots">{stage==='proxima'?`${p.spots===0?'Grupo completo':`${p.spots} ${p.spots===1?'plaza libre':'plazas libres'}`}${waiting?` · ${waiting} en lista de espera`:''}${p.car_spots>0?` · coche: ${p.car_spots}`:''}`:p.status==='realizada'?'Quedada realizada':'Ya pasó la fecha'}</span>
             {stage==='terminada'&&p.status!=='realizada'&&<Button size="sm" onClick={()=>void update(p.id,'realizada')}>Marcar realizada</Button>}
             {stage==='proxima'&&<><Button size="sm" variant="outline" onClick={()=>void update(p.id,p.status==='cerrada'?'activa':'cerrada')}>{p.status==='cerrada'?'Reabrir':'Cerrar inscripciones'}</Button><Button size="sm" variant="outline" onClick={()=>{if(window.confirm('¿Cancelar esta quedada?'))void update(p.id,'cancelada');}}>Cancelar</Button></>}
           </div>}
+          {stage==='proxima'&&<div className="plan-card-foot"><ShareMeetup meetup={p}/></div>}
           {stage!=='proxima'&&<div className="plan-card-foot"><Button size="sm" variant="outline" disabled={archiving.isPending} onClick={()=>{if(window.confirm('¿Quitar esta quedada de tu lista? Se conservarán el histórico y las valoraciones.'))archiving.mutate({data:{id:p.id}});}}><Trash2/>Eliminar de mi lista</Button></div>}
           <div className="plan-requests"><h4>{stage==='terminada'?'Quién se apuntó':'Solicitudes recibidas'}<span>{received.length}</span>{stage==='proxima'&&pending>0&&<em>{pending} por responder</em>}</h4>
             {received.length===0?<p className="plan-requests-empty">{stage==='proxima'?'Todavía no ha llegado ninguna solicitud.':'Nadie pidió unirse.'}</p>

@@ -1,12 +1,43 @@
 import { z } from 'zod';
 import { MEETUP_IMAGE_KEYS } from './meetup-images';
+import { distanceKm, meetupPoint, type Point } from './geo';
 import type { Database } from '@/integrations/supabase/types';
 export type Meetup = Database['public']['Tables']['meetups']['Row'];
-export const filtersSchema = z.object({ sport: z.enum(['todos','trekking','running']).default('todos'), women: z.boolean().default(false), day: z.string().default('todos'), pace: z.string().default('todos'), location: z.string().optional() });
+export const filtersSchema = z.object({ sport: z.enum(['todos','trekking','running']).default('todos'), women: z.boolean().default(false), day: z.string().default('todos'), pace: z.string().default('todos'), location: z.string().optional(), zone: z.string().default('todos').catch('todos'), near: z.string().default('todos').catch('todos'), km: z.string().default('todos').catch('todos'), climb: z.string().default('todos').catch('todos'), time: z.string().default('todos').catch('todos') });
+export type MeetupFilters = Pick<z.infer<typeof filtersSchema>, 'sport' | 'women' | 'day' | 'pace'> & Partial<Pick<z.infer<typeof filtersSchema>, 'location' | 'zone' | 'near' | 'km' | 'climb' | 'time'>>;
 export const profileSchema = z.object({ name: z.string().trim().min(2).max(80), gender: z.enum(['mujer','hombre','otro']), pace: z.coerce.number().min(2).max(15), last_km: z.coerce.number().min(0).max(200), last_elevation: z.coerce.number().min(0).max(10000), bio: z.string().max(1000), zone: z.string().max(60).default(''), trek_pace: z.enum(['lento','moderado','rapido']).default('moderado'), adult: z.literal(true), terms: z.literal(true) });
-export const meetupSchema = z.object({ image_key:z.enum(MEETUP_IMAGE_KEYS).optional(), image_path:z.string().regex(/^[0-9a-f-]{36}\/[0-9a-f-]{36}\.(jpg|png|webp)$/).optional(), title:z.string().trim().min(5).max(100), sport:z.enum(['running','trekking']), starts_at:z.string().refine(v=>new Date(v).getTime()>Date.now(),'Elige una fecha futura'), location:z.string().trim().min(5).max(200), distance:z.coerce.number().positive().max(100), elevation:z.coerce.number().min(0).max(5000), pace:z.coerce.number().min(2).max(15), trek_pace:z.enum(['lento','moderado','rapido']).optional(), spots:z.coerce.number().int().min(1).max(50), car_spots:z.coerce.number().int().min(0).max(8), women_only:z.boolean(), description:z.string().max(2000), safety:z.string().max(2000), route_url:z.union([z.literal(''),z.url().refine(v=>v.startsWith('https://'))]), whatsapp_url:z.url().refine(v=>/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+$/.test(v),'Usa un enlace de grupo de WhatsApp') }).refine(v=>v.sport!=='trekking'||v.safety.length>=10,'Añade material, hora de vuelta y plan B');
+export const meetupSchema = z.object({ image_key:z.enum(MEETUP_IMAGE_KEYS).optional(), image_path:z.string().regex(/^[0-9a-f-]{36}\/[0-9a-f-]{36}\.(jpg|png|webp)$/).optional(), title:z.string().trim().min(5).max(100), sport:z.enum(['running','trekking']), starts_at:z.string().refine(v=>new Date(v).getTime()>Date.now(),'Elige una fecha futura'), location:z.string().trim().min(5).max(200), distance:z.coerce.number().positive().max(100), elevation:z.coerce.number().min(0).max(5000), pace:z.coerce.number().min(2).max(15), trek_pace:z.enum(['lento','moderado','rapido']).optional(), duration_min:z.coerce.number('Indica la duración estimada').int().min(15,'Indica la duración estimada').max(1440), zone:z.enum(['Centro','Norte','Sur','Este','Oeste','Sierra Norte','Sierra de Guadarrama','Fuera de Madrid'],'Elige la zona de salida'), spots:z.coerce.number().int().min(1).max(50), car_spots:z.coerce.number().int().min(0).max(8), women_only:z.boolean(), description:z.string().max(2000), safety:z.string().max(2000), route_url:z.union([z.literal(''),z.url().refine(v=>v.startsWith('https://'))]), whatsapp_url:z.url().refine(v=>/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+$/.test(v),'Usa un enlace de grupo de WhatsApp') }).refine(v=>v.sport!=='trekking'||v.safety.length>=10,'Añade material, hora de vuelta y plan B');
 export function canJoin(womenOnly:boolean, gender:string) { return !womenOnly || gender==='mujer'; }
-export function filterMeetups(items:Meetup[], filters:z.infer<typeof filtersSchema>) { return items.filter(m=>!m.hidden&&m.status==='activa'&&(filters.sport==='todos'||m.sport===filters.sport)&&(!filters.women||m.women_only)&&(!filters.location||m.location===filters.location)&&(filters.day==='todos'||m.starts_at.slice(0,10)===filters.day)&&(filters.pace==='todos'||m.sport==='trekking'||(filters.pace==='tranquilo'?m.pace>=6:m.pace<6))).sort((a,b)=>a.starts_at.localeCompare(b.starts_at)); }
+/** Filter bands: a value matches when it is above `min` and at most `max`. */
+export const RANGE_FILTERS = {
+  km: [{ value: 'corta', label: 'Hasta 8 km', min: 0, max: 8 }, { value: 'media', label: 'De 8 a 15 km', min: 8, max: 15 }, { value: 'larga', label: 'Más de 15 km', min: 15, max: Infinity }],
+  climb: [{ value: 'llano', label: 'Hasta 200 m', min: -1, max: 200 }, { value: 'medio', label: 'De 200 a 500 m', min: 200, max: 500 }, { value: 'fuerte', label: 'Más de 500 m', min: 500, max: Infinity }],
+  time: [{ value: 'corta', label: 'Hasta 2 h', min: 0, max: 120 }, { value: 'media', label: 'De 2 a 4 h', min: 120, max: 240 }, { value: 'larga', label: 'Más de 4 h', min: 240, max: Infinity }],
+} as const;
+export const NEAR_OPTIONS = [{ value: '10', label: 'A menos de 10 km' }, { value: '30', label: 'A menos de 30 km' }, { value: '60', label: 'A menos de 60 km' }] as const;
+function inRange(kind: keyof typeof RANGE_FILTERS, choice: string | undefined, value: number | null) {
+  const band = RANGE_FILTERS[kind].find(option => option.value === choice);
+  return !band || (value !== null && value > band.min && value <= band.max);
+}
+/** Distance filter only applies once we know where the person is; plans with no known start point are left out then. */
+function isNear(m: Meetup, near: string | undefined, position: Point | null | undefined) {
+  const limit = Number(near);
+  if (!position || !Number.isFinite(limit) || limit <= 0) return true;
+  const point = meetupPoint(m);
+  return point !== null && distanceKm(position, point) <= limit;
+}
+export function filterMeetups(items:Meetup[], filters:MeetupFilters, position?: Point | null) { return items.filter(m=>!m.hidden&&m.status==='activa'&&(filters.sport==='todos'||m.sport===filters.sport)&&(!filters.women||m.women_only)&&(!filters.location||m.location===filters.location)&&(!filters.zone||filters.zone==='todos'||m.zone===filters.zone)&&(filters.day==='todos'||m.starts_at.slice(0,10)===filters.day)&&(filters.pace==='todos'||m.sport==='trekking'||(filters.pace==='tranquilo'?m.pace>=6:m.pace<6))&&inRange('km',filters.km,Number(m.distance))&&inRange('climb',filters.climb,m.elevation)&&inRange('time',filters.time,m.duration_min)&&isNear(m,filters.near,position)).sort((a,b)=>a.starts_at.localeCompare(b.starts_at)); }
+/** "3 h 30 min", "45 min"; empty when the plan has no estimate. */
+export function durationLabel(minutes: number | null | undefined) {
+  if (!minutes || minutes <= 0) return '';
+  const h = Math.floor(minutes / 60); const m = minutes % 60;
+  return [h ? `${h} h` : '', m ? `${m} min` : ''].filter(Boolean).join(' ');
+}
+/** Message shared to WhatsApp groups: the plan in one glance plus its link. Never includes the private group link. */
+export function shareText(meetup: Pick<Meetup, 'title' | 'starts_at' | 'location' | 'distance' | 'duration_min' | 'sport'>, url: string) {
+  const facts = [`${meetup.distance} km`, durationLabel(meetup.duration_min)].filter(Boolean).join(' · ');
+  return `${meetup.sport === 'running' ? 'Running' : 'Trekking'}: ${meetup.title}\n${dateLabel(meetup.starts_at)} · ${timeLabel(meetup.starts_at)} · ${meetup.location}\n${facts}\n${url}`;
+}
 export function dateLabel(value:string) { return new Intl.DateTimeFormat('es-ES',{weekday:'short',day:'numeric',month:'short',timeZone:'Europe/Madrid'}).format(new Date(value)); }
 export function timeLabel(value:string) { return new Intl.DateTimeFormat('es-ES',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Madrid'}).format(new Date(value)); }
 
@@ -35,5 +66,9 @@ export function ownStories<T extends { id: string; organizer_id: string | null; 
   return plans.filter(plan => plan.status !== 'cancelada' && (plan.organizer_id === userId || joined.has(plan.id)));
 }
 
-/** A rejected request or one for a past/cancelled plan can be removed from the sender's list. */
-export function canRemoveRequest(status: string, stage: 'proxima' | 'terminada' | 'cancelada' = 'proxima') { return status === 'rechazada' || stage === 'terminada' || stage === 'cancelada'; }
+/** A rejected or withdrawn request, or one for a past/cancelled plan, can be removed from the sender's list. */
+export function canRemoveRequest(status: string, stage: 'proxima' | 'terminada' | 'cancelada' = 'proxima') { return status === 'rechazada' || status === 'cancelada' || stage === 'terminada' || stage === 'cancelada'; }
+/** While the plan is still ahead, the sender can withdraw a pending, accepted or waiting-list request. */
+export function canLeaveRequest(status: string, stage: 'proxima' | 'terminada' | 'cancelada') { return stage === 'proxima' && ['pendiente', 'aceptada', 'espera'].includes(status); }
+/** A full group takes no direct requests: new ones join the waiting list. */
+export function isFull(meetup: Pick<Meetup, 'spots'>) { return meetup.spots <= 0; }
