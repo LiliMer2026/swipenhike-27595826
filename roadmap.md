@@ -149,4 +149,4 @@
 
 - [x] Corregir el swipe móvil mostrado en la grabación: evitar cancelación por scroll y comprobar arrastre continuo.
 
-- [x] Ampliar la portada con descripción y onboarding breve, incluyendo la animación aportada.
+- [x] Ampliar la portada con descripción y onboarding breve; la animación aportada es solo una referencia, sin vídeo insertado.

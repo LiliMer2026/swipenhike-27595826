@@ -3,8 +3,6 @@ import { useHydrated, useLocation } from '@tanstack/react-router';
 import { ChevronUp } from 'lucide-react';
 import { coverSwipe } from '@/lib/swipe';
 import mountain from '@/assets/montana-onboarding.asset.json';
-import presentation from '@/assets/presentacion-swipe-hike.mov.asset.json';
-import presentationPoster from '@/assets/presentacion-portada.jpg.asset.json';
 
 type Phase = 'idle' | 'leaving' | 'done';
 
@@ -38,7 +36,6 @@ export function HomeCover() {
   }
   function release() { drag.current = null; setPull(0); }
   function down(event: ReactPointerEvent<HTMLElement>) {
-    if ((event.target as HTMLElement).closest('video')) return;
     if (phase !== 'idle' || !event.isPrimary) return;
     drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY, captured: false };
   }
@@ -60,14 +57,13 @@ export function HomeCover() {
   return <section ref={cover} tabIndex={-1} data-ready={hydrated} className={`home-cover is-${phase}`} role="dialog" aria-modal="true" aria-label="Portada de Swipe & Hike" style={{ '--pull': `${pull}px` } as CSSProperties}
     onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={release} onLostPointerCapture={event => { if (event.target === event.currentTarget) release(); }}
     onWheel={event => { if (event.deltaY > 20) skip(); }}
-    onKeyDown={event => { if ((event.target as HTMLElement).closest('video')) return; if (event.key === 'Escape' || (event.key === 'Enter' && event.target === event.currentTarget)) skip(); else if (event.key === 'ArrowUp' || event.key === 'ArrowDown' || event.key === 'PageDown') skip(); }}
+    onKeyDown={event => { if (event.key === 'Escape' || (event.key === 'Enter' && event.target === event.currentTarget)) skip(); else if (event.key === 'ArrowUp' || event.key === 'ArrowDown' || event.key === 'PageDown') skip(); }}
     onAnimationEnd={event => { if (event.target === event.currentTarget) setPhase('done'); }}>
     <img className="home-cover-photo" src={mountain.url} alt="" fetchPriority="high" width={1104} height={1472} draggable={false}/>
     <div className="home-cover-wash"/>
     <span className="home-cover-logo">swipe<span className="brand-amp">&amp;</span>hike<span className="brand-dot">.</span></span>
     <div className="home-cover-copy"><span>MADRID · SIERRA DE MADRID</span><p>Tu gente. <em>Tu próximo camino.</em></p>
       <div className="home-cover-description">Encuentra personas con tu ritmo para correr o descubrir nuevos caminos. Elige una quedada y comparte la experiencia.</div>
-      <video className="home-cover-presentation" src={presentation.url} poster={presentationPoster.url} controls playsInline preload="none" aria-label="Animación de presentación" onWheel={event=>event.stopPropagation()}/>
       <ol className="home-cover-steps"><li><b>01 · Descubre</b><span>Desliza a la derecha si te apuntas; a la izquierda, si prefieres otro plan.</span></li><li><b>02 · Únete</b><span>Abre el detalle y envía tu solicitud. Quien organiza confirma tu plaza.</span></li><li><b>03 · Comparte</b><span>Después de la quedada, añade tus fotos y publica tu story.</span></li></ol>
     </div>
     {phase === 'idle' && <button ref={enter} type="button" className="home-cover-enter" onClick={skip}><ChevronUp/>Desliza hacia arriba</button>}

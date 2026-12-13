@@ -299,12 +299,11 @@
 .home-cover-copy em{font-family:var(--font-serif,serif)}
 .home-cover-copy p{font-size:clamp(28px,5vw,48px);margin-top:0}
 .home-cover-description{font-size:14px;line-height:1.5;max-width:540px;text-wrap:balance}
-.home-cover-presentation{display:block;width:min(100%,340px);max-height:190px;aspect-ratio:1042/652;object-fit:contain;border-radius:10px;background:var(--ob-bg);flex-shrink:1;min-height:70px;touch-action:manipulation}
 .home-cover-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0;margin:0;text-align:left}
 .home-cover-steps li{display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.4}
 .home-cover-steps b{color:var(--story-lime);font-weight:500}
-@media(max-width:760px){.home-cover-copy{gap:12px;top:82px;bottom:90px}.home-cover-copy>span{font-size:9px}.home-cover-presentation{width:220px;max-height:120px}.home-cover-steps{grid-template-columns:1fr;gap:9px;width:100%}.home-cover-steps li{gap:2px}.home-cover-description{font-size:13px}}
-@media(max-height:650px){.home-cover-copy{gap:8px}.home-cover-presentation{max-height:90px}.home-cover-steps li{font-size:12px}.home-cover-copy>span{display:none}}
+@media(max-width:760px){.home-cover-copy{gap:12px;top:82px;bottom:90px}.home-cover-copy>span{font-size:9px}.home-cover-steps{grid-template-columns:1fr;gap:9px;width:100%}.home-cover-steps li{gap:2px}.home-cover-description{font-size:13px}}
+@media(max-height:650px){.home-cover-copy{gap:8px}.home-cover-steps li{font-size:12px}.home-cover-copy>span{display:none}}
 .home-cover-enter{position:absolute;left:50%;bottom:26px;transform:translate(-50%,calc(var(--pull) * .8));display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 18px;background:none;border:0;color:var(--ob-ink);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;z-index:2}
 .home-cover-enter svg{width:22px;height:22px;color:var(--story-lime);animation:cover-hint 1.6s ease-in-out infinite}
 .home-cover-enter:focus-visible,.home-cover-skip:focus-visible{outline:2px solid var(--story-lime);outline-offset:3px;border-radius:30px}
