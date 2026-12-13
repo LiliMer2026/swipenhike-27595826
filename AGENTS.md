@@ -51,3 +51,4 @@ use the editor.
 - Saved stories live in `saved_stories` (own rows only) under the `['saved-stories', userId]` query key so discovery and albums stay in sync.
 - Keep calendar day math in `src/lib/plan-calendar.ts` using Madrid time so plan days match what people see.
 - Person reviews go in `reviews` (both directions, gated by `can_review`), route ratings in `route_reviews`; profile averages come from `averageStars`.
+- Keep join-request transport choices and their labels in `src/lib/meetups.ts` (`transportOptions`, `transportLabel`) so the request form and the organizer view never drift apart.

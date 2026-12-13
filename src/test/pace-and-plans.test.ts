@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { paceWarning } from '@/lib/meetups';
+import { paceWarning, transportLabel, transportOptions } from '@/lib/meetups';
 import { freeMeetupImages, meetupImages } from '@/lib/meetup-images';
 import { averageStars, hasProfileChanges } from '@/lib/profile-actions';
 import { madridDay, monthCells, upcomingPlans } from '@/lib/plan-calendar';
@@ -52,5 +52,15 @@ describe('Perfil y calendario', () => {
     const now = new Date('2026-12-13T12:00:00Z').getTime();
     const plans = [{ starts_at: '2026-12-20T08:00:00Z', status: 'activa' }, { starts_at: '2026-12-10T08:00:00Z', status: 'activa' }, { starts_at: '2026-12-22T08:00:00Z', status: 'cancelada' }];
     expect(upcomingPlans(plans, now)).toHaveLength(1);
+  });
+});
+describe('Transporte al apuntarse', () => {
+  it('siempre se puede indicar que vas en tu coche', () => {
+    expect(transportOptions(0).map(option => option.value)).toContain('coche_propio');
+    expect(transportLabel('coche_ofrezco')).toBe('Voy en mi coche y ofrezco plazas');
+  });
+  it('pedir plaza de coche solo aparece si quien organiza tiene plazas', () => {
+    expect(transportOptions(0).map(option => option.value)).not.toContain('coche');
+    expect(transportOptions(2).map(option => option.value)).toContain('coche');
   });
 });

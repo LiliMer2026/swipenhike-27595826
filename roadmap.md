@@ -1,4 +1,7 @@
 # Swipe & Hike
+- [x] Flecha de «Ver ruta» alineada; selector de transporte personalizado con opción de ir en coche.
+- [x] Plan del equipo «La Barranca hasta el mirador» abierto a solicitudes para probar el envío; aviso claro en las quedadas propias.
+- [ ] Ver una solicitud recibida en «Organizo»: hace falta que otra cuenta real pida unirse a la quedada de Lili.
 - [x] Valoraciones: ruta y organizador por quien participa, acompañantes por quien organiza; nota y reseñas en el perfil.
 - [ ] Comprobar las valoraciones en la app con una quedada ya realizada: todavía no existe ninguna.
 - [x] Más quedadas de ejemplo con las 7 fotos nuevas, sin repetir imagen entre quedadas.

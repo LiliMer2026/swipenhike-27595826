@@ -24,3 +24,7 @@ export function paceWarning(meetup: Pick<Meetup, 'sport' | 'pace' | 'trek_pace'>
   if (plan < 0 || own < 0) return null;
   return plan - own >= 2 ? 'faster' : own - plan >= 2 ? 'slower' : null;
 }
+export const TRANSPORT_OPTIONS = [{ value: 'propio', label: 'Voy por mi cuenta' }, { value: 'publico', label: 'Transporte público' }, { value: 'coche_propio', label: 'Voy en mi coche' }, { value: 'coche_ofrezco', label: 'Voy en mi coche y ofrezco plazas' }, { value: 'coche', label: 'Necesito plaza de coche' }] as const;
+export function transportLabel(value: string) { return TRANSPORT_OPTIONS.find(option => option.value === value)?.label ?? value; }
+/** "Necesito plaza de coche" is only offered while the organizer still has car seats. */
+export function transportOptions(carSpots: number) { return TRANSPORT_OPTIONS.filter(option => option.value !== 'coche' || carSpots > 0); }
