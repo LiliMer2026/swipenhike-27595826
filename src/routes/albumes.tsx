@@ -54,14 +54,14 @@ function Albums() {
     <div className="album-grid">{tiles.map((tile, index) => tile.kind === 'photo'
       ? <button type="button" key={tile.photo.key} className="album-tile" onClick={() => setPhoto(tile.photo)} aria-label={`Ver foto: ${tile.photo.label}`}><img src={tile.photo.url} alt="" width={400} height={400} loading={index < 6 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'auto'}/></button>
       : <button type="button" key={`story-${tile.story.id}`} className="album-tile album-story" onClick={() => setStory(tile.index)} aria-label={`Ver tu story: ${tile.story.title}`}><StoryCanvas story={tile.story} {...(imageOverrides[tile.story.id] ? { image: imageOverrides[tile.story.id] } : {})}/><span className="album-story-label"><b>{tile.story.title}</b>{dateLabel(tile.story.starts_at)}</span></button>)}</div>
-    {memoriesError && <p role="alert">No pudimos cargar tus fotos personales.</p>}<p>{memories.length ? 'Tus fotos y stories personales. Solo tú puedes ver tus fotos.' : 'Las fotos son de ejemplo. Puedes añadir las tuyas desde «Qué tal la quedada» en tus planes realizados.'}</p>
-    {photo && <PhotoCarousel photos={photos} demo={!memories.length} start={photos.findIndex(item => item.key === photo.key)} onClose={() => setPhoto(null)}/>}
+    {memoriesError && <p role="alert">No pudimos cargar tus fotos personales.</p>}<p>{memories.length ? 'Tus fotos y stories personales. Solo tú puedes ver tus fotos.' : 'Puedes añadir tus fotos desde «Qué tal la quedada» en tus planes realizados.'}</p>
+    {photo && <PhotoCarousel photos={photos} start={photos.findIndex(item => item.key === photo.key)} onClose={() => setPhoto(null)}/>}
     {story !== null && <StoryViewer imageOverrides={imageOverrides} items={stories} start={story} onClose={() => setStory(null)}/>}
   </main>;
 }
 
 /** Opened photo as a carousel: swipe (native scroll snap), arrows or keyboard move between the album photos. */
-function PhotoCarousel({ start, onClose, photos, demo }: { start: number; onClose: () => void; photos: AlbumPhoto[]; demo: boolean }) {
+function PhotoCarousel({ start, onClose, photos }: { start: number; onClose: () => void; photos: AlbumPhoto[] }) {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(Math.max(0, start));
   const go = (index: number, smooth = true) => {
@@ -71,7 +71,7 @@ function PhotoCarousel({ start, onClose, photos, demo }: { start: number; onClos
   const current = photos[active] ?? photos[0];
   return <Dialog open onOpenChange={open => { if (!open) onClose(); }}><DialogContent className="album-dialog" onOpenAutoFocus={() => go(Math.max(0, start), false)}
     onKeyDown={event => { if (event.key === 'ArrowRight') go(Math.min(photos.length - 1, active + 1)); if (event.key === 'ArrowLeft') go(Math.max(0, active - 1)); }}>
-    <DialogTitle>{current?.label ?? 'Tu foto'}</DialogTitle><DialogDescription>{demo ? 'Foto de ejemplo' : 'Foto propia'} · {active + 1} de {photos.length}</DialogDescription>
+    <DialogTitle>{current?.label ?? 'Tu foto'}</DialogTitle><DialogDescription>Foto · {active + 1} de {photos.length}</DialogDescription>
     <div className="album-carousel">
       <div ref={track} className="album-track" role="group" aria-roledescription="carrusel" aria-label="Fotos del álbum" onScroll={event => { const node = event.currentTarget; if (node.clientWidth) setActive(Math.round(node.scrollLeft / node.clientWidth)); }}>
         {photos.map((item, index) => <div key={item.key} className="album-slide" aria-hidden={index !== active}><img src={item.url} alt={item.label} loading={Math.abs(index - start) < 2 ? 'eager' : 'lazy'}/></div>)}
