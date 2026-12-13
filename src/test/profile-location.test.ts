@@ -1,8 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { suggestedProfileZone, locationErrorMessage } from '@/lib/profile-location';
+import { suggestedProfileZone, locationErrorMessage, profileLocality } from '@/lib/profile-location';
 import { ZONE_POINTS } from '@/lib/geo';
 
 describe('Ubicación aproximada del perfil', () => {
+  it('elige el barrio de Madrid y no el distrito ni la dirección', () => {
+    expect(profileLocality({ city: 'Madrid', locality: 'Centro', street: 'Calle del Pez', localityInfo: { administrative: [{ adminLevel: 9, name: 'Centro' }, { adminLevel: 10, name: 'Universidad' }] } })).toBe('Universidad');
+  });
+  it('elige el municipio fuera de Madrid, no una urbanización', () => {
+    expect(profileLocality({ city: 'Cercedilla', locality: 'Los Molinos' })).toBe('Cercedilla');
+  });
+  it('no sustituye un barrio por la ciudad genérica ni una dirección', () => {
+    expect(profileLocality({ city: 'Madrid', locality: 'Madrid', road: 'Gran Vía', latitude: 40.4 })).toBe('');
+    expect(profileLocality(null)).toBe('');
+  });
   it('sugiere únicamente una zona, no coordenadas, cerca de cada referencia', () => {
     for (const [zone, point] of Object.entries(ZONE_POINTS)) expect(suggestedProfileZone(point)).toBe(zone);
     expect(suggestedProfileZone({ lat: 40.417, lng: -3.704 })).toBe('Centro');

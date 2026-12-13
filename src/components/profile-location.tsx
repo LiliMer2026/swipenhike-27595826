@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { LocateFixed } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { locationErrorMessage, suggestedProfileZone } from '@/lib/profile-location';
+import { detectProfileLocality, locationErrorMessage } from '@/lib/profile-location';
 
 export function ProfileLocation({ initialZone, onZoneChange }: { initialZone: string; onZoneChange: (zone: string) => void }) {
   const [zone, setZone] = useState(initialZone);
@@ -13,14 +13,20 @@ export function ProfileLocation({ initialZone, onZoneChange }: { initialZone: st
     const current = ++request.current;
     setLocating(true);
     setMessage('');
-    navigator.geolocation.getCurrentPosition(position => {
+    navigator.geolocation.getCurrentPosition(async position => {
       if (current !== request.current) return;
-      const next = suggestedProfileZone({ lat: position.coords.latitude, lng: position.coords.longitude });
-      setLocating(false);
-      if (!next) { setMessage('No pudimos identificar una zona. Elígela manualmente.'); return; }
-      setZone(next);
-      onZoneChange(next);
-      setMessage(`Zona sugerida: ${next}. Es aproximada; puedes cambiarla antes de guardar.`);
+      try {
+        const next = await detectProfileLocality({ lat: position.coords.latitude, lng: position.coords.longitude });
+        if (current !== request.current) return;
+        if (!next) { setMessage('No pudimos identificar tu barrio o municipio. Puedes escribirlo manualmente.'); return; }
+        setZone(next);
+        onZoneChange(next);
+        setMessage(`Ubicación sugerida: ${next}. Puedes corregirla antes de guardar.`);
+      } catch {
+        if (current === request.current) setMessage('No pudimos identificar tu barrio o municipio. Vuelve a intentarlo o escríbelo manualmente.');
+      } finally {
+        if (current === request.current) setLocating(false);
+      }
     }, error => {
       if (current !== request.current) return;
       setLocating(false);
@@ -28,8 +34,8 @@ export function ProfileLocation({ initialZone, onZoneChange }: { initialZone: st
     }, { enableHighAccuracy: false, maximumAge: 60000, timeout: 10000 });
   }
   return <div className="profile-location-control">
-    <label htmlFor="profile-zone">¿De qué zona de Madrid eres?</label>
-    <input id="profile-zone" name="zone" type="text" value={zone} maxLength={60} placeholder="Tu zona o municipio" autoComplete="address-level2" aria-describedby="profile-location-privacy profile-location-status" onChange={event => {
+    <label htmlFor="profile-zone">Tu barrio o municipio</label>
+    <input id="profile-zone" name="zone" type="text" value={zone} maxLength={60} placeholder="Barrio en Madrid o municipio" autoComplete="address-level3" aria-describedby="profile-location-privacy profile-location-status" onChange={event => {
       request.current++;
       setLocating(false);
       setMessage('');
@@ -37,7 +43,7 @@ export function ProfileLocation({ initialZone, onZoneChange }: { initialZone: st
       onZoneChange(event.target.value);
     }}/>
     <Button type="button" variant="outline" disabled={locating} onClick={locate}><LocateFixed aria-hidden="true"/>{locating ? 'Buscando ubicación…' : 'Usar mi ubicación'}</Button>
-    <p id="profile-location-privacy">Solo se guardará tu zona al guardar el perfil, nunca tu posición exacta.</p>
+    <p id="profile-location-privacy">Al usar tu ubicación, BigDataCloud consulta tu posición para identificar el barrio o municipio. En tu perfil solo se guarda ese nombre, nunca calles ni coordenadas.</p>
     <p id="profile-location-status" role="status" aria-live="polite">{message}</p>
   </div>;
 }

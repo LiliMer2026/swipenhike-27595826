@@ -1,3 +1,5 @@
+- [x] Perfil: detectar barrio en Madrid o municipio fuera, sin guardar coordenadas (comprobación con respuestas simuladas).
+- [x] Publicar: evitar el azul claro del navegador en los campos rellenados.
 - [x] Detectar zona aproximada en el perfil con permiso, selección manual y comprobación móvil/ordenador.
 - [x] Recuperar acento lima conservando la cápsula de pestaña seleccionada.
 - [x] Centrar foto y control de cambiar foto en el perfil.

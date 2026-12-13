@@ -435,6 +435,8 @@
 .featured-facts>span{display:inline-flex;align-items:center;gap:6px}
 @media(min-width:900px){.page-content .plan-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.page-content .plan-group>h2{grid-column:1/-1}}
 .form-grid input.sr-only{width:1px;padding:0;border:0}
+.form-grid input,.form-grid select,.form-grid textarea{color-scheme:dark;caret-color:var(--foreground)}
+.form-grid input:autofill,.form-grid textarea:autofill{box-shadow:0 0 0 1000px var(--card) inset;color:var(--foreground);caret-color:var(--foreground)}
 .route-preview figcaption a{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
 .community-profiles{display:grid;gap:14px;margin-top:22px}
 .community-profiles>h2,.community-photos-title{font-size:20px;font-weight:400;margin:0}
