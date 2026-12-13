@@ -150,3 +150,5 @@
 - [x] Corregir el swipe móvil mostrado en la grabación: evitar cancelación por scroll y comprobar arrastre continuo.
 
 - [x] Ampliar la portada con descripción y onboarding breve; la animación aportada es solo una referencia, sin vídeo insertado.
+
+- [x] Animación propia de mosaico fotográfico en la portada, inspirada en el vídeo sin incrustarlo.

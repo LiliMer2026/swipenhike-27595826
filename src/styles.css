@@ -285,12 +285,12 @@
 /* Tabs sit close to the lists they switch */
 .page-content .plan-list{margin-top:14px;gap:14px}
 .page-content .plan-group>h2{margin:0}
-/* Discover cover: full-screen entrance; swipe up plays the photo grid closing into the mountain, then it folds into the fixed header */
+/* Discover cover: photo mosaic converges on swipe up, then folds into the fixed header. */
 .site-header{position:sticky;top:0;z-index:40}
 .home-cover{--ob-bg:oklch(.06 .008 145);--ob-ink:var(--photo);--cover-header:76px;--cover-pad:4.8%;--cover-brand:25px;position:fixed;top:0;left:0;right:0;height:100dvh;z-index:80;background:var(--ob-bg);color:var(--ob-ink);overflow:hidden;touch-action:none;user-select:none}
 @media(max-width:1100px){.home-cover{--cover-pad:30px}}
 @media(max-width:760px){.home-cover{--cover-header:62px;--cover-pad:20px;--cover-brand:22px}}
-.home-cover-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;animation:ob-breathe 5s ease-in-out infinite;transition:opacity .6s ease}
+.home-cover-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;transition:opacity .6s ease}
 .home-cover-wash{position:absolute;inset:0;background:linear-gradient(180deg,oklch(from var(--ob-bg) l c h / .55) 0%,oklch(from var(--ob-bg) l c h / .1) 38%,oklch(from var(--ob-bg) l c h / .92) 100%);transition:opacity .6s ease}
 .home-cover-logo{position:absolute;left:var(--cover-pad);top:calc(var(--cover-header) / 2);transform:translateY(-50%);font-size:var(--cover-brand);font-weight:500;letter-spacing:-.02em;white-space:nowrap;z-index:2;transition:opacity .5s ease}
 .home-cover-copy{position:absolute;left:24px;right:24px;top:calc(var(--cover-header) + 20px);bottom:94px;max-width:680px;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;transform:translateY(calc(var(--pull) * .5));transition:opacity .4s ease}
@@ -299,20 +299,29 @@
 .home-cover-copy em{font-family:var(--font-serif,serif)}
 .home-cover-copy p{font-size:clamp(28px,5vw,48px);margin-top:0}
 .home-cover-description{font-size:14px;line-height:1.5;max-width:540px;text-wrap:balance}
+.home-cover-mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:clamp(140px,22vh,240px);aspect-ratio:1;flex-shrink:0;isolation:isolate}
+.home-cover-mosaic img{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:3px;animation:mosaic-unfold .85s cubic-bezier(.2,.75,.25,1) both;animation-delay:var(--tile-delay);will-change:transform,opacity}
+.home-cover-mosaic .is-center{z-index:2;box-shadow:0 0 0 1px oklch(from var(--story-lime) l c h / .4)}
+@keyframes mosaic-unfold{from{opacity:0;transform:translate(var(--tile-x),var(--tile-y)) scale(.65)}to{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes mosaic-gather{0%{opacity:1;transform:translate(0,0) scale(1)}75%{opacity:1;transform:translate(var(--tile-x),var(--tile-y)) scale(.92)}100%{opacity:0;transform:translate(var(--tile-x),var(--tile-y)) scale(.85)}}
+@keyframes mosaic-center{0%,55%{transform:scale(1);opacity:1}100%{transform:scale(1.2);opacity:0}}
+.home-cover.is-leaving .home-cover-mosaic img{animation:mosaic-gather .55s cubic-bezier(.65,0,.25,1) both;animation-delay:0s}
+.home-cover.is-leaving .home-cover-mosaic .is-center{animation:mosaic-center .7s ease both}
 .home-cover-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0;margin:0;text-align:left}
 .home-cover-steps li{display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.4}
 .home-cover-steps b{color:var(--story-lime);font-weight:500}
 @media(max-width:760px){.home-cover-copy{gap:12px;top:82px;bottom:90px}.home-cover-copy>span{font-size:9px}.home-cover-steps{grid-template-columns:1fr;gap:9px;width:100%}.home-cover-steps li{gap:2px}.home-cover-description{font-size:13px}}
-@media(max-height:650px){.home-cover-copy{gap:8px}.home-cover-steps li{font-size:12px}.home-cover-copy>span{display:none}}
+@media(max-height:650px){.home-cover-mosaic{width:110px}.home-cover-copy{gap:8px}.home-cover-steps li{font-size:12px}.home-cover-copy>span{display:none}}
 .home-cover-enter{position:absolute;left:50%;bottom:26px;transform:translate(-50%,calc(var(--pull) * .8));display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 18px;background:none;border:0;color:var(--ob-ink);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;z-index:2}
 .home-cover-enter svg{width:22px;height:22px;color:var(--story-lime);animation:cover-hint 1.6s ease-in-out infinite}
 .home-cover-enter:focus-visible,.home-cover-skip:focus-visible{outline:2px solid var(--story-lime);outline-offset:3px;border-radius:30px}
 @keyframes cover-hint{0%,100%{transform:translateY(3px);opacity:.6}50%{transform:translateY(-5px);opacity:1}}
 @keyframes ob-breathe{0%,100%{filter:brightness(.92);transform:scale(1)}50%{filter:brightness(1.18);transform:scale(1.025)}}
-.home-cover.is-leaving .home-cover-photo,.home-cover.is-leaving .home-cover-wash,.home-cover.is-leaving .home-cover-copy{opacity:0}
-.home-cover.is-leaving{animation:cover-collapse .7s cubic-bezier(.7,0,.2,1) forwards}
+.home-cover.is-leaving .home-cover-photo,.home-cover.is-leaving .home-cover-wash{opacity:0;transition-delay:.4s}
+.home-cover.is-leaving .home-cover-copy>span,.home-cover.is-leaving .home-cover-copy>p,.home-cover.is-leaving .home-cover-description,.home-cover.is-leaving .home-cover-steps{opacity:0;transition:opacity .2s ease}
+.home-cover.is-leaving{animation:cover-collapse 1.15s cubic-bezier(.7,0,.2,1) forwards}
 .home-cover.is-leaving .home-cover-logo{opacity:.9}
-@keyframes cover-collapse{0%{height:100dvh;opacity:1}78%{height:var(--cover-header);opacity:1}100%{height:var(--cover-header);opacity:0}}
+@keyframes cover-collapse{0%,42%{height:100dvh;opacity:1}78%{height:var(--cover-header);opacity:1}100%{height:var(--cover-header);opacity:0}}
 
 /* Long review forms remain inside the viewport, with their own scrolling area. */
 .experience-dialog{width:calc(100% - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;border-radius:20px}

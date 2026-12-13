@@ -3,6 +3,16 @@ import { useHydrated, useLocation } from '@tanstack/react-router';
 import { ChevronUp } from 'lucide-react';
 import { coverSwipe } from '@/lib/swipe';
 import mountain from '@/assets/montana-onboarding.asset.json';
+import lake from '@/assets/lago-montana.asset.json';
+import runners from '@/assets/running-grupo.asset.json';
+import trail from '@/assets/sendero-cresta.asset.json';
+import forest from '@/assets/album-pine.asset.json';
+import hiking from '@/assets/caminata-montana.asset.json';
+import peaks from '@/assets/paisaje-cumbres.asset.json';
+import running from '@/assets/running.asset.json';
+import lagoon from '@/assets/laguna-roca.asset.json';
+
+const coverPhotos = [lake, runners, trail, forest, mountain, hiking, peaks, running, lagoon];
 
 type Phase = 'idle' | 'leaving' | 'done';
 
@@ -64,6 +74,7 @@ export function HomeCover() {
     <span className="home-cover-logo">swipe<span className="brand-amp">&amp;</span>hike<span className="brand-dot">.</span></span>
     <div className="home-cover-copy"><span>MADRID · SIERRA DE MADRID</span><p>Tu gente. <em>Tu próximo camino.</em></p>
       <div className="home-cover-description">Encuentra personas con tu ritmo para correr o descubrir nuevos caminos. Elige una quedada y comparte la experiencia.</div>
+      <div className="home-cover-mosaic" aria-hidden="true">{coverPhotos.map((photo, index) => <img key={photo.asset_id} className={index === 4 ? 'is-center' : ''} src={photo.url} alt="" width={160} height={160} draggable={false} decoding="async" style={{ '--tile-x': `${(1 - index % 3) * 104}%`, '--tile-y': `${(1 - Math.floor(index / 3)) * 104}%`, '--tile-delay': `${Math.abs(4 - index) * 35}ms` } as CSSProperties}/>)}</div>
       <ol className="home-cover-steps"><li><b>01 · Descubre</b><span>Desliza a la derecha si te apuntas; a la izquierda, si prefieres otro plan.</span></li><li><b>02 · Únete</b><span>Abre el detalle y envía tu solicitud. Quien organiza confirma tu plaza.</span></li><li><b>03 · Comparte</b><span>Después de la quedada, añade tus fotos y publica tu story.</span></li></ol>
     </div>
     {phase === 'idle' && <button ref={enter} type="button" className="home-cover-enter" onClick={skip}><ChevronUp/>Desliza hacia arriba</button>}
