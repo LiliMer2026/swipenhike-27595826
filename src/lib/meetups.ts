@@ -34,3 +34,6 @@ export function ownStories<T extends { id: string; organizer_id: string | null; 
   const joined = new Set(requests.filter(row => row.status === 'aceptada').map(row => row.meetup_id));
   return plans.filter(plan => plan.status !== 'cancelada' && (plan.organizer_id === userId || joined.has(plan.id)));
 }
+
+/** Only a rejected request can be removed by the person who sent it; pending and accepted ones stay. */
+export function canRemoveRequest(status: string) { return status === 'rechazada'; }

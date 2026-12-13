@@ -1,4 +1,5 @@
 # Swipe & Hike
+- [x] Solicitud rechazada de ejemplo y opción de eliminar las solicitudes rechazadas propias.
 - [x] «Mejor no» en el aviso de ritmo cierra el plan y lo descarta.
 - [x] Mis planes: una tarjeta por quedada con sus solicitudes dentro, agrupadas por próximas/terminadas, y estados aceptada/pendiente/rechazada bien diferenciados.
 - [x] Dos quedadas terminadas de ejemplo (una organizada por Lili, otra a la que fue) para ver las valoraciones.
@@ -48,4 +49,4 @@
 - [ ] Aviso legal definitivo: faltan responsable y contacto, y revisión jurídica.
 - [ ] Segunda fase aún no implementada: subida de fotos a álbumes y stories propios, edición completa de quedadas y analítica de visitantes.
 - [ ] Verificación de aceptación entre dos cuentas, moderación y feedback pendiente: las sesiones temporales expiraron durante la comprobación.
-- [ ] Retirar antes de lanzar los perfiles inventados (Paula, Inés), sus solicitudes y las dos quedadas «ejemplo terminado».
+- [ ] Retirar antes de lanzar los perfiles inventados (Paula, Inés), sus solicitudes las dos quedadas «ejemplo terminado» y la de «ejemplo rechazado».

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ownStories } from '@/lib/meetups';
+import { canRemoveRequest, ownStories } from '@/lib/meetups';
 
 describe('album stories', () => {
   const plans = [
@@ -12,5 +12,13 @@ describe('album stories', () => {
   const requests = [{ meetup_id: 'c', status: 'aceptada' }, { meetup_id: 'd', status: 'pendiente' }];
   it('only shows plans you organize or were accepted into', () => {
     expect(ownStories(plans, requests, 'me').map(plan => plan.id)).toEqual(['a', 'c']);
+  });
+});
+
+describe('eliminar solicitudes', () => {
+  it('solo se pueden eliminar las rechazadas', () => {
+    expect(canRemoveRequest('rechazada')).toBe(true);
+    expect(canRemoveRequest('pendiente')).toBe(false);
+    expect(canRemoveRequest('aceptada')).toBe(false);
   });
 });

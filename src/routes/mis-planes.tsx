@@ -1,11 +1,14 @@
 import { createFileRoute,Link } from '@tanstack/react-router';
 import { useEffect,useState,type ReactNode } from 'react';
-import { ArrowUpRight,Check,Clock,X } from 'lucide-react';
+import { ArrowUpRight,Check,Clock,Trash2,X } from 'lucide-react';
+import { useMutation } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { removeRequest } from '@/lib/meetups.functions';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { useRitmoSession } from '@/components/ritmo-session';
 import { supabase } from '@/integrations/supabase/client';
-import { dateLabel,trekPaceLabel,transportLabel,type Meetup } from '@/lib/meetups';
+import { canRemoveRequest,dateLabel,trekPaceLabel,transportLabel,type Meetup } from '@/lib/meetups';
 import { PlansCalendar } from '@/components/plans-calendar';
 import { planStage,upcomingPlans,type PlanStage } from '@/lib/plan-calendar';
 import { pageMeta } from '@/lib/page-meta';
@@ -40,6 +43,8 @@ function Plans(){
     setPlans(p.data||[]);setRequests(r.data||[]);setLinks(Object.fromEntries((l.data||[]).map(v=>[v.meetup_id,v.whatsapp_url])));setLoading(false);
   }
   useEffect(()=>{void load();},[user?.id]);
+  const remove=useServerFn(removeRequest);
+  const removing=useMutation({mutationFn:remove,onSuccess:async()=>{toast.success('Solicitud eliminada.');await load();},onError:error=>{toast.error(error instanceof Error?error.message:'No se pudo eliminar.');}});
   if(!user)return <main className="page-content"><div className="eyebrow">CAMINOS POR COMPARTIR</div><h1>Tu próxima historia empieza aquí.</h1><p>Entra para ver tus solicitudes y gestionar tus quedadas.</p><Button asChild><Link to="/auth">Entrar <ArrowUpRight/></Link></Button></main>;
   const now=Date.now();
   const allOwned=plans.filter(p=>p.organizer_id===user.id);
@@ -58,6 +63,7 @@ function Plans(){
           <div className="plan-card-foot"><p>{r.status==='pendiente'?(stage==='proxima'?'Quien organiza todavía no ha respondido a tu solicitud.':'Tu solicitud se quedó sin respuesta.'):r.status==='aceptada'?(stage==='proxima'?'Tienes plaza en esta quedada.':stage==='terminada'?'Fuiste a esta quedada.':'La quedada se canceló.'):'Quien organiza no aceptó tu solicitud.'}</p>
             {stage==='proxima'&&r.status==='aceptada'&&links[p.id]&&<Button asChild size="sm"><a href={links[p.id]} target="_blank" rel="noreferrer">Abrir grupo de WhatsApp <ArrowUpRight/></a></Button>}
             {p.status==='realizada'&&r.status==='aceptada'&&<Feedback requestId={r.id} meetupId={p.id} organizerId={p.organizer_id}/>}
+            {canRemoveRequest(r.status)&&<Button size="sm" variant="outline" disabled={removing.isPending} onClick={()=>{if(window.confirm('¿Eliminar esta solicitud rechazada de tu lista?'))removing.mutate({data:{id:r.id}});}}><Trash2/>Eliminar solicitud</Button>}
           </div></PlanCard>)}
       </section>;});
   const organizeTab=<>
