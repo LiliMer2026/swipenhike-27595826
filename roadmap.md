@@ -1,4 +1,6 @@
 # Swipe & Hike
+- [ ] Elegir y guardar la imagen del plan al publicar; mostrarla en Mis planes, swipe y stories.
+- [ ] Unificar márgenes laterales y espacio entre stories y filtros.
 - [x] Calendario y selector de hora personalizados en Publicar; selección y conservación verificadas en móvil.
 - [x] Borrar cuenta solo aparece con el perfil creado y una sesión activa.
 - [x] Guardar el perfil lleva a Descubrir; persistencia y navegación verificadas con una cuenta temporal.

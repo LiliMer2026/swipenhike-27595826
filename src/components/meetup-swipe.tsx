@@ -3,8 +3,7 @@ import { ArrowUpRight, Footprints, Heart, MapPin, Mountain, RotateCcw, ShieldChe
 import { Button } from '@/components/ui/button';
 import { dateLabel, timeLabel, type Meetup } from '@/lib/meetups';
 import { swipeGesture, type SwipeDecision } from '@/lib/swipe';
-import mountain from '@/assets/caminata-montana.asset.json';
-import running from '@/assets/running-grupo.asset.json';
+import { meetupImage } from '@/lib/meetup-images';
 
 export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo, canUndo }: {
   items: Meetup[]; excluded: string[]; onJoin: (meetup: Meetup) => void;
@@ -35,7 +34,7 @@ export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo,
   return <div className="swipe-experience">
     <div className="deck-progress" aria-live="polite"><span>{remaining.length} {remaining.length === 1 ? 'plan por descubrir' : 'planes por descubrir'}</span><span>Madrid y la sierra</span></div>
     <div className="swipe-deck">
-      {remaining.slice(1, 3).reverse().map((item, index) => <div key={item.id} className={`deck-back deck-back-${index}`} aria-hidden="true"><img src={item.sport === 'running' ? running.url : mountain.url} alt=""/></div>)}
+      {remaining.slice(1, 3).reverse().map((item, index) => <div key={item.id} className={`deck-back deck-back-${index}`} aria-hidden="true"><img src={meetupImage(item).url} alt=""/></div>)}
       {current ? <article className={`featured-meetup swipe-card ${dragging ? 'is-dragging' : ''} ${leaving ? `leaving-${leaving}` : ''}`}
         aria-label={`Plan: ${current.title}`}
         style={{ '--drag-x': `${drag}px`, '--drag-angle': `${drag / 22}deg` } as CSSProperties}
@@ -61,7 +60,7 @@ export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo,
           if (decision) decide(decision);
         }}
         onPointerCancel={resetGesture} onLostPointerCapture={resetGesture}>
-        <img draggable={false} fetchPriority="high" width={768} height={1153} src={current.sport === 'running' ? running.url : mountain.url} alt={current.sport === 'running' ? 'Grupo de personas corriendo' : 'Senderistas entre montañas'}/><div className="card-shade"/>
+        <img draggable={false} fetchPriority="high" width={768} height={1153} src={meetupImage(current).url} alt={meetupImage(current).label}/><div className="card-shade"/>
         <div className="featured-top"><span className="photo-badge">{current.sport === 'running' ? <Footprints/> : <Mountain/>}{current.sport === 'running' ? 'RUNNING' : 'TREKKING'}</span><div className="featured-badges">{current.women_only && <span className="photo-badge women-badge"><ShieldCheck/>Solo mujeres</span>}{current.demo && <span className="photo-badge">Ejemplo</span>}</div></div>
         {(drag > 25 || leaving === 'join') && <span className="swipe-stamp stamp-join">ME APUNTO</span>}
         {(drag < -25 || leaving === 'pass') && <span className="swipe-stamp stamp-pass">PASO</span>}

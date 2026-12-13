@@ -1,4 +1,5 @@
 import type { Meetup } from './meetups';
+import { selectedMeetupImage } from './meetup-images';
 import ridge from '@/assets/sendero-cresta.asset.json';
 import hiking from '@/assets/caminata-montana.asset.json';
 import running from '@/assets/running-grupo.asset.json';
@@ -14,7 +15,7 @@ const presentations = [
   { image: peaks.url, alt: 'Cumbres verdes y rocosas', path: 'M105 22 L148 76 L86 127 Q48 155 122 184 L176 237 L101 280 Q63 315 136 340 L190 418' },
 ] as const;
 
-export function storyPresentation(item: Pick<Meetup, 'id' | 'title' | 'location' | 'sport'>) {
+function illustrativePresentation(item: Pick<Meetup, 'id' | 'title' | 'location' | 'sport'>) {
   const place = `${item.title} ${item.location}`.toLowerCase();
   if (place.includes('retiro')) return presentations[0];
   if (place.includes('río') || place.includes('rio')) return presentations[1];
@@ -23,4 +24,9 @@ export function storyPresentation(item: Pick<Meetup, 'id' | 'title' | 'location'
   const choices = item.sport === 'running' ? presentations.slice(0, 2) : presentations.slice(2);
   const hash = [...item.id].reduce((value, char) => (value * 31 + char.charCodeAt(0)) >>> 0, 0);
   return choices[hash % choices.length] ?? presentations[4];
+}
+export function storyPresentation(item: Pick<Meetup, 'id' | 'title' | 'location' | 'sport'> & { image_key?: string }) {
+  const presentation = illustrativePresentation(item);
+  const chosen = selectedMeetupImage(item.image_key);
+  return chosen ? { ...presentation, image: chosen.url, alt: chosen.label } : presentation;
 }
