@@ -3,8 +3,8 @@ import { ArrowUpRight, Footprints, Heart, MapPin, Mountain, RotateCcw, ShieldChe
 import { Button } from '@/components/ui/button';
 import { dateLabel, timeLabel, type Meetup } from '@/lib/meetups';
 import { swipeDecision, type SwipeDecision } from '@/lib/swipe';
-import mountain from '@/assets/guadarrama.asset.json';
-import running from '@/assets/running.asset.json';
+import mountain from '@/assets/caminata-montana.asset.json';
+import running from '@/assets/running-grupo.asset.json';
 
 export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo, canUndo }: {
   items: Meetup[]; excluded: string[]; onJoin: (meetup: Meetup) => void;
@@ -55,7 +55,7 @@ export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo,
           if (decision) decide(decision); else setDrag(0);
         }}
         onPointerCancel={() => { gesture.current = null; setDrag(0); }}>
-        <img draggable={false} src={current.sport === 'running' ? running.url : mountain.url} alt={current.sport === 'running' ? 'Running en el Retiro' : 'Sierra de Guadarrama'}/><div className="card-shade"/>
+        <img draggable={false} fetchPriority="high" width={768} height={1153} src={current.sport === 'running' ? running.url : mountain.url} alt={current.sport === 'running' ? 'Grupo de personas corriendo' : 'Senderistas entre montañas'}/><div className="card-shade"/>
         <div className="featured-top"><span className="photo-badge">{current.sport === 'running' ? <Footprints/> : <Mountain/>}{current.sport === 'running' ? 'RUNNING' : 'TREKKING'}</span><div className="featured-badges">{current.women_only && <span className="photo-badge women-badge"><ShieldCheck/>Solo mujeres</span>}{current.demo && <span className="photo-badge">Ejemplo</span>}</div></div>
         {(drag > 25 || leaving === 'join') && <span className="swipe-stamp stamp-join">ME APUNTO</span>}
         {(drag < -25 || leaving === 'pass') && <span className="swipe-stamp stamp-pass">PASO</span>}

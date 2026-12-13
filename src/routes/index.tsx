@@ -9,7 +9,7 @@ import { MeetupStories } from '@/components/meetup-stories';
 import { SportVote } from '@/components/trust-controls';
 import { filterMeetups, filtersSchema, dateLabel, type Meetup } from '@/lib/meetups';
 import { meetupsQuery } from '@/lib/meetups.functions';
-import mountain from '@/assets/guadarrama.asset.json';
+import mountain from '@/assets/paisaje-cumbres.asset.json';
 
 export const Route = createFileRoute('/')({
   validateSearch: filtersSchema,
