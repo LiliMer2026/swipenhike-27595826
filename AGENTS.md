@@ -66,3 +66,5 @@ use the editor.
 - Reuse `MemoriesPanel` for experience/organizer dialogs and `StoryViewer` image overrides for personal photos, so Albums and plan memories have the same view. `storyDismissSwipe` owns the downward-close rule; manual navigation stops autoplay without a pause button.
 - Albums creation actions reuse `MemoriesPanel` after choosing a completed own plan; invalidate the shared memories query so photos and story covers update across entry points.
 - Use the shared tag typography tokens for filter chips and status/photo badges so font size stays consistent across viewports.
+
+- Finish swipe exits on transform completion, preserving release position; use keyed front cards and inert full-card previews for a seamless handoff.

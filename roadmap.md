@@ -1,3 +1,4 @@
+- [x] Suavizar swipe lateral: salida continua y relevo de tarjeta, comprobar gestos y botones.
 - [x] Unificar tipografía y tamaño de tags de filtros y estados.
 - [x] Álbumes: añadir acceso para subir fotos o crear stories eligiendo una quedada realizada propia.
 - [x] Recortar espacio inferior de Descubrir conservando espacio para la navegación móvil.
