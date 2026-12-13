@@ -470,3 +470,10 @@
 .plans-calendar-head button{background:var(--calendar-glass-highlight);border-color:var(--calendar-glass-border);color:var(--photo);box-shadow:inset 0 1px 0 var(--calendar-glass-highlight)}
 .plans-calendar .plans-weekday,.plans-calendar .plans-day,.plans-calendar .plans-day-list span,.plans-calendar .plans-calendar-note{color:var(--photo)}
 .plans-calendar .plans-day.is-today{background:var(--calendar-glass-highlight);outline-color:var(--calendar-glass-border)}
+
+.plan-card .plan-detail-button:hover,.plan-card .plan-detail-button:focus-visible{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.discovery-home .deck-progress{font-size:13px;line-height:1.5;color:var(--foreground);gap:12px;flex-wrap:wrap}
+
+.page-content .plan-group>h2{font-size:20px;line-height:1.3;font-weight:500;letter-spacing:0;text-transform:none;color:var(--photo);margin:12px 0 8px;gap:10px}
+.plan-group>h2 span{font-size:12px;line-height:1.5;background:var(--primary);color:var(--primary-foreground);padding:3px 9px}
+.plan-group+.plan-group{margin-top:30px;padding-top:20px;border-top:1px solid var(--border)}

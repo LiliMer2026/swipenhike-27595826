@@ -1,3 +1,5 @@
+- [x] Mis planes: destacar y separar títulos de sección.
+- [x] Ver detalle: verde al pasar el cursor; contador de Descubrir con letra mayor.
 - [x] Mis planes: textos de tarjetas en blanco y superficies con color oliva.
 - [x] Calendario de Mis planes: efecto cristal translúcido estilo iOS y comprobación móvil/ordenador.
 - [x] Recuperar el aspecto anterior a crema y oliva, sin cambiar funciones.
