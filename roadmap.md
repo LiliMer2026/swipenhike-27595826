@@ -146,3 +146,7 @@
 
 - [x] Dejar libre de información la zona de botones de swipe.
 - [x] Evitar que los tags de estado de Mis planes se recorten.
+
+- [x] Corregir el swipe móvil mostrado en la grabación: evitar cancelación por scroll y comprobar arrastre continuo.
+
+- [x] Ampliar la portada con descripción y onboarding breve, incluyendo la animación aportada.
