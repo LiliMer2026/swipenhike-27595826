@@ -1,8 +1,8 @@
-import { useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ArrowUpRight, Footprints, Heart, MapPin, Mountain, RotateCcw, ShieldCheck, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { dateLabel, timeLabel, type Meetup } from '@/lib/meetups';
-import { swipeDecision, type SwipeDecision } from '@/lib/swipe';
+import { swipeGesture, type SwipeDecision } from '@/lib/swipe';
 import mountain from '@/assets/caminata-montana.asset.json';
 import running from '@/assets/running-grupo.asset.json';
 
@@ -15,13 +15,18 @@ export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo,
   const current = remaining[0];
   const [drag, setDrag] = useState(0);
   const [leaving, setLeaving] = useState<SwipeDecision | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const gesture = useRef<{ x: number; y: number; id: number } | null>(null);
   const locked = useRef(false);
+  function resetGesture() { gesture.current = null; setDrag(0); setDragging(false); }
+  useEffect(() => () => { if (timer.current !== null) clearTimeout(timer.current); }, []);
+  useEffect(() => { resetGesture(); setLeaving(null); locked.current = false; if (timer.current !== null) clearTimeout(timer.current); }, [current?.id]);
   function decide(decision: SwipeDecision) {
     if (!current || locked.current) return;
     locked.current = true;
     setLeaving(decision);
-    window.setTimeout(() => {
+    timer.current = setTimeout(() => {
       if (decision === 'pass') onPass(current);
       else onJoin(current);
       setDrag(0); setLeaving(null); locked.current = false;
@@ -31,30 +36,31 @@ export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo,
     <div className="deck-progress" aria-live="polite"><span>{remaining.length} {remaining.length === 1 ? 'plan por descubrir' : 'planes por descubrir'}</span><span>Madrid y la sierra</span></div>
     <div className="swipe-deck">
       {remaining.slice(1, 3).reverse().map((item, index) => <div key={item.id} className={`deck-back deck-back-${index}`} aria-hidden="true"><img src={item.sport === 'running' ? running.url : mountain.url} alt=""/></div>)}
-      {current ? <article className={`featured-meetup swipe-card ${gesture.current ? 'is-dragging' : ''} ${leaving ? `leaving-${leaving}` : ''}`}
+      {current ? <article className={`featured-meetup swipe-card ${dragging ? 'is-dragging' : ''} ${leaving ? `leaving-${leaving}` : ''}`}
         aria-label={`Plan: ${current.title}`}
         style={{ '--drag-x': `${drag}px`, '--drag-angle': `${drag / 22}deg` } as CSSProperties}
         onPointerDown={event => {
-          if (locked.current || (event.target instanceof Element && event.target.closest('button')) || (event.pointerType === 'mouse' && event.button !== 0)) return;
+          if (locked.current || gesture.current || !event.isPrimary || (event.target instanceof Element && event.target.closest('button')) || (event.pointerType === 'mouse' && event.button !== 0)) return;
           gesture.current = { x: event.clientX, y: event.clientY, id: event.pointerId };
+          setDragging(true);
           event.currentTarget.setPointerCapture(event.pointerId);
         }}
         onPointerMove={event => {
           const start = gesture.current;
           if (!start || start.id !== event.pointerId || locked.current) return;
           const dx = event.clientX - start.x;
-          if (Math.abs(event.clientY - start.y) > Math.abs(dx) && Math.abs(dx) < 15) return;
-          setDrag(dx);
+          setDrag(Math.abs(dx) > Math.abs(event.clientY - start.y) ? dx : 0);
         }}
         onPointerUp={event => {
           const start = gesture.current;
-          if (!start) return;
-          gesture.current = null;
+          if (!start || start.id !== event.pointerId) return;
           const dx = event.clientX - start.x;
-          const decision = Math.abs(dx) > Math.abs(event.clientY - start.y) ? swipeDecision(dx) : null;
-          if (decision) decide(decision); else setDrag(0);
+          const decision = swipeGesture(dx, event.clientY - start.y, event.currentTarget.clientWidth);
+          resetGesture();
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+          if (decision) decide(decision);
         }}
-        onPointerCancel={() => { gesture.current = null; setDrag(0); }}>
+        onPointerCancel={resetGesture} onLostPointerCapture={resetGesture}>
         <img draggable={false} fetchPriority="high" width={768} height={1153} src={current.sport === 'running' ? running.url : mountain.url} alt={current.sport === 'running' ? 'Grupo de personas corriendo' : 'Senderistas entre montañas'}/><div className="card-shade"/>
         <div className="featured-top"><span className="photo-badge">{current.sport === 'running' ? <Footprints/> : <Mountain/>}{current.sport === 'running' ? 'RUNNING' : 'TREKKING'}</span><div className="featured-badges">{current.women_only && <span className="photo-badge women-badge"><ShieldCheck/>Solo mujeres</span>}{current.demo && <span className="photo-badge">Ejemplo</span>}</div></div>
         {(drag > 25 || leaving === 'join') && <span className="swipe-stamp stamp-join">ME APUNTO</span>}

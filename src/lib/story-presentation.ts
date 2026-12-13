@@ -1,0 +1,26 @@
+import type { Meetup } from './meetups';
+import ridge from '@/assets/sendero-cresta.asset.json';
+import hiking from '@/assets/caminata-montana.asset.json';
+import running from '@/assets/running-grupo.asset.json';
+import park from '@/assets/parque-estanque.asset.json';
+import peaks from '@/assets/paisaje-cumbres.asset.json';
+
+// Decorative paths only: these are not GPS tracks or verified meetup routes.
+const presentations = [
+  { image: running.url, alt: 'Grupo de personas corriendo', path: 'M105 22 C175 50 190 100 164 148 S70 152 61 208 S165 233 175 282 S81 316 76 355 S165 386 190 418' },
+  { image: park.url, alt: 'Estanque de un parque', path: 'M105 22 L165 62 Q205 88 169 118 L65 175 Q30 200 66 228 L177 298 Q210 330 164 354 L90 386 Q70 407 190 418' },
+  { image: ridge.url, alt: 'Senderista en una cresta verde', path: 'M105 22 L68 70 L132 112 L79 161 L172 208 L113 247 L172 294 L91 342 L145 371 L190 418' },
+  { image: hiking.url, alt: 'Senderistas entre montañas', path: 'M105 22 C34 65 202 80 130 126 S37 175 94 214 S196 252 125 294 S50 352 110 377 L190 418' },
+  { image: peaks.url, alt: 'Cumbres verdes y rocosas', path: 'M105 22 L148 76 L86 127 Q48 155 122 184 L176 237 L101 280 Q63 315 136 340 L190 418' },
+] as const;
+
+export function storyPresentation(item: Pick<Meetup, 'id' | 'title' | 'location' | 'sport'>) {
+  const place = `${item.title} ${item.location}`.toLowerCase();
+  if (place.includes('retiro')) return presentations[0];
+  if (place.includes('río') || place.includes('rio')) return presentations[1];
+  if (place.includes('pedriza')) return presentations[2];
+  if (place.includes('cercedilla')) return presentations[3];
+  const choices = item.sport === 'running' ? presentations.slice(0, 2) : presentations.slice(2);
+  const hash = [...item.id].reduce((value, char) => (value * 31 + char.charCodeAt(0)) >>> 0, 0);
+  return choices[hash % choices.length] ?? presentations[4];
+}

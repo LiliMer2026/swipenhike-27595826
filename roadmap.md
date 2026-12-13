@@ -1,4 +1,7 @@
 # Swipe & Hike
+- [x] Tarjeta ampliada en móvil, con controles integrados y sin solapamiento con la navegación inferior.
+- [x] Stories con imagen, información del plan y trazado ilustrativo diferentes.
+- [x] Tarjetas verticales; swipe táctil, cancelación, deshacer y controles verificados en móvil.
 - [x] Home con tarjetas apiladas: derecha para unirse, izquierda para pasar y deshacer.
 - [x] Stories con fotografía en blanco y negro, trazo lima y datos al estilo de la referencia; usar ejemplos existentes.
 - [x] Aplicar estética inmersiva oliva/carbón a toda la app según nueva referencia.

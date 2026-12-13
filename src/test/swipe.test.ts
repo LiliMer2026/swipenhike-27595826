@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { swipeDecision } from '@/lib/swipe';
+import { swipeDecision, swipeGesture } from '@/lib/swipe';
 
 describe('Decisiones sobre planes', () => {
   it('deslizar a la derecha elige unirse', () => {
@@ -14,5 +14,21 @@ describe('Decisiones sobre planes', () => {
     expect(swipeDecision(79)).toBeNull();
     expect(swipeDecision(-79)).toBeNull();
     expect(swipeDecision(0)).toBeNull();
+  });
+});
+
+describe('Swipe móvil', () => {
+  it('adapta el recorrido mínimo a una tarjeta estrecha', () => {
+    expect(swipeGesture(60, 8, 240)).toBe('join');
+    expect(swipeGesture(-60, 8, 240)).toBe('pass');
+    expect(swipeGesture(40, 0, 240)).toBeNull();
+  });
+  it('no decide al desplazar verticalmente o en diagonal', () => {
+    expect(swipeGesture(70, 100, 240)).toBeNull();
+    expect(swipeGesture(-80, 80, 240)).toBeNull();
+  });
+  it('mantiene el umbral de escritorio', () => {
+    expect(swipeGesture(79, 0, 480)).toBeNull();
+    expect(swipeGesture(80, 0, 480)).toBe('join');
   });
 });
