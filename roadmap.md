@@ -1,4 +1,8 @@
 # Swipe & Hike
+- [x] Home con tarjetas apiladas: derecha para unirse, izquierda para pasar y deshacer.
+- [x] Stories con fotografía en blanco y negro, trazo lima y datos al estilo de la referencia; usar ejemplos existentes.
+- [x] Aplicar estética inmersiva oliva/carbón a toda la app según nueva referencia.
+- [x] Álbumes con portadas fotográficas y meses grandes; utilizar paisajes sin personas según elección de la usuaria.
 - [x] Descubrimiento editorial, fotografía, filtros, swipe y detalle.
 - [x] Nombre elegido Swipe & Hike en todas las pantallas.
 - [x] Google y enlace mágico, perfil deportivo y solicitudes persistentes.
@@ -11,5 +15,5 @@
 - [ ] Quedadas reales: faltan datos confirmados; las visibles son ejemplos.
 - [ ] Emails de solicitudes y recordatorios: falta dominio/remitente confirmado.
 - [ ] Aviso legal definitivo: faltan responsable y contacto, y revisión jurídica.
-- [ ] Segunda fase aún no implementada: foto de perfil, galería/álbumes/story, edición completa de quedadas y analítica de visitantes.
+- [ ] Segunda fase aún no implementada: foto de perfil, subida de fotos y stories propios, edición completa de quedadas y analítica de visitantes.
 - [ ] Verificación de aceptación entre dos cuentas, moderación y feedback pendiente: las sesiones temporales expiraron durante la comprobación.

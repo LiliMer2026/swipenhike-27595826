@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AlbumesRouteImport } from './routes/albumes'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as LegalRouteImport } from './routes/legal'
@@ -26,6 +27,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlbumesRoute = AlbumesRouteImport.update({
+  id: '/albumes',
+  path: '/albumes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -62,6 +68,7 @@ const PublicarRoute = PublicarRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/albumes': typeof AlbumesRoute
   '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRoute
   '/legal': typeof LegalRoute
@@ -72,6 +79,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/albumes': typeof AlbumesRoute
   '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRoute
   '/legal': typeof LegalRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/albumes': typeof AlbumesRoute
   '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRoute
   '/legal': typeof LegalRoute
@@ -95,6 +104,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/albumes'
     | '/auth'
     | '/dashboard'
     | '/legal'
@@ -105,6 +115,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/admin'
+    | '/albumes'
     | '/auth'
     | '/dashboard'
     | '/legal'
@@ -115,6 +126,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
+    | '/albumes'
     | '/auth'
     | '/dashboard'
     | '/legal'
@@ -126,6 +138,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  AlbumesRoute: typeof AlbumesRoute
   AuthRoute: typeof AuthRoute
   DashboardRoute: typeof DashboardRoute
   LegalRoute: typeof LegalRoute
@@ -148,6 +161,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/albumes': {
+      id: '/albumes'
+      path: '/albumes'
+      fullPath: '/albumes'
+      preLoaderRoute: typeof AlbumesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -198,6 +218,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  AlbumesRoute: AlbumesRoute,
   AuthRoute: AuthRoute,
   DashboardRoute: DashboardRoute,
   LegalRoute: LegalRoute,

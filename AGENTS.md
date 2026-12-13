@@ -30,6 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application architecture
+- Keep swipe gestures in a dedicated discovery component and direction thresholds in a tested helper so touch and button decisions share the same flow.
+- Keep story presentation separate from meetup data; never present an illustrative path as a verified route.
 - Use `src/lib/meetups.ts` for shared validation and eligibility rules so forms and tests share one contract.
 - Keep app mutations in authenticated `meetups.functions.ts`; enforce ownership and private link visibility in database policies.
 - Keep the session provider in the root shell; public pages remain browsable and private actions require a real session.
