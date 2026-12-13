@@ -317,3 +317,10 @@
 .home-cover.is-leaving .home-cover-stage{opacity:0}
 .home-cover.is-leaving .home-cover-logo{left:var(--cover-pad);top:50%;transform:translate(0,-50%);font-size:var(--cover-brand)}
 @keyframes cover-collapse{0%{height:100dvh;opacity:1}78%{height:var(--cover-header);opacity:1}100%{height:var(--cover-header);opacity:0}}
+
+/* Long review forms remain inside the viewport, with their own scrolling area. */
+.experience-dialog{width:calc(100% - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;border-radius:20px}
+.experience-dialog h2{padding-right:24px}
+.experience-dialog .form-grid{gap:18px}
+.experience-dialog .form-grid>button{width:100%;margin-top:8px}
+.experience-dialog .star-input>div{gap:8px}

@@ -1,3 +1,5 @@
+- [ ] Revisar el interior de «Qué tal la quedada» que no funciona bien.
+- [ ] Definir y añadir fotos y creación de stories tras la quedada (ubicación pendiente de confirmar).
 # Swipe & Hike
 - [x] Portada inmersiva al abrir Descubrir: deslizar hacia arriba lanza la animación (cuadrícula que se cierra en la montaña) y queda la cabecera fija. Sustituye al onboarding tras registrarse.
 - [x] Mis planes: pestañas más cerca de las listas de Próximas y Terminadas.

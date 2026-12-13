@@ -52,11 +52,11 @@ export function HomeCover() {
     if (go) play();
   }
   return <section className={`home-cover is-${phase}`} role="dialog" aria-modal="true" aria-label="Portada de Swipe & Hike" style={{ '--pull': `${pull}px` } as CSSProperties}
-    onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={release} onLostPointerCapture={release}
+    onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={release} onLostPointerCapture={event => { if (event.target === event.currentTarget) release(); }}
     onWheel={event => { if (event.deltaY > 20) play(); }}
     onKeyDown={event => { if (event.key === 'Escape') skip(); else if (event.key === 'ArrowUp' || event.key === 'ArrowDown' || event.key === 'PageDown') play(); }}
     onAnimationEnd={event => { if (event.target === event.currentTarget) setPhase('done'); }}>
-    <img className="home-cover-photo" src={mountain.url} alt="" fetchPriority="high" draggable={false}/>
+    <img className="home-cover-photo" src={mountain.url} alt="" fetchPriority="high" width={1104} height={1472} draggable={false}/>
     <div className="home-cover-wash"/>
     <span className="home-cover-logo">swipe<span className="brand-amp">&amp;</span>hike<span className="brand-dot">.</span></span>
     <div className="home-cover-copy"><span>MADRID · SIERRA DE MADRID</span><p>Tu gente. <em>Tu próximo camino.</em></p></div>
