@@ -49,7 +49,7 @@ use the editor.
 - Store profile photos in the private `profile-photos` bucket under the authenticated user's folder; verify ownership and file existence before saving the profile path.
 - Keep discovery filters in URL search state and use shared `FilterSelect` controls so location, date and pace remain consistent across reloads.
 - Keep pace-mismatch rules (`paceWarning`) in `src/lib/meetups.ts` and show them through the detail dialog so swipe, stories and buttons warn identically.
-- Reuse `StoryViewer`/`StoryCanvas` from `src/components/meetup-stories.tsx` wherever stories render (discovery, albums); story progress runs on a CSS animation with a visible pause button and starts paused under reduced motion.
+- Reuse `StoryViewer`/`StoryCanvas` in discovery, albums and memories so presentation stays consistent; CSS progress starts paused under reduced motion and manual navigation stops autoplay.
 - Album stories are the viewer's own plans (organized or accepted), selected by `ownStories` in `src/lib/meetups.ts`; stories have no save action and `saved_stories` is unused.
 - Keep calendar day math in `src/lib/plan-calendar.ts` using Madrid time so plan days match what people see.
 - Person reviews go in `reviews` (both directions, gated by `can_review`), route ratings in `route_reviews`; profile averages come from `averageStars`.
@@ -61,4 +61,6 @@ use the editor.
 - The database sets waiting list vs pending (`guard_request`); withdrawing uses `leave_meetup`, which promotes the oldest waiting request. Never set request status from the client.
 - Plan share page is `/quedada/$id` via `getMeetup` and the anonymous `publicClient()`; never share the private WhatsApp link.
 - Discovery card size lives in `.discovery-home .swipe-deck` (page scrolls; `touch-action: pan-y`).
-- Discover cover (`src/components/home-cover.tsx`, root shell, path `/` only) is server-rendered so the app never flashes first; it shows once per app load, its swipe-up rule is `coverSwipe` in `src/lib/swipe.ts`, the animation is CSS-only and skippable, and the header is sticky so the cover can fold into it.
+- Discover cover (`home-cover.tsx`, root shell, `/` only) renders before the app and folds straight into the sticky header on `coverSwipe`; keep the logo position stable, lock background focus/scroll, and show it once per app load.
+- Personal memories use `meetup-memories.functions.ts`, `meetup_memories` and the private `meetup-memories` bucket; only the uploader reads them, and only organizers or accepted members of completed plans may add them. Use signed URLs and `set_meetup_memory_story` for one story per person and plan.
+- Reuse `MemoriesPanel` for experience/organizer dialogs and `StoryViewer` image overrides for personal photos, so Albums and plan memories have the same view. `storyDismissSwipe` owns the downward-close rule; manual navigation stops autoplay without a pause button.

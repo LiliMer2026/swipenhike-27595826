@@ -44,3 +44,16 @@ describe('Portada de Descubrir', () => {
     expect(coverSwipe(-150, -100, 844)).toBe(false);
   });
 });
+
+import { storyDismissSwipe } from '@/lib/swipe';
+describe('Cerrar stories', () => {
+  it('cierra al deslizar hacia abajo', () => {
+    expect(storyDismissSwipe(5, 90)).toBe(true);
+    expect(storyDismissSwipe(0, 64)).toBe(true);
+  });
+  it('no cierra con un toque, hacia arriba o de lado', () => {
+    expect(storyDismissSwipe(0, 30)).toBe(false);
+    expect(storyDismissSwipe(0, -100)).toBe(false);
+    expect(storyDismissSwipe(90, 80)).toBe(false);
+  });
+});

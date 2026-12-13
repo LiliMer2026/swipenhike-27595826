@@ -14,6 +14,7 @@ import { planStage,upcomingPlans,type PlanStage } from '@/lib/plan-calendar';
 import { pageMeta } from '@/lib/page-meta';
 import type { Database } from '@/integrations/supabase/types';
 import { Feedback,PublicProfile,CompanionReview } from '@/components/trust-controls';
+import { PlanMemories } from '@/components/meetup-memories';
 import { ShareMeetup } from '@/components/share-meetup';
 import { meetupImage } from '@/lib/meetup-images';
 type Request=Database['public']['Tables']['requests']['Row'];
@@ -68,7 +69,7 @@ function Plans(){
         {rows.map(({r,p})=><PlanCard key={r.id} plan={p} stage={stage} tone={r.status} badge={<StatusPill status={r.status}/>}>
           <div className="plan-card-foot"><p>{r.status==='espera'?(stage==='proxima'?`El grupo está completo.${positions[p.id]?` Eres la n.º ${positions[p.id]} en la lista de espera.`:''} Si alguien deja su plaza, tu solicitud pasará a quien organiza.`:'Te quedaste en la lista de espera.'):r.status==='cancelada'?'Retiraste tu solicitud.':r.status==='pendiente'?(stage==='proxima'?'Quien organiza todavía no ha respondido a tu solicitud.':'Tu solicitud se quedó sin respuesta.'):r.status==='aceptada'?(stage==='proxima'?'Tienes plaza en esta quedada.':stage==='terminada'?'Fuiste a esta quedada.':'La quedada se canceló.'):'Quien organiza no aceptó tu solicitud.'}</p>
             {stage==='proxima'&&r.status==='aceptada'&&links[p.id]&&<Button asChild size="sm"><a href={links[p.id]} target="_blank" rel="noreferrer">Abrir grupo de WhatsApp <ArrowUpRight/></a></Button>}
-            {p.status==='realizada'&&r.status==='aceptada'&&<Feedback requestId={r.id} meetupId={p.id} organizerId={p.organizer_id}/>}
+            {p.status==='realizada'&&r.status==='aceptada'&&<Feedback meetup={p} requestId={r.id} meetupId={p.id} organizerId={p.organizer_id}/>}
             {canLeaveRequest(r.status,stage)&&<Button size="sm" variant="outline" disabled={leaving.isPending} onClick={()=>{if(window.confirm(r.status==='aceptada'?'¿Dejar tu plaza en esta quedada? No podrás volver a pedirla.':'¿Retirar tu solicitud? No podrás volver a pedir unirte a esta quedada.'))leaving.mutate({data:{id:r.id}});}}><LogOut/>{r.status==='aceptada'?'Dejar mi plaza':r.status==='espera'?'Salir de la lista de espera':'Retirar solicitud'}</Button>}
             {canRemoveRequest(r.status,stage)&&<Button size="sm" variant="outline" disabled={removing.isPending} onClick={()=>{if(window.confirm('¿Quitar esta quedada de tu lista? Se conservarán el histórico y las valoraciones.'))removing.mutate({data:{id:r.id}});}}><Trash2/>{stage==='proxima'?'Eliminar solicitud':'Eliminar de mi lista'}</Button>}
           </div></PlanCard>)}
@@ -82,6 +83,7 @@ function Plans(){
       return <section key={stage} className="plan-group" aria-label={`Organizo · ${title}`}><h2>{title}<span>{group.length}</span></h2>
         {group.map(p=>{const order=['pendiente','aceptada','espera','rechazada','cancelada'];const received=requests.filter(r=>r.meetup_id===p.id).sort((a,b)=>order.indexOf(a.status)-order.indexOf(b.status)||a.created_at.localeCompare(b.created_at));const waiting=received.filter(r=>r.status==='espera').length;const pending=received.filter(r=>r.status==='pendiente').length;return <PlanCard key={p.id} plan={p} stage={stage} badge={stage==='proxima'&&p.status==='cerrada'?'Inscripciones cerradas':badge}>
           {stage!=='cancelada'&&<div className="plan-card-foot"><span className="plan-spots">{stage==='proxima'?`${p.spots===0?'Grupo completo':`${p.spots} ${p.spots===1?'plaza libre':'plazas libres'}`}${waiting?` · ${waiting} en lista de espera`:''}${p.car_spots>0?` · coche: ${p.car_spots}`:''}`:p.status==='realizada'?'Quedada realizada':'Ya pasó la fecha'}</span>
+            {p.status==='realizada'&&<PlanMemories meetup={p}/>}
             {stage==='terminada'&&p.status!=='realizada'&&<Button size="sm" onClick={()=>void update(p.id,'realizada')}>Marcar realizada</Button>}
             {stage==='proxima'&&<><Button size="sm" variant="outline" onClick={()=>void update(p.id,p.status==='cerrada'?'activa':'cerrada')}>{p.status==='cerrada'?'Reabrir':'Cerrar inscripciones'}</Button><Button size="sm" variant="outline" onClick={()=>{if(window.confirm('¿Cancelar esta quedada?'))void update(p.id,'cancelada');}}>Cancelar</Button></>}
           </div>}

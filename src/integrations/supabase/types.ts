@@ -105,6 +105,49 @@ export type Database = {
           },
         ]
       }
+      meetup_memories: {
+        Row: {
+          created_at: string
+          id: string
+          is_story: boolean
+          meetup_id: string
+          path: string
+          profile_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          is_story?: boolean
+          meetup_id: string
+          path: string
+          profile_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_story?: boolean
+          meetup_id?: string
+          path?: string
+          profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "meetup_memories_meetup_id_fkey"
+            columns: ["meetup_id"]
+            isOneToOne: false
+            referencedRelation: "meetups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "meetup_memories_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       meetups: {
         Row: {
           car_spots: number
@@ -514,6 +557,7 @@ export type Database = {
     }
     Functions: {
       archive_my_meetup: { Args: { meetup_id: string }; Returns: undefined }
+      can_add_meetup_memory: { Args: { p_meetup: string }; Returns: boolean }
       can_review: {
         Args: { m_id: string; target_id: string }
         Returns: boolean
@@ -530,6 +574,7 @@ export type Database = {
         Returns: undefined
       }
       profile_visible: { Args: { p_id: string }; Returns: boolean }
+      set_meetup_memory_story: { Args: { p_photo: string }; Returns: undefined }
       waitlist_position: { Args: { p_meetup: string }; Returns: number }
     }
     Enums: {

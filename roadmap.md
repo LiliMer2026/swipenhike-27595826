@@ -1,7 +1,10 @@
-- [ ] Revisar el interior de «Qué tal la quedada» que no funciona bien.
-- [ ] Definir y añadir fotos y creación de stories tras la quedada (ubicación pendiente de confirmar).
+- [x] Recortar espacio inferior de Descubrir conservando espacio para la navegación móvil.
+- [x] Refinar el logo de la portada y permitir saltarla directamente con swipe up.
+- [x] Stories: cierre con swipe down, sin botón de pausa y X alineada.
+- [x] «Qué tal la quedada»: formulario limitado a la pantalla y desplazamiento en móvil.
+- [x] Añadir fotos propias y crear story en «Qué tal la quedada»; también accesible al organizar. Fotos privadas y stories en Álbumes.
 # Swipe & Hike
-- [x] Portada inmersiva al abrir Descubrir: deslizar hacia arriba lanza la animación (cuadrícula que se cierra en la montaña) y queda la cabecera fija. Sustituye al onboarding tras registrarse.
+- [x] Portada inmersiva al abrir Descubrir: deslizar hacia arriba salta directamente la portada y queda la cabecera fija. Sustituye al onboarding tras registrarse.
 - [x] Mis planes: pestañas más cerca de las listas de Próximas y Terminadas.
 - [x] Contacto de los perfiles inventados: un email inventado.
 - [x] Quitar el bloque «¿El próximo plan?» de Descubrir.
@@ -58,7 +61,7 @@
 - [ ] Quedadas reales: faltan datos confirmados; las visibles son ejemplos.
 - [ ] Emails de solicitudes y recordatorios: falta dominio/remitente confirmado.
 - [ ] Aviso legal definitivo: faltan responsable y contacto, y revisión jurídica.
-- [ ] Segunda fase aún no implementada: subida de fotos a álbumes y stories propios, edición completa de quedadas y analítica de visitantes.
+- [ ] Segunda fase aún no implementada: edición completa de quedadas y analítica de visitantes.
 - [ ] Verificación de aceptación entre dos cuentas, moderación y feedback pendiente: las sesiones temporales expiraron durante la comprobación.
 - [ ] Retirar antes de lanzar los perfiles inventados (Paula, Inés), sus solicitudes las dos quedadas «ejemplo terminado» y la de «ejemplo rechazado».
 - [ ] Punto de salida exacto al publicar: hoy la distancia de las quedadas nuevas se calcula con la zona elegida (aproximada).
