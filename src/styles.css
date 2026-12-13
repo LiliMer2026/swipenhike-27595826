@@ -584,14 +584,13 @@
 .plan-card-open{position:absolute;inset:0;z-index:1;background:transparent;border:0;border-radius:inherit}
 .plan-card-open:focus-visible{outline:2px solid var(--primary);outline-offset:-4px}
 .plan-card-cover{aspect-ratio:auto;height:112px;border-radius:9px}
-.plan-card-cover-badge{position:static;grid-column:1/-1;order:3;display:none}
+.plan-card-cover-badge{position:static;grid-column:1/-1;display:flex;min-width:0}
 .plan-card-copy{padding:0;min-width:0}
 .plan-card-copy h3{font-size:20px;line-height:1.2;margin:6px 0;letter-spacing:-.2px}
 .plan-card-copy p{font-size:13px;line-height:1.4}
 .plan-card-copy .plan-card-date{font-size:11px;letter-spacing:.3px}
 .plan-card-copy .plan-card-sport{margin-top:7px;padding-top:0;border:0;font-size:12px}
-.plan-card-head:has(.plan-card-cover-badge) .plan-card-cover-badge{display:block;position:absolute;left:16px;top:16px;max-width:calc(100% - 32px)}
-.plan-card-head:has(.plan-card-cover-badge){padding-top:54px}
+.plan-card-cover-badge .plan-badge,.plan-card-cover-badge .request-pill{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .plan-card-foot{padding:0 16px 16px;gap:8px}
 .plan-card-foot>p{font-size:12px;line-height:1.5}
 .plan-card-foot.plan-management{gap:8px}
@@ -601,5 +600,5 @@
 .plan-requests>summary h4{margin:0;min-width:0;flex-wrap:wrap}
 .plan-requests[open]>summary{margin-bottom:14px}
 .detail-cover{display:block;width:100%;height:180px;object-fit:cover;border-radius:10px}
-.discovery-home .swipe-card .featured-content{bottom:94px}
+.discovery-home .swipe-card .featured-content{bottom:112px}
 @media(max-width:420px){.plan-card-head{grid-template-columns:80px minmax(0,1fr);gap:12px}.plan-card-cover{height:96px}.plan-card-copy h3{font-size:18px}.detail-cover{height:156px}}

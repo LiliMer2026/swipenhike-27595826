@@ -143,3 +143,6 @@
 - [x] Reproducir y corregir el bloqueo inicial del swipe móvil; comprobar izquierda, derecha y scroll vertical con gestos táctiles reales.
 
 - [x] Reducir las tarjetas de Mis planes, abrir el detalle al tocar y ampliar su información; solicitudes desplegables.
+
+- [x] Dejar libre de información la zona de botones de swipe.
+- [x] Evitar que los tags de estado de Mis planes se recorten.
