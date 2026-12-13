@@ -152,3 +152,5 @@
 - [x] Ampliar la portada con descripción y onboarding breve; la animación aportada es solo una referencia, sin vídeo insertado.
 
 - [x] Retirar el mosaico animado de la portada a petición, conservando descripción y guía.
+
+- [x] Recuperar solo la portada original de las 15:04 (38be9769), sin deshacer los demás cambios.

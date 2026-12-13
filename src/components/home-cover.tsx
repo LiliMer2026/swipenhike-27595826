@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { useHydrated, useLocation } from '@tanstack/react-router';
 import { ChevronUp } from 'lucide-react';
+import { meetupImages } from '@/lib/meetup-images';
 import { coverSwipe } from '@/lib/swipe';
 import mountain from '@/assets/montana-onboarding.asset.json';
 
-type Phase = 'idle' | 'leaving' | 'done';
+type Phase = 'idle' | 'playing' | 'leaving' | 'done';
 
-/** Immersive entrance to Discover: a full-screen cover; swiping up folds the cover directly into the fixed header. Shown once per app load. */
+/** Immersive entrance to Discover: a full-screen cover; swiping up plays the photo-grid animation and the cover folds into the fixed header. Shown once per app load. */
 export function HomeCover() {
   const path = useLocation().pathname;
   const hydrated = useHydrated();
@@ -29,11 +30,12 @@ export function HomeCover() {
   }, [open]);
   if (!open) return null;
   // People who prefer reduced motion go straight to the app.
-  function skip() {
+  function play() {
     if (phase !== 'idle') return;
     setPull(0);
-    setPhase(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'done' : 'leaving');
+    setPhase(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'done' : 'playing');
   }
+  function skip() { setPhase(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'done' : 'leaving'); }
   function release() { drag.current = null; setPull(0); }
   function down(event: ReactPointerEvent<HTMLElement>) {
     if (phase !== 'idle' || !event.isPrimary) return;
@@ -52,20 +54,22 @@ export function HomeCover() {
     if (!current || current.id !== event.pointerId) return;
     const go = coverSwipe(event.clientX - current.x, event.clientY - current.y, event.currentTarget.clientHeight);
     release();
-    if (go) skip();
+    if (go) play();
   }
   return <section ref={cover} tabIndex={-1} data-ready={hydrated} className={`home-cover is-${phase}`} role="dialog" aria-modal="true" aria-label="Portada de Swipe & Hike" style={{ '--pull': `${pull}px` } as CSSProperties}
     onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={release} onLostPointerCapture={event => { if (event.target === event.currentTarget) release(); }}
-    onWheel={event => { if (event.deltaY > 20) skip(); }}
-    onKeyDown={event => { if (event.key === 'Escape' || (event.key === 'Enter' && event.target === event.currentTarget)) skip(); else if (event.key === 'ArrowUp' || event.key === 'ArrowDown' || event.key === 'PageDown') skip(); }}
+    onWheel={event => { if (event.deltaY > 20) play(); }}
+    onKeyDown={event => { if (event.key === 'Escape') skip(); else if (event.key === 'ArrowUp' || event.key === 'ArrowDown' || event.key === 'PageDown') play(); }}
     onAnimationEnd={event => { if (event.target === event.currentTarget) setPhase('done'); }}>
     <img className="home-cover-photo" src={mountain.url} alt="" fetchPriority="high" width={1104} height={1472} draggable={false}/>
     <div className="home-cover-wash"/>
     <span className="home-cover-logo">swipe<span className="brand-amp">&amp;</span>hike<span className="brand-dot">.</span></span>
-    <div className="home-cover-copy"><span>MADRID · SIERRA DE MADRID</span><p>Tu gente. <em>Tu próximo camino.</em></p>
-      <div className="home-cover-description">Encuentra personas con tu ritmo para correr o descubrir nuevos caminos. Elige una quedada y comparte la experiencia.</div>
-      <ol className="home-cover-steps"><li><b>01 · Descubre</b><span>Desliza a la derecha si te apuntas; a la izquierda, si prefieres otro plan.</span></li><li><b>02 · Únete</b><span>Abre el detalle y envía tu solicitud. Quien organiza confirma tu plaza.</span></li><li><b>03 · Comparte</b><span>Después de la quedada, añade tus fotos y publica tu story.</span></li></ol>
-    </div>
-    {phase === 'idle' && <button ref={enter} type="button" className="home-cover-enter" onClick={skip}><ChevronUp/>Desliza hacia arriba</button>}
+    <div className="home-cover-copy"><span>MADRID · SIERRA DE MADRID</span><p>Tu gente. <em>Tu próximo camino.</em></p></div>
+    {phase === 'idle' && <button ref={enter} type="button" className="home-cover-enter" onClick={play}><ChevronUp/>Desliza hacia arriba</button>}
+    {phase !== 'idle' && <div className="home-cover-stage" aria-hidden="true">
+      <div className="home-cover-grid">{meetupImages.slice(0, 9).map((image, index) => <div key={image.key} style={{ '--i': index, '--dx': `${(1 - index % 3) * 100}%`, '--dy': `${(1 - Math.floor(index / 3)) * 100}%` } as CSSProperties}><img src={image.url} alt=""/><img src={meetupImages[(index + 5) % meetupImages.length]?.url} alt=""/></div>)}</div>
+      <img className="home-cover-peak" src={mountain.url} alt="" onAnimationEnd={event => { event.stopPropagation(); setPhase(current => current === 'playing' ? 'leaving' : current); }}/>
+    </div>}
+    {phase === 'playing' && <button type="button" className="home-cover-skip" onClick={skip}>Saltar</button>}
   </section>;
 }
