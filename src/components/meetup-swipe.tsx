@@ -77,7 +77,7 @@ export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo,
         <MeetupCardFace current={current} onDetail={onDetail} drag={drag} leaving={leaving} front/>
       </article> : <div className="deck-empty"><Mountain size={40}/><h2>{items.length ? 'Ya has visto todos los planes.' : 'No hay planes con estos filtros.'}</h2>{canUndo && <Button variant="outline" onClick={onUndo}><RotateCcw/>Recuperar último plan</Button>}</div>}
     </div>
-    <div className="deck-actions"><Button variant="outline" size="icon" className="deck-undo" title="Deshacer último pase" aria-label="Deshacer último pase" disabled={!canUndo || Boolean(leaving)} onClick={onUndo}><RotateCcw/></Button><Button variant="outline" size="icon" className="deck-pass" title="Pasar plan" aria-label="Pasar plan" disabled={!current || Boolean(leaving)} onClick={() => decide('pass')}><X/></Button><Button size="icon" className="deck-join" title="Quiero unirme" aria-label="Quiero unirme" disabled={!current || Boolean(leaving)} onClick={() => decide('join')}><Heart/></Button></div>
+    <div className="deck-actions"><Button variant="outline" size="icon" className="deck-pass" title="Pasar plan" aria-label="Pasar plan" disabled={!current || Boolean(leaving)} onClick={() => decide('pass')}><X/></Button><Button size="icon" className="deck-join" title="Quiero unirme" aria-label="Quiero unirme" disabled={!current || Boolean(leaving)} onClick={() => decide('join')}><Heart/></Button></div>
   </div>;
 }
 
