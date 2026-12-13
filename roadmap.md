@@ -1,4 +1,12 @@
 # Swipe & Hike
+- [ ] Más quedadas de ejemplo con las 7 fotos nuevas, sin repetir imagen entre quedadas.
+- [ ] Stories más grandes y juntos; barra de progreso y toque para pasar al siguiente.
+- [ ] Solicitud de prueba de una persona interesada en la quedada de Lili.
+- [ ] Aviso al apuntarse a un ritmo muy distinto del propio.
+- [ ] Ritmo de trekking (lento/moderado/rápido), filtro por deporte en Organizo y coche con plazas al publicar.
+- [ ] Álbumes en grid con fotos cuadradas y stories guardados alargados.
+- [ ] Perfil: histórico de rutas, zona de Madrid y guardar solo con cambios.
+- [ ] Calendario con imágenes de próximos planes en Mis planes.
 - [x] Subida de foto de perfil privada, con persistencia tras recargar y limpieza al borrar la cuenta.
 - [x] Selectores personalizados de día, ritmo y ubicación; ubicación conserva la selección tras recargar.
 - [x] Elegir una de las cinco imágenes aportadas al publicar; misma foto verificada en Mis planes, swipe y stories.
