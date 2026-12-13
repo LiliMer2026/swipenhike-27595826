@@ -71,3 +71,15 @@ describe('Transporte al apuntarse', () => {
     expect(transportOptions(2).map(option => option.value)).toContain('coche');
   });
 });
+
+import { planStage } from '@/lib/plan-calendar';
+describe('Grupos de Mis planes', () => {
+  const now = new Date('2026-12-13T12:00:00Z').getTime();
+  it('separa próximas, terminadas y canceladas', () => {
+    expect(planStage({ status: 'activa', starts_at: '2027-01-09T09:00:00Z' }, now)).toBe('proxima');
+    expect(planStage({ status: 'cerrada', starts_at: '2027-01-09T09:00:00Z' }, now)).toBe('proxima');
+    expect(planStage({ status: 'realizada', starts_at: '2026-12-06T15:30:00Z' }, now)).toBe('terminada');
+    expect(planStage({ status: 'activa', starts_at: '2026-12-01T09:00:00Z' }, now)).toBe('terminada');
+    expect(planStage({ status: 'cancelada', starts_at: '2027-01-09T09:00:00Z' }, now)).toBe('cancelada');
+  });
+});

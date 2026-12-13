@@ -14,3 +14,10 @@ export function monthCells(year: number, month: number) {
 export function upcomingPlans<T extends { starts_at: string; status: string }>(plans: T[], now = Date.now()) {
   return plans.filter(plan => new Date(plan.starts_at).getTime() > now && plan.status !== 'cancelada').sort((a, b) => a.starts_at.localeCompare(b.starts_at));
 }
+
+export type PlanStage = 'proxima' | 'terminada' | 'cancelada';
+/** Where a plan sits in My plans: cancelled wins, then done or already past, otherwise upcoming. */
+export function planStage(plan: { status: string; starts_at: string }, now: number): PlanStage {
+  if (plan.status === 'cancelada') return 'cancelada';
+  return plan.status === 'realizada' || new Date(plan.starts_at).getTime() <= now ? 'terminada' : 'proxima';
+}

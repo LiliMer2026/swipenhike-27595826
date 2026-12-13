@@ -187,3 +187,48 @@
 .album-arrow-prev{left:8px}.album-arrow-next{right:8px}.album-carousel .album-arrow:disabled{opacity:0}
 .album-dots{display:flex;justify-content:center;gap:5px;margin-top:12px}.album-dots i{width:5px;height:5px;border-radius:50%;background:var(--border)}.album-dots i.is-active{background:var(--primary);width:14px;border-radius:3px}
 .album-dialog{min-width:0}.album-dialog>*{min-width:0}
+/* My plans: one card per plan, grouped by stage; requests live inside their plan's card. */
+.plan-tabs{display:flex;gap:10px}.plan-tabs>button{flex:1}
+.plan-group{display:grid;gap:14px;min-width:0}
+.plan-group+.plan-group{margin-top:18px}
+.plan-group>h2{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted-foreground);font-weight:500}
+.plan-group>h2 span,.plan-requests h4 span{font-size:10px;letter-spacing:0;background:var(--secondary);color:var(--foreground);border-radius:20px;padding:2px 8px}
+.plan-card{border:1px solid var(--border);border-radius:16px;background:var(--card);overflow:hidden;min-width:0}
+.plan-card-terminada,.plan-card-cancelada{background:transparent}
+.plan-card-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:14px;align-items:center}
+.plan-card-head img{width:84px;height:84px;object-fit:cover;border-radius:10px;display:block}
+.plan-card-terminada .plan-card-head img,.plan-card-cancelada .plan-card-head img{filter:grayscale(1);opacity:.75}
+.plan-card-head h3{font-size:17px;line-height:1.25;margin:6px 0 4px}
+.plan-card-head p{font-size:12px;color:var(--muted-foreground);margin:2px 0}
+.plan-badge,.request-pill{display:inline-block;font-size:10px;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.plan-badge-proxima{background:var(--primary);color:var(--primary-foreground)}
+.plan-badge-terminada{background:var(--secondary);color:var(--foreground)}
+.plan-badge-cancelada{background:transparent;border:1px solid var(--border);color:var(--muted-foreground)}
+.plan-card-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 14px 14px}
+.plan-card-foot p{font-size:12px;color:var(--muted-foreground);margin:0}
+.plan-spots{font-size:12px;color:var(--muted-foreground);margin-right:auto}
+.request-pill-pendiente{background:color-mix(in oklab,var(--primary) 18%,transparent);color:var(--primary)}
+.request-pill-aceptada{background:var(--primary);color:var(--primary-foreground)}
+.request-pill-rechazada{background:transparent;border:1px solid var(--border);color:var(--muted-foreground)}
+.plan-requests{border-top:1px solid var(--border);background:var(--muted);padding:14px}
+.plan-requests h4{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;margin:0 0 4px}
+.plan-requests h4 em{font-style:normal;font-size:11px;color:var(--primary);margin-left:auto}
+.plan-requests-empty{font-size:12px;color:var(--muted-foreground);margin:6px 0 0}
+.plan-requests ul{list-style:none;margin:0;padding:0}
+.request-item{padding:12px 0 12px 12px;margin-top:10px;border-left:2px solid var(--primary);min-width:0}
+.request-who{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.request-who .avatar{width:34px;height:34px;font-size:14px}
+.request-who b{display:block;font-size:14px;overflow-wrap:anywhere}
+.request-who button{height:auto;padding:0;font-size:11px}
+.request-item dl{margin:10px 0 0;display:grid;gap:6px}
+.request-item dl>div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;font-size:12px}
+.request-item dt{color:var(--muted-foreground)}.request-item dd{margin:0;overflow-wrap:anywhere}
+.request-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.request-pill{display:inline-flex;align-items:center;gap:4px;font-weight:500}.request-pill svg{width:11px;height:11px}
+.request-pill-pendiente{background:transparent;border:1px dashed var(--primary);color:var(--primary)}
+.plan-card-tone-aceptada{border-color:var(--primary)}
+.plan-card-tone-pendiente{border-style:dashed}
+.plan-card-tone-rechazada{opacity:.7}.plan-card-tone-rechazada .plan-card-head img{filter:grayscale(1)}
+.plan-card-tone-rechazada h3{text-decoration:line-through;text-decoration-color:var(--muted-foreground)}
+.request-item-pendiente{border-left-style:dashed}.request-item-rechazada{border-left-color:var(--border);opacity:.7}
+.plan-card-foot>p{flex:1 1 100%}

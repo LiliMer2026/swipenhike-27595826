@@ -1,17 +1,91 @@
 import { createFileRoute,Link } from '@tanstack/react-router';
-import { useEffect,useState } from 'react';
-import { ArrowUpRight,Check,X } from 'lucide-react';
+import { useEffect,useState,type ReactNode } from 'react';
+import { ArrowUpRight,Check,Clock,X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { useRitmoSession } from '@/components/ritmo-session';
 import { supabase } from '@/integrations/supabase/client';
 import { dateLabel,trekPaceLabel,transportLabel,type Meetup } from '@/lib/meetups';
 import { PlansCalendar } from '@/components/plans-calendar';
-import { upcomingPlans } from '@/lib/plan-calendar';
+import { planStage,upcomingPlans,type PlanStage } from '@/lib/plan-calendar';
 import { pageMeta } from '@/lib/page-meta';
 import type { Database } from '@/integrations/supabase/types';
 import { Feedback,PublicProfile,CompanionReview } from '@/components/trust-controls';
 import { meetupImage } from '@/lib/meetup-images';
 type Request=Database['public']['Tables']['requests']['Row'];
 export const Route=createFileRoute('/mis-planes')({head:()=>pageMeta('Mis planes','Consulta tus solicitudes y organiza tus quedadas de Swipe & Hike.'),component:Plans});
-function Plans(){const {user}=useRitmoSession();const [plans,setPlans]=useState<Meetup[]>([]);const [requests,setRequests]=useState<Request[]>([]);const [links,setLinks]=useState<Record<string,string>>({});const [tab,setTab]=useState('solicitudes');const [sport,setSport]=useState('todos');const [loading,setLoading]=useState(true);async function load(){if(!user)return;setLoading(true);const [p,r,l]=await Promise.all([supabase.from('meetups').select('*').order('starts_at').limit(100),supabase.from('requests').select('*').order('created_at',{ascending:false}).limit(100),supabase.from('meetup_links').select('*').limit(100)]);if(p.error||r.error)toast.error('No pudimos cargar tus planes.');setPlans(p.data||[]);setRequests(r.data||[]);setLinks(Object.fromEntries((l.data||[]).map(v=>[v.meetup_id,v.whatsapp_url])));setLoading(false);}useEffect(()=>{void load();},[user?.id]);if(!user)return <main className="page-content"><div className="eyebrow">CAMINOS POR COMPARTIR</div><h1>Tu próxima historia empieza aquí.</h1><p>Entra para ver tus solicitudes y gestionar tus quedadas.</p><Button asChild><Link to="/auth">Entrar <ArrowUpRight/></Link></Button></main>;const allOwned=plans.filter(p=>p.organizer_id===user.id);const owned=allOwned.filter(p=>sport==='todos'||p.sport===sport);const mine=requests.filter(r=>r.profile_id===user.id);const going=new Set(mine.filter(r=>r.status==='pendiente'||r.status==='aceptada').map(r=>r.meetup_id));const upcoming=upcomingPlans(plans.filter(p=>p.organizer_id===user.id||going.has(p.id)));return <main className="page-content"><div className="eyebrow">CAMINOS POR COMPARTIR</div><h1>Mis planes.</h1><p>Tus próximos encuentros, en un mismo lugar.</p>{!loading&&<PlansCalendar key={upcoming[0]?.id??'empty'} plans={upcoming}/>}<div className="flex gap-3"><Button variant={tab==='solicitudes'?'default':'outline'} onClick={()=>setTab('solicitudes')}>Mis solicitudes</Button><Button variant={tab==='organizo'?'default':'outline'} onClick={()=>setTab('organizo')}>Organizo</Button></div>{loading?<p className="mt-8">Cargando tus planes…</p>:tab==='solicitudes'?<div className="plan-list">{mine.length===0?<div className="empty-state"><h3>Todavía no has pedido unirte a ningún plan.</h3><Button asChild><Link to="/">Descubrir quedadas <ArrowUpRight/></Link></Button></div>:mine.map(r=>{const p=plans.find(p=>p.id===r.meetup_id);if(!p)return null;return <article className="plan-row" key={r.id}><img src={meetupImage(p).url} width={130} height={100} loading="lazy" alt={p.title}/><div><span className="status-tag">{r.status}</span><h3>{p.title}</h3><p>{dateLabel(p.starts_at)} · {p.location}</p>{r.status==='aceptada'&&links[p.id]&&<Button asChild size="sm"><a href={links[p.id]} target="_blank" rel="noreferrer">Abrir grupo de WhatsApp <ArrowUpRight/></a></Button>}{p.status==='realizada'&&r.status==='aceptada'&&<Feedback requestId={r.id} meetupId={p.id} organizerId={p.organizer_id}/>}</div></article>;})}</div>:<div className="plan-list"><div className="plan-sport-filter" role="group" aria-label="Filtrar por deporte">{[['todos','Todos'],['trekking','Trekking'],['running','Running']].map(([value,label])=><Button key={value} size="sm" variant={sport===value?'default':'ghost'} aria-pressed={sport===value} onClick={()=>setSport(value??'todos')}>{label}</Button>)}</div>{owned.length===0?<div className="empty-state"><h3>{allOwned.length?'No organizas planes de este deporte.':'Hay un camino esperando a que lo propongas.'}</h3><Button asChild><Link to="/publicar">Publicar quedada <ArrowUpRight/></Link></Button></div>:owned.map(p=><section key={p.id}><div className="plan-row"><img src={meetupImage(p).url} width={130} height={100} loading="lazy" alt={p.title}/><div><span className="status-tag">{p.status} · {p.sport==='running'?`Running · ${p.pace} min/km`:`Trekking${p.trek_pace?` · ritmo ${trekPaceLabel(p.trek_pace).toLowerCase()}`:''}`} · {p.spots} plazas{p.car_spots>0?` · coche: ${p.car_spots}`:''}</span><h3>{p.title}</h3><p>{dateLabel(p.starts_at)} · {p.location}</p></div><div className="plan-actions">{new Date(p.starts_at).getTime()<Date.now()&&p.status!=='realizada'&&<Button size="sm" onClick={async()=>{const {error}=await supabase.from('meetups').update({status:'realizada'}).eq('id',p.id);if(error)toast.error('No se pudo actualizar');else await load();}}>Marcar realizada</Button>}<Button size="sm" variant="outline" onClick={async()=>{const {error}=await supabase.from('meetups').update({status:p.status==='cerrada'?'activa':'cerrada'}).eq('id',p.id);if(error)toast.error('No se pudo actualizar');else await load();}}>{p.status==='cerrada'?'Reabrir':'Cerrar inscripciones'}</Button><Button size="sm" variant="outline" onClick={async()=>{if(!window.confirm('¿Cancelar esta quedada?'))return;await supabase.from('meetups').update({status:'cancelada'}).eq('id',p.id);await load();}}>Cancelar</Button></div></div>{requests.filter(r=>r.meetup_id===p.id).map(r=><div className="request-row" key={r.id}><b>Solicitud · {r.status}</b><PublicProfile id={r.profile_id} label="Ver perfil deportivo"/><p>Nivel: {r.level} · Transporte: {transportLabel(r.transport)}</p><p>Contacto: {r.contact}</p>{p.status==='realizada'&&r.status==='aceptada'&&<CompanionReview meetupId={p.id} profileId={r.profile_id}/>}{r.status==='pendiente'&&<div>{[true,false].map(accept=><Button key={String(accept)} size="sm" variant={accept?'default':'outline'} onClick={async()=>{const {error}=await supabase.rpc('decide_request',{request_id:r.id,accept_request:accept});if(error)toast.error('No se pudo revisar. Comprueba las plazas disponibles.');else{toast.success(accept?'Solicitud aceptada':'Solicitud rechazada');await load();}}}>{accept?<Check/>:<X/>}{accept?'Aceptar':'Rechazar'}</Button>)}</div>}</div>)}</section>)}</div>}</main>}
+const STAGES:{stage:PlanStage;title:string;badge:string}[]=[{stage:'proxima',title:'Próximas',badge:'Próxima'},{stage:'terminada',title:'Terminadas',badge:'Terminada'},{stage:'cancelada',title:'Canceladas',badge:'Cancelada'}];
+const REQUEST_STATUS:Record<string,string>={pendiente:'Pendiente',aceptada:'Aceptada',rechazada:'Rechazada'};
+function StatusPill({status}:{status:string}){const Icon=status==='aceptada'?Check:status==='rechazada'?X:Clock;return <span className={`request-pill request-pill-${status}`}><Icon aria-hidden="true"/>{REQUEST_STATUS[status]??status}</span>;}
+function sportLine(p:Meetup){return p.sport==='running'?`Running · ${p.pace} min/km`:`Trekking${p.trek_pace?` · ritmo ${trekPaceLabel(p.trek_pace).toLowerCase()}`:''}`;}
+/** One plan = one card: everything inside it (actions, requests) belongs to that plan. */
+function PlanCard({plan,badge,stage,tone,children}:{plan:Meetup;badge:ReactNode;stage:PlanStage;tone?:string;children?:ReactNode}){
+  return <article className={`plan-card plan-card-${stage}${tone?` plan-card-tone-${tone}`:''}`} aria-label={plan.title}>
+    <div className="plan-card-head"><img src={meetupImage(plan).url} width={84} height={84} loading="lazy" alt=""/>
+      <div>{typeof badge==='string'?<span className={`plan-badge plan-badge-${stage}`}>{badge}</span>:badge}<h3>{plan.title}</h3><p>{dateLabel(plan.starts_at)} · {plan.location}</p><p>{sportLine(plan)}</p></div></div>
+    {children}
+  </article>;
+}
+function Plans(){
+  const {user}=useRitmoSession();
+  const [plans,setPlans]=useState<Meetup[]>([]);const [requests,setRequests]=useState<Request[]>([]);const [links,setLinks]=useState<Record<string,string>>({});const [names,setNames]=useState<Record<string,string>>({});
+  const [tab,setTab]=useState('solicitudes');const [sport,setSport]=useState('todos');const [loading,setLoading]=useState(true);
+  async function load(){
+    if(!user)return;setLoading(true);
+    const [p,r,l]=await Promise.all([supabase.from('meetups').select('*').order('starts_at').limit(100),supabase.from('requests').select('*').order('created_at',{ascending:false}).limit(100),supabase.from('meetup_links').select('*').limit(100)]);
+    if(p.error||r.error)toast.error('No pudimos cargar tus planes.');
+    const people=[...new Set((r.data||[]).map(v=>v.profile_id).filter(id=>id!==user.id))];
+    const {data:profiles}=people.length?await supabase.from('profiles').select('id,name').in('id',people):{data:[]};
+    setNames(Object.fromEntries((profiles||[]).map(v=>[v.id,v.name])));
+    setPlans(p.data||[]);setRequests(r.data||[]);setLinks(Object.fromEntries((l.data||[]).map(v=>[v.meetup_id,v.whatsapp_url])));setLoading(false);
+  }
+  useEffect(()=>{void load();},[user?.id]);
+  if(!user)return <main className="page-content"><div className="eyebrow">CAMINOS POR COMPARTIR</div><h1>Tu próxima historia empieza aquí.</h1><p>Entra para ver tus solicitudes y gestionar tus quedadas.</p><Button asChild><Link to="/auth">Entrar <ArrowUpRight/></Link></Button></main>;
+  const now=Date.now();
+  const allOwned=plans.filter(p=>p.organizer_id===user.id);
+  const owned=allOwned.filter(p=>sport==='todos'||p.sport===sport);
+  const mine=requests.filter(r=>r.profile_id===user.id);
+  const going=new Set(mine.filter(r=>r.status==='pendiente'||r.status==='aceptada').map(r=>r.meetup_id));
+  const upcoming=upcomingPlans(plans.filter(p=>p.organizer_id===user.id||going.has(p.id)));
+  const update=async(id:string,status:string)=>{const {error}=await supabase.from('meetups').update({status}).eq('id',id);if(error)toast.error('No se pudo actualizar');else await load();};
+  const requestsTab=mine.length===0
+    ?<div className="empty-state"><h3>Todavía no has pedido unirte a ningún plan.</h3><Button asChild><Link to="/">Descubrir quedadas <ArrowUpRight/></Link></Button></div>
+    :STAGES.map(({stage,title,badge})=>{
+      const rows=mine.flatMap(r=>{const p=plans.find(plan=>plan.id===r.meetup_id);return p&&planStage(p,now)===stage?[{r,p}]:[];});
+      if(!rows.length)return null;
+      return <section key={stage} className="plan-group" aria-label={`Solicitudes · ${title}`}><h2>{title}<span>{rows.length}</span></h2>
+        {rows.map(({r,p})=><PlanCard key={r.id} plan={p} stage={stage} tone={r.status} badge={<StatusPill status={r.status}/>}>
+          <div className="plan-card-foot"><p>{r.status==='pendiente'?(stage==='proxima'?'Quien organiza todavía no ha respondido a tu solicitud.':'Tu solicitud se quedó sin respuesta.'):r.status==='aceptada'?(stage==='proxima'?'Tienes plaza en esta quedada.':stage==='terminada'?'Fuiste a esta quedada.':'La quedada se canceló.'):'Quien organiza no aceptó tu solicitud.'}</p>
+            {stage==='proxima'&&r.status==='aceptada'&&links[p.id]&&<Button asChild size="sm"><a href={links[p.id]} target="_blank" rel="noreferrer">Abrir grupo de WhatsApp <ArrowUpRight/></a></Button>}
+            {p.status==='realizada'&&r.status==='aceptada'&&<Feedback requestId={r.id} meetupId={p.id} organizerId={p.organizer_id}/>}
+          </div></PlanCard>)}
+      </section>;});
+  const organizeTab=<>
+    <div className="plan-sport-filter" role="group" aria-label="Filtrar por deporte">{[['todos','Todos'],['trekking','Trekking'],['running','Running']].map(([value,label])=><Button key={value} size="sm" variant={sport===value?'default':'ghost'} aria-pressed={sport===value} onClick={()=>setSport(value??'todos')}>{label}</Button>)}</div>
+    {owned.length===0?<div className="empty-state"><h3>{allOwned.length?'No organizas planes de este deporte.':'Hay un camino esperando a que lo propongas.'}</h3><Button asChild><Link to="/publicar">Publicar quedada <ArrowUpRight/></Link></Button></div>
+    :STAGES.map(({stage,title,badge})=>{
+      const group=owned.filter(p=>planStage(p,now)===stage);
+      if(!group.length)return null;
+      return <section key={stage} className="plan-group" aria-label={`Organizo · ${title}`}><h2>{title}<span>{group.length}</span></h2>
+        {group.map(p=>{const received=requests.filter(r=>r.meetup_id===p.id);const pending=received.filter(r=>r.status==='pendiente').length;return <PlanCard key={p.id} plan={p} stage={stage} badge={stage==='proxima'&&p.status==='cerrada'?'Inscripciones cerradas':badge}>
+          {stage!=='cancelada'&&<div className="plan-card-foot"><span className="plan-spots">{stage==='proxima'?`${p.spots} ${p.spots===1?'plaza libre':'plazas libres'}${p.car_spots>0?` · coche: ${p.car_spots}`:''}`:p.status==='realizada'?'Quedada realizada':'Ya pasó la fecha'}</span>
+            {stage==='terminada'&&p.status!=='realizada'&&<Button size="sm" onClick={()=>void update(p.id,'realizada')}>Marcar realizada</Button>}
+            {stage==='proxima'&&<><Button size="sm" variant="outline" onClick={()=>void update(p.id,p.status==='cerrada'?'activa':'cerrada')}>{p.status==='cerrada'?'Reabrir':'Cerrar inscripciones'}</Button><Button size="sm" variant="outline" onClick={()=>{if(window.confirm('¿Cancelar esta quedada?'))void update(p.id,'cancelada');}}>Cancelar</Button></>}
+          </div>}
+          <div className="plan-requests"><h4>{stage==='terminada'?'Quién se apuntó':'Solicitudes recibidas'}<span>{received.length}</span>{stage==='proxima'&&pending>0&&<em>{pending} por responder</em>}</h4>
+            {received.length===0?<p className="plan-requests-empty">{stage==='proxima'?'Todavía no ha llegado ninguna solicitud.':'Nadie pidió unirse.'}</p>
+            :<ul>{received.map(r=>{const name=names[r.profile_id]||'Perfil no disponible';return <li key={r.id} className={`request-item request-item-${r.status}`}>
+              <div className="request-who"><span className="avatar">{name.slice(0,1)}</span><div><b>{name}</b><PublicProfile id={r.profile_id} label="Ver perfil deportivo"/></div><StatusPill status={r.status}/></div>
+              <dl><div><dt>Nivel</dt><dd>{r.level}</dd></div><div><dt>Transporte</dt><dd>{transportLabel(r.transport)}</dd></div><div><dt>Contacto</dt><dd>{r.contact}</dd></div></dl>
+              {p.status==='realizada'&&r.status==='aceptada'&&<div className="request-actions"><CompanionReview meetupId={p.id} profileId={r.profile_id}/></div>}
+              {stage==='proxima'&&r.status==='pendiente'&&<div className="request-actions">{[true,false].map(accept=><Button key={String(accept)} size="sm" variant={accept?'default':'outline'} onClick={async()=>{const {error}=await supabase.rpc('decide_request',{request_id:r.id,accept_request:accept});if(error)toast.error('No se pudo revisar. Comprueba las plazas disponibles.');else{toast.success(accept?'Solicitud aceptada':'Solicitud rechazada');await load();}}}>{accept?<Check/>:<X/>}{accept?'Aceptar':'Rechazar'}</Button>)}</div>}
+            </li>;})}</ul>}
+          </div></PlanCard>;})}
+      </section>;})}
+  </>;
+  return <main className="page-content"><div className="eyebrow">CAMINOS POR COMPARTIR</div><h1>Mis planes.</h1><p>Tus próximos encuentros, en un mismo lugar.</p>
+    {!loading&&<PlansCalendar key={upcoming[0]?.id??'empty'} plans={upcoming}/>}
+    <div className="plan-tabs" role="group" aria-label="Qué planes ver"><Button variant={tab==='solicitudes'?'default':'outline'} aria-pressed={tab==='solicitudes'} onClick={()=>setTab('solicitudes')}>Mis solicitudes</Button><Button variant={tab==='organizo'?'default':'outline'} aria-pressed={tab==='organizo'} onClick={()=>setTab('organizo')}>Organizo</Button></div>
+    {loading?<p className="mt-8">Cargando tus planes…</p>:<div className="plan-list">{tab==='solicitudes'?requestsTab:organizeTab}</div>}
+  </main>;
+}

@@ -54,3 +54,4 @@ use the editor.
 - Keep calendar day math in `src/lib/plan-calendar.ts` using Madrid time so plan days match what people see.
 - Person reviews go in `reviews` (both directions, gated by `can_review`), route ratings in `route_reviews`; profile averages come from `averageStars`.
 - Keep join-request transport choices and their labels in `src/lib/meetups.ts` (`transportOptions`, `transportLabel`) so the request form and the organizer view never drift apart.
+- Group My plans with `planStage` from `src/lib/plan-calendar.ts` and render each plan as one `PlanCard` holding its requests, so ownership stays visible.

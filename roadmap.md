@@ -1,4 +1,6 @@
 # Swipe & Hike
+- [x] «Mejor no» en el aviso de ritmo cierra el plan y lo descarta.
+- [x] Mis planes: una tarjeta por quedada con sus solicitudes dentro, agrupadas por próximas/terminadas, y estados aceptada/pendiente/rechazada bien diferenciados.
 - [x] Dos quedadas terminadas de ejemplo (una organizada por Lili, otra a la que fue) para ver las valoraciones.
 - [x] Álbumes: la foto abierta es un carrusel para pasar entre fotos.
 - [x] Icono del logo eliminado.
