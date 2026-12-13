@@ -14,7 +14,7 @@ export function StoryCanvas({ story, image }: { story: StoryItem; image?: string
   const presentation = storyPresentation(story);
   const photo = image ?? story.story_image;
   return <><img className="story-photo" src={photo ?? presentation.image} width={430} height={780} alt={photo ? `Foto de ${story.title}` : presentation.alt}/><div className="story-shade"/>
-    <div className="story-route" aria-hidden="true"><Flag/><svg viewBox="0 0 240 440" fill="none"><path data-testid="story-path" d={presentation.path}/></svg><span>START</span></div></>;
+    <div className="story-route" aria-hidden="true"><Flag/><svg viewBox="0 0 240 440" fill="none"><path data-testid="story-path" d={presentation.path}/></svg></div></>;
 }
 
 export function StoryViewer({ items, start, onClose, onDetail, imageOverrides = {}, footer }: { items: StoryItem[]; start: number; onClose: () => void; onDetail?: (item: Meetup) => void; imageOverrides?: Record<string, string>; footer?: ReactNode }) {
@@ -23,7 +23,7 @@ export function StoryViewer({ items, start, onClose, onDetail, imageOverrides = 
   const drag = useRef<{ x: number; y: number; at: number; playing: boolean } | null>(null);
   const suppressClick = useRef(false);
   // Decided after mount: people who prefer reduced motion start paused.
-  useEffect(() => { setPlaying(!window.matchMedia('(prefers-reduced-motion: reduce)').matches); }, []);
+  useEffect(() => { setPlaying(!footer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches); }, [Boolean(footer)]);
   const story = items[active];
   if (!story) return null;
   const next = () => { if (active >= items.length - 1) onClose(); else setActive(active + 1); };

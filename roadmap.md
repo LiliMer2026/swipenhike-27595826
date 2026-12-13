@@ -124,9 +124,17 @@
 - [x] Permitir fotos de la galería móvil con preparación automática de tamaño y formato.
 - [x] Sustituir Editar por Fotos y stories en los planes terminados y bloquear su edición.
 
-- [ ] Publicar voluntariamente el story en la app y poder retirarlo.
-- [ ] Mostrar quiénes van en los planes, solo asistentes aceptados y sin contactos privados.
+- [x] Publicar voluntariamente el story en la app y poder retirarlo.
+- [x] Mostrar quiénes van en los planes, solo asistentes aceptados y sin contactos privados.
 
-- [ ] Corregir los gestos de la tarjeta de swipe en móvil y verificarlos con movimientos táctiles.
+- [x] Corregir los gestos de la tarjeta de swipe en móvil y verificarlos con movimientos táctiles.
 
-- [ ] Ajustar el espacio lateral del tab Invitaciones y su contador en Mis planes.
+- [x] Ajustar el espacio lateral del tab Invitaciones y su contador en Mis planes.
+
+- [x] Ampliar el calendario de Mis planes al ancho disponible en escritorio.
+
+- [x] Limpiar el texto de la tarjeta de Descubrir y aumentar un poco su altura en móvil.
+
+- [x] Quitar START en todos los stories.
+
+- [x] Recuperar las imágenes anteriores de Comunidad, conservando las fotos personales.

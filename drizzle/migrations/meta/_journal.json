@@ -141,6 +141,13 @@
       "when": 1797195890762,
       "tag": "0019_published_stories_and_plan_attendees",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797196229324,
+      "tag": "0020_published_stories_read_policy",
+      "breakpoints": true
     }
   ]
 }

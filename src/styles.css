@@ -574,4 +574,7 @@
 .memory-publication{display:grid;gap:8px;padding-top:12px}.memory-publication p{font-size:12px;line-height:1.5}.memory-publication button{width:100%;height:auto;min-height:38px;white-space:normal}
 .story-publication{position:absolute;bottom:18px;left:24px;right:24px;z-index:4}.story-publication .memory-publication{padding:12px;border:1px solid var(--modal-glass-edge);border-radius:12px;background:var(--modal-glass-surface);backdrop-filter:blur(16px);color:var(--photo)}.story-with-publication .story-caption{bottom:180px}.story-with-publication .story-bottom{bottom:146px}
 .plan-tabs{gap:8px}.plan-tabs>button{min-height:44px;padding-inline:12px;gap:6px;font-size:13px;white-space:nowrap}.plan-tab-count{flex-shrink:0;font-size:11px}
-@media(max-width:420px){.plan-tabs{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.8fr) minmax(0,1.1fr);gap:6px}.plan-tabs>button{width:100%;padding-inline:8px;gap:5px;font-size:12px}.attendee-list{grid-template-columns:1fr}.discovery-home .swipe-card .featured-content{left:20px;right:20px}.plan-card>.plan-attendees{margin-inline:18px}}
+@media(max-width:420px){.plan-tabs{gap:6px;overflow-x:auto}.plan-tabs>button{flex:1 0 auto;min-width:max-content;padding-inline:10px;gap:5px;font-size:13px}.attendee-list{grid-template-columns:1fr}.discovery-home .swipe-card .featured-content{left:20px;right:20px}.plan-card>.plan-attendees{margin-inline:18px}}
+@media(min-width:900px){.plans-calendar{max-width:none;width:100%;padding:24px}.plans-calendar-grid{gap:8px}}
+
+@media(max-width:760px){.discovery-home .swipe-deck{--deck-height:clamp(600px,calc(100dvh - 210px),800px)}}

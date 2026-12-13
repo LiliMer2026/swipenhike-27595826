@@ -30,7 +30,7 @@ function Albums() {
   const [memoryPlan, setMemoryPlan] = useState<Meetup | null>(null);
   const fetchMemories = useServerFn(listMemories);
   const { data: memories = [], isError: memoriesError } = useQuery({ queryKey: ['memories', user?.id, 'album'], enabled: Boolean(user), queryFn: () => fetchMemories({ data: {} }), staleTime: 300000 });
-  const photos: AlbumPhoto[] = memories.length ? memories.map((item, index) => ({ key: item.id, url: item.url, label: `Tu foto ${index + 1}` })) : [...meetupImages];
+  const photos: AlbumPhoto[] = [...meetupImages, ...memories.map((item, index) => ({ key: item.id, url: item.url, label: `Tu foto ${index + 1}` }))];
   const imageOverrides = Object.fromEntries(memories.filter(item => item.is_story).map(item => [item.meetup_id, item.url]));
   const { data, isPending: plansPending, isError: plansError, refetch: retryPlans } = useQuery({
     queryKey: ['my-stories', user?.id], enabled: Boolean(user),
