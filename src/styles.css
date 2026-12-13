@@ -103,6 +103,7 @@
 .plan-sport-filter button{border-radius:30px}
 /* Albums grid: square photos, tall own stories. */
 .album-intro{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted-foreground);margin-bottom:16px}
+.album-create-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}.album-create-actions button{width:100%;border-radius:30px;min-width:0;padding-inline:12px}.album-plan-choices{display:grid;gap:10px}.album-plan-choices>button{display:grid;grid-template-columns:64px minmax(0,1fr) 18px;align-items:center;gap:12px;padding:10px;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--foreground);text-align:left;cursor:pointer}.album-plan-choices>button>img{width:64px;height:80px;object-fit:cover;border-radius:8px}.album-plan-choices>button>span{display:grid;gap:6px;min-width:0}.album-plan-choices b{font-weight:500;font-size:13px;overflow-wrap:anywhere}.album-plan-choices small{color:var(--muted-foreground);font-size:11px}.album-plan-choices>button>svg{width:18px;height:18px;color:var(--primary)}
 .album-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;grid-auto-flow:dense}
 .album-tile{position:relative;overflow:hidden;border-radius:8px;aspect-ratio:1;padding:0;border:0;background:var(--secondary);cursor:pointer;display:block;color:var(--photo)}
 .album-tile>img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
@@ -338,3 +339,7 @@
 @media(max-width:760px){.discovery-home .swipe-home-content{padding-bottom:76px}}
 
 .home-cover:focus{outline:none}
+
+/* Shared typography for filter chips and plan/request badges at every viewport. */
+:root{--tag-font-size:11px;--tag-font-weight:500;--tag-line-height:1.4}
+.filter-bar button,.discovery-home .filter-bar button,.plan-sport-filter button,.photo-badge,.small-image .photo-badge,.swipe-card .photo-badge,.discovery-home .swipe-card .photo-badge,.featured-badges .photo-badge,.small-women,.status-tag,.plan-badge,.request-pill,.album-badge{font-family:var(--font-sans);font-size:var(--tag-font-size);font-weight:var(--tag-font-weight);line-height:var(--tag-line-height);letter-spacing:0}

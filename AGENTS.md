@@ -64,3 +64,5 @@ use the editor.
 - Discover cover (`home-cover.tsx`, root shell, `/` only) renders before the app and folds straight into the sticky header on `coverSwipe`; keep the logo position stable, lock background focus/scroll, and show it once per app load.
 - Personal memories use `meetup-memories.functions.ts`, `meetup_memories` and the private `meetup-memories` bucket; only the uploader reads them, and only organizers or accepted members of completed plans may add them. Use signed URLs and `set_meetup_memory_story` for one story per person and plan.
 - Reuse `MemoriesPanel` for experience/organizer dialogs and `StoryViewer` image overrides for personal photos, so Albums and plan memories have the same view. `storyDismissSwipe` owns the downward-close rule; manual navigation stops autoplay without a pause button.
+- Albums creation actions reuse `MemoriesPanel` after choosing a completed own plan; invalidate the shared memories query so photos and story covers update across entry points.
+- Use the shared tag typography tokens for filter chips and status/photo badges so font size stays consistent across viewports.

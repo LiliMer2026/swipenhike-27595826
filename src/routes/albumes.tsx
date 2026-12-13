@@ -1,15 +1,17 @@
 import { useServerFn } from '@tanstack/react-start';
 import { listMemories } from '@/lib/meetup-memories.functions';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Images } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Images, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { StoryCanvas, StoryViewer } from '@/components/meetup-stories';
 import { useRitmoSession } from '@/components/ritmo-session';
+import { MemoriesPanel } from '@/components/meetup-memories';
+import { canAddMemory } from '@/lib/meetup-memories';
 import { supabase } from '@/integrations/supabase/client';
-import { meetupImages } from '@/lib/meetup-images';
+import { meetupImage, meetupImages } from '@/lib/meetup-images';
 import { dateLabel, ownStories, type Meetup } from '@/lib/meetups';
 import { pageMeta } from '@/lib/page-meta';
 
@@ -23,11 +25,13 @@ function Albums() {
   const { user } = useRitmoSession();
   const [photo, setPhoto] = useState<AlbumPhoto | null>(null);
   const [story, setStory] = useState<number | null>(null);
+  const [creating, setCreating] = useState<'photos' | 'story' | null>(null);
+  const [memoryPlan, setMemoryPlan] = useState<Meetup | null>(null);
   const fetchMemories = useServerFn(listMemories);
   const { data: memories = [], isError: memoriesError } = useQuery({ queryKey: ['memories', user?.id, 'album'], enabled: Boolean(user), queryFn: () => fetchMemories({ data: {} }), staleTime: 300000 });
   const photos: AlbumPhoto[] = memories.length ? memories.map((item, index) => ({ key: item.id, url: item.url, label: `Tu foto ${index + 1}` })) : [...meetupImages];
   const imageOverrides = Object.fromEntries(memories.filter(item => item.is_story).map(item => [item.meetup_id, item.url]));
-  const { data } = useQuery({
+  const { data, isPending: plansPending, isError: plansError, refetch: retryPlans } = useQuery({
     queryKey: ['my-stories', user?.id], enabled: Boolean(user),
     queryFn: async () => {
       const userId = user?.id ?? '';
@@ -41,6 +45,8 @@ function Albums() {
     },
   });
   const stories = data ?? [];
+  const completedPlans = stories.filter(plan => canAddMemory(plan.status, true, false));
+  const openCreation = (kind: 'photos' | 'story') => { setMemoryPlan(null); setCreating(kind); };
   // One tall story after every two square photos, so both formats share the grid.
   const tiles: Tile[] = [];
   let next = 0;
@@ -51,10 +57,19 @@ function Albums() {
   stories.slice(next).forEach((item, offset) => tiles.push({ kind: 'story', story: item, index: next + offset }));
   return <main className="page-content album-page"><div className="eyebrow">CAMINOS QUE SE QUEDAN CONTIGO</div><div className="album-heading"><h1>Álbumes · 2026</h1><Images/></div>
     <p className="album-intro">{stories.length ? `${stories.length} ${stories.length === 1 ? 'story tuyo' : 'stories tuyos'} entre las fotos.` : user ? 'Los stories de las quedadas que organizas o a las que vas aparecerán aquí, en formato alargado, entre las fotos.' : 'Entra para ver aquí los stories de tus quedadas, en formato alargado, entre las fotos.'}</p>
+    <div className="album-create-actions"><Button onClick={() => openCreation('photos')}><Plus/>Añadir fotos</Button><Button variant="outline" onClick={() => openCreation('story')}><Images/>Crear story</Button></div>
     <div className="album-grid">{tiles.map((tile, index) => tile.kind === 'photo'
       ? <button type="button" key={tile.photo.key} className="album-tile" onClick={() => setPhoto(tile.photo)} aria-label={`Ver foto: ${tile.photo.label}`}><img src={tile.photo.url} alt="" width={400} height={400} loading={index < 6 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'auto'}/></button>
       : <button type="button" key={`story-${tile.story.id}`} className="album-tile album-story" onClick={() => setStory(tile.index)} aria-label={`Ver tu story: ${tile.story.title}`}><StoryCanvas story={tile.story} {...(imageOverrides[tile.story.id] ? { image: imageOverrides[tile.story.id] } : {})}/><span className="album-story-label"><b>{tile.story.title}</b>{dateLabel(tile.story.starts_at)}</span></button>)}</div>
-    {memoriesError && <p role="alert">No pudimos cargar tus fotos personales.</p>}<p>{memories.length ? 'Tus fotos y stories personales. Solo tú puedes ver tus fotos.' : 'Puedes añadir tus fotos desde «Qué tal la quedada» en tus planes realizados.'}</p>
+    {memoriesError && <p role="alert">No pudimos cargar tus fotos personales.</p>}<p>{memories.length ? 'Tus fotos y stories personales. Solo tú puedes ver tus fotos.' : 'Añade tus fotos y crea un story de tus quedadas realizadas desde aquí o desde «Qué tal la quedada».'}</p>
+    <Dialog open={creating !== null} onOpenChange={open => { if (!open) { setCreating(null); setMemoryPlan(null); } }}><DialogContent className="experience-dialog"><DialogTitle>{creating === 'story' ? 'Crear story' : 'Añadir fotos'}</DialogTitle><DialogDescription>{memoryPlan ? memoryPlan.title : 'Elige una quedada realizada para añadir tus fotos y crear un story con los datos de la ruta.'}</DialogDescription>
+      {!user ? <><p>Entra para guardar tus recuerdos en tu álbum personal.</p><Button asChild><Link to="/auth">Entrar para añadir recuerdos <ArrowUpRight/></Link></Button></>
+        : memoryPlan ? <><Button variant="outline" size="sm" onClick={() => setMemoryPlan(null)}><ChevronLeft/>Cambiar quedada</Button><MemoriesPanel key={memoryPlan.id} meetup={memoryPlan}/></>
+        : plansPending ? <p>Cargando tus quedadas…</p>
+        : plansError ? <><p role="alert">No pudimos cargar tus quedadas.</p><Button variant="outline" onClick={() => void retryPlans()}>Volver a intentar</Button></>
+        : completedPlans.length ? <div className="album-plan-choices">{completedPlans.map(plan => <button type="button" key={plan.id} onClick={() => setMemoryPlan(plan)} aria-label={`Elegir quedada: ${plan.title}`}><img src={meetupImage(plan).url} alt="" width={64} height={80}/><span><b>{plan.title}</b><small>{dateLabel(plan.starts_at)} · {plan.sport === 'running' ? 'Running' : 'Trekking'}</small></span><ArrowUpRight aria-hidden="true"/></button>)}</div>
+        : <><p>Podrás añadir fotos cuando una quedada que organizaste o a la que te aceptaron esté marcada como realizada.</p><Button asChild variant="outline"><Link to="/mis-planes">Ver mis planes <ArrowUpRight/></Link></Button></>}
+    </DialogContent></Dialog>
     {photo && <PhotoCarousel photos={photos} start={photos.findIndex(item => item.key === photo.key)} onClose={() => setPhoto(null)}/>}
     {story !== null && <StoryViewer imageOverrides={imageOverrides} items={stories} start={story} onClose={() => setStory(null)}/>}
   </main>;

@@ -1,3 +1,5 @@
+- [x] Unificar tipografía y tamaño de tags de filtros y estados.
+- [x] Álbumes: añadir acceso para subir fotos o crear stories eligiendo una quedada realizada propia.
 - [x] Recortar espacio inferior de Descubrir conservando espacio para la navegación móvil.
 - [x] Refinar el logo de la portada y permitir saltarla directamente con swipe up.
 - [x] Stories: cierre con swipe down, sin botón de pausa y X alineada.
