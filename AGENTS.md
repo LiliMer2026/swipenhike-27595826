@@ -68,3 +68,5 @@ use the editor.
 - Use the shared tag typography tokens for filter chips and status/photo badges so font size stays consistent across viewports.
 
 - Finish swipe exits on transform completion, preserving release position; use keyed front cards and inert full-card previews for a seamless handoff.
+
+- Use `EditMeetup`/`editMeetup` with shared validation, ownership and free-place concurrency checks; keep card actions in one row with a secondary menu.

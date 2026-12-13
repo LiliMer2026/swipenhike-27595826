@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 
-export function PlanDateTime() {
+export function PlanDateTime({initialValue}:{initialValue?:string}={}) {
   const [date, setDate] = useState<Date>();
   const [today, setToday] = useState<Date>();
   const [calendarOpen, setCalendarOpen] = useState(false);
@@ -14,7 +14,7 @@ export function PlanDateTime() {
   const [time, setTime] = useState('');
   const [hour, setHour] = useState(9);
   const [minute, setMinute] = useState(0);
-  useEffect(() => { const value = new Date(); value.setHours(0, 0, 0, 0); setToday(value); }, []);
+  useEffect(() => { const value = new Date(); value.setHours(0, 0, 0, 0); setToday(value); if(initialValue){const initial=new Date(initialValue);setDate(initial);setTime(format(initial,'HH:mm'));setHour(initial.getHours());setMinute(initial.getMinutes());} }, [initialValue]);
   const timeValue = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
   return <fieldset className="plan-datetime"><legend>Fecha y hora</legend>
     <input data-testid="plan-start" type="hidden" name="starts_at" value={date && time ? `${format(date, 'yyyy-MM-dd')}T${time}` : ''}/>

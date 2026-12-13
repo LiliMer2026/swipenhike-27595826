@@ -5,9 +5,9 @@ import { templateImages, type MeetupImageKey } from '@/lib/meetup-images';
 import { profilePhotoError } from '@/lib/profile-photos';
 
 /** Cover choice when publishing: four templates for the activity, or a photo of your own. */
-export function MeetupImagePicker({ sport, value, onChange, file, onFile }: {
+export function MeetupImagePicker({ sport, value, onChange, file, onFile, currentImage }: {
   sport: string; value: MeetupImageKey | 'custom'; onChange: (value: MeetupImageKey | 'custom') => void;
-  file: File | null; onFile: (file: File) => void;
+  file: File | null; onFile: (file: File) => void; currentImage?: string;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState('');
@@ -24,9 +24,9 @@ export function MeetupImagePicker({ sport, value, onChange, file, onFile }: {
       onFile(next); onChange('custom');
     }}/>
     <div className="meetup-image-options">
-      {file && preview
+      {(file && preview) || currentImage
         ? <label className="meetup-image-option"><input type="radio" name="image_choice" value="custom" checked={value === 'custom'} onChange={() => onChange('custom')}/>
-            <img src={preview} alt="" width={160} height={200}/>
+            <img src={preview || currentImage} alt="" width={160} height={200}/>
             <span>Tu foto <button type="button" className="meetup-image-change" onClick={() => input.current?.click()}>Cambiar</button></span><Check className="image-selection-check" aria-hidden="true"/></label>
         : <button type="button" className="meetup-image-option meetup-image-upload" onClick={() => input.current?.click()}><ImagePlus aria-hidden="true"/><span>Subir foto propia</span></button>}
       {templateImages(sport).map(image => <label key={image.key} className="meetup-image-option">

@@ -2,7 +2,7 @@ import { createServerFn } from '@tanstack/react-start';
 import { publicClient } from './public-client.server';
 import { queryOptions } from '@tanstack/react-query';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
-import { meetupSchema, profileSchema } from './meetups';
+import { meetupSchema, profileSchema, editMeetupSchema, canEditMeetup, validEditedDate } from './meetups';
 import { z } from 'zod';
 import { ownsProfilePhoto } from './profile-photos';
 export const listMeetups=createServerFn({method:'GET'}).handler(async()=>{
@@ -39,4 +39,28 @@ export const archiveMeetup=createServerFn({method:'POST'}).middleware([requireSu
 export const leaveMeetup=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({id:z.uuid()})).handler(async({data,context})=>{
  const {error}=await context.supabase.rpc('leave_meetup',{request_id:data.id});
  if(error)throw new Error('No se pudo retirar. Solo puedes hacerlo antes de la quedada.');return true;
+});
+
+export const editMeetup=createServerFn({method:'POST'}).middleware([requireSupabaseAuth])
+ .inputValidator(z.object({id:z.uuid(),values:editMeetupSchema,expectedSpots:z.number(),expectedCarSpots:z.number()}))
+ .handler(async({data,context})=>{
+ const {data:existing,error:readError}=await context.supabase.from('meetups').select('*').eq('id',data.id).maybeSingle();
+ if(readError||!existing||!canEditMeetup(existing,context.userId))throw new Error('Solo puedes editar las quedadas que organizas.');
+ if(!validEditedDate(data.values.starts_at,existing.starts_at))throw new Error('Elige una fecha futura.');
+ const {data:profile}=await context.supabase.from('profiles').select('gender').eq('id',context.userId).single();
+ if(data.values.women_only&&profile?.gender!=='mujer')throw new Error('Solo las cuentas mujer pueden publicar esta quedada.');
+ const path=data.values.image_path;
+ if(path){
+  if(!ownsProfilePhoto(path,context.userId))throw new Error('La foto no pertenece a tu cuenta');
+  const {data:files,error}=await context.supabase.storage.from('meetup-images').list(context.userId,{search:path.split('/')[1]??'',limit:100});
+  if(error||!files?.some(file=>path===`${context.userId}/${file.name}`))throw new Error('No encontramos la foto que has subido');
+ }
+ const moved=data.values.location!==existing.location||data.values.zone!==existing.zone;
+ const {data:updated,error}=await context.supabase.from('meetups').update({...data.values,
+  starts_at:new Date(data.values.starts_at).toISOString(),image_key:data.values.image_key??existing.image_key,image_path:path??null,
+  trek_pace:data.values.sport==='trekking'?(data.values.trek_pace??'moderado'):null,
+  ...(moved?{lat:null,lng:null}:{})
+ }).eq('id',data.id).eq('organizer_id',context.userId).eq('spots',data.expectedSpots).eq('car_spots',data.expectedCarSpots).select('id').maybeSingle();
+ if(error||!updated)throw new Error('No se pudo guardar. Cierra y vuelve a abrir la edición para actualizar las plazas.');
+ return true;
 });

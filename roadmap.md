@@ -1,3 +1,5 @@
+- [x] Ocultar «Ver detalle» en las quedadas terminadas.
+- [x] Mis planes: abrir detalle y editar las quedadas propias, conservando solicitudes.
 - [x] Suavizar swipe lateral: salida continua y relevo de tarjeta, comprobar gestos y botones.
 - [x] Unificar tipografía y tamaño de tags de filtros y estados.
 - [x] Álbumes: añadir acceso para subir fotos o crear stories eligiendo una quedada realizada propia.
@@ -64,7 +66,8 @@
 - [ ] Quedadas reales: faltan datos confirmados; las visibles son ejemplos.
 - [ ] Emails de solicitudes y recordatorios: falta dominio/remitente confirmado.
 - [ ] Aviso legal definitivo: faltan responsable y contacto, y revisión jurídica.
-- [ ] Segunda fase aún no implementada: edición completa de quedadas y analítica de visitantes.
+- [ ] Segunda fase aún no implementada: analítica de visitantes.
 - [ ] Verificación de aceptación entre dos cuentas, moderación y feedback pendiente: las sesiones temporales expiraron durante la comprobación.
 - [ ] Retirar antes de lanzar los perfiles inventados (Paula, Inés), sus solicitudes las dos quedadas «ejemplo terminado» y la de «ejemplo rechazado».
 - [ ] Punto de salida exacto al publicar: hoy la distancia de las quedadas nuevas se calcula con la zona elegida (aproximada).
+- [x] Mis planes: unificar las acciones y evitar botones en dos niveles.

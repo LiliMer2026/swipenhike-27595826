@@ -345,3 +345,10 @@
 /* Shared typography for filter chips and plan/request badges at every viewport. */
 :root{--tag-font-size:11px;--tag-font-weight:500;--tag-line-height:1.4}
 .filter-bar button,.discovery-home .filter-bar button,.plan-sport-filter button,.photo-badge,.small-image .photo-badge,.swipe-card .photo-badge,.discovery-home .swipe-card .photo-badge,.featured-badges .photo-badge,.small-women,.status-tag,.plan-badge,.request-pill,.album-badge{font-family:var(--font-sans);font-size:var(--tag-font-size);font-weight:var(--tag-font-weight);line-height:var(--tag-line-height);letter-spacing:0}
+
+.plan-card-foot.plan-management{display:grid;gap:12px}
+.plan-management-actions{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.plan-management-actions>button:last-child{width:34px;height:34px;margin-left:auto;flex-shrink:0}
+.edit-plan-dialog{max-width:760px;max-height:calc(100dvh - 32px);overscroll-behavior:contain;touch-action:pan-y}
+.edit-plan-actions{display:flex;gap:8px;justify-content:flex-end}
+@media(max-width:760px){.edit-plan-dialog{padding:24px 18px}.edit-plan-dialog .two-cols{grid-template-columns:minmax(0,1fr)}.edit-plan-actions>button{flex:1}.plan-management-actions>button{min-width:0}}
