@@ -74,3 +74,6 @@
 - [ ] Retirar antes de lanzar los perfiles inventados (Paula, Inés), sus solicitudes las dos quedadas «ejemplo terminado» y la de «ejemplo rechazado».
 - [ ] Punto de salida exacto al publicar: hoy la distancia de las quedadas nuevas se calcula con la zona elegida (aproximada).
 - [x] Mis planes: unificar las acciones y evitar botones en dos niveles.
+- [ ] Invitaciones: cualquier persona apuntada (organiza o aceptada) invita a otra; la invitada acepta (envía solicitud) o rechaza desde la pestaña Invitaciones.
+- [ ] Alinear «Ver detalle» y «Retirar solicitud» en una fila bajo el texto descriptivo de cada solicitud.
+- [ ] Alinear «¿Qué tal la quedada?» y «Eliminar de mi lista» en una misma fila.

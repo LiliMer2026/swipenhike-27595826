@@ -385,3 +385,6 @@
 .filter-place-list li{padding:12px;font-size:12px;border-radius:8px;cursor:pointer}
 .filter-place-list li:hover,.filter-place-list li[aria-selected=true]{background:var(--accent);color:var(--accent-foreground)}
 @media(max-width:760px){.discovery-home .expanded-filters .filter-place{grid-column:1/-1}}
+.plan-tabs>button{min-width:0;padding-inline:8px}
+.plan-request-foot>p{order:-1}
+.plan-request-foot>button,.plan-request-foot>a{flex:1 1 0;min-width:0;height:40px}
