@@ -78,6 +78,13 @@
       "when": 1797168485930,
       "tag": "0010_dismiss_own_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797168544571,
+      "tag": "0011_archive_own_finished_meetups",
+      "breakpoints": true
     }
   ]
 }

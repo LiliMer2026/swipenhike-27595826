@@ -3,7 +3,7 @@ import { useEffect,useState,type ReactNode } from 'react';
 import { ArrowUpRight,Check,Clock,Trash2,X } from 'lucide-react';
 import { useMutation } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
-import { removeRequest } from '@/lib/meetups.functions';
+import { archiveMeetup,removeRequest } from '@/lib/meetups.functions';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { useRitmoSession } from '@/components/ritmo-session';
@@ -43,15 +43,17 @@ function Plans(){
     setPlans(p.data||[]);setRequests(r.data||[]);setLinks(Object.fromEntries((l.data||[]).map(v=>[v.meetup_id,v.whatsapp_url])));setLoading(false);
   }
   useEffect(()=>{void load();},[user?.id]);
+  const archive=useServerFn(archiveMeetup);
+  const archiving=useMutation({mutationFn:archive,onSuccess:async()=>{toast.success('Quedada quitada de tu lista.');await load();},onError:error=>toast.error(error instanceof Error?error.message:'No se pudo quitar.')});
   const remove=useServerFn(removeRequest);
   const removing=useMutation({mutationFn:remove,onSuccess:async()=>{toast.success('Solicitud eliminada.');await load();},onError:error=>{toast.error(error instanceof Error?error.message:'No se pudo eliminar.');}});
   if(!user)return <main className="page-content"><div className="eyebrow">CAMINOS POR COMPARTIR</div><h1>Tu próxima historia empieza aquí.</h1><p>Entra para ver tus solicitudes y gestionar tus quedadas.</p><Button asChild><Link to="/auth">Entrar <ArrowUpRight/></Link></Button></main>;
   const now=Date.now();
-  const allOwned=plans.filter(p=>p.organizer_id===user.id);
+  const allOwned=plans.filter(p=>p.organizer_id===user.id&&!p.organizer_archived_at);
   const owned=allOwned.filter(p=>sport==='todos'||p.sport===sport);
   const mine=requests.filter(r=>r.profile_id===user.id&&!r.dismissed_at);
   const going=new Set(mine.filter(r=>r.status==='pendiente'||r.status==='aceptada').map(r=>r.meetup_id));
-  const upcoming=upcomingPlans(plans.filter(p=>p.organizer_id===user.id||going.has(p.id)));
+  const upcoming=upcomingPlans(plans.filter(p=>(p.organizer_id===user.id&&!p.organizer_archived_at)||going.has(p.id)));
   const update=async(id:string,status:string)=>{const {error}=await supabase.from('meetups').update({status}).eq('id',id);if(error)toast.error('No se pudo actualizar');else await load();};
   const requestsTab=mine.length===0
     ?<div className="empty-state"><h3>Todavía no has pedido unirte a ningún plan.</h3><Button asChild><Link to="/">Descubrir quedadas <ArrowUpRight/></Link></Button></div>
@@ -78,6 +80,7 @@ function Plans(){
             {stage==='terminada'&&p.status!=='realizada'&&<Button size="sm" onClick={()=>void update(p.id,'realizada')}>Marcar realizada</Button>}
             {stage==='proxima'&&<><Button size="sm" variant="outline" onClick={()=>void update(p.id,p.status==='cerrada'?'activa':'cerrada')}>{p.status==='cerrada'?'Reabrir':'Cerrar inscripciones'}</Button><Button size="sm" variant="outline" onClick={()=>{if(window.confirm('¿Cancelar esta quedada?'))void update(p.id,'cancelada');}}>Cancelar</Button></>}
           </div>}
+          {stage!=='proxima'&&<div className="plan-card-foot"><Button size="sm" variant="outline" disabled={archiving.isPending} onClick={()=>{if(window.confirm('¿Quitar esta quedada de tu lista? Se conservarán el histórico y las valoraciones.'))archiving.mutate({data:{id:p.id}});}}><Trash2/>Eliminar de mi lista</Button></div>}
           <div className="plan-requests"><h4>{stage==='terminada'?'Quién se apuntó':'Solicitudes recibidas'}<span>{received.length}</span>{stage==='proxima'&&pending>0&&<em>{pending} por responder</em>}</h4>
             {received.length===0?<p className="plan-requests-empty">{stage==='proxima'?'Todavía no ha llegado ninguna solicitud.':'Nadie pidió unirse.'}</p>
             :<ul>{received.map(r=>{const name=names[r.profile_id]||'Perfil no disponible';return <li key={r.id} className={`request-item request-item-${r.status}`}>

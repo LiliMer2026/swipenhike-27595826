@@ -56,3 +56,4 @@ use the editor.
 - Keep join-request transport choices and their labels in `src/lib/meetups.ts` (`transportOptions`, `transportLabel`) so the request form and the organizer view never drift apart.
 - Group My plans with `planStage` from `src/lib/plan-calendar.ts` and render each plan as one `PlanCard` holding its requests, so ownership stays visible.
 - Remove requests from the sender's list via authenticated `removeRequest` and `dismiss_request` (`dismissed_at`), never physical deletion, so organizer attendance and review eligibility are preserved; allow rejected or past/cancelled plans only.
+- Remove finished/cancelled organized plans only from the organizer’s list with `archiveMeetup` and `archive_my_meetup` (`organizer_archived_at`), preserving participant lists and history.

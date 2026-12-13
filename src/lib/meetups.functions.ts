@@ -28,3 +28,8 @@ export const removeRequest=createServerFn({method:'POST'}).middleware([requireSu
  const {error}=await context.supabase.rpc('dismiss_request',{request_id:data.id});
  if(error)throw new Error('Solo puedes eliminar solicitudes rechazadas o de quedadas terminadas o canceladas.');return true;
 });
+
+export const archiveMeetup=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({id:z.uuid()})).handler(async({data,context})=>{
+ const {error}=await context.supabase.rpc('archive_my_meetup',{meetup_id:data.id});
+ if(error)throw new Error('Solo puedes quitar tus quedadas terminadas o canceladas.');return true;
+});

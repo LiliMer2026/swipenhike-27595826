@@ -1,5 +1,5 @@
 # Swipe & Hike
-- [x] Solicitud rechazada de ejemplo; quitar rechazadas y terminadas de Mis solicitudes sin perder histórico ni valoraciones.
+- [x] Solicitud rechazada de ejemplo; quitar rechazadas y terminadas de Mis solicitudes y terminadas de Organizo sin perder histórico ni valoraciones.
 - [x] «Mejor no» en el aviso de ritmo cierra el plan y lo descarta.
 - [x] Mis planes: una tarjeta por quedada con sus solicitudes dentro, agrupadas por próximas/terminadas, y estados aceptada/pendiente/rechazada bien diferenciados.
 - [x] Dos quedadas terminadas de ejemplo (una organizada por Lili, otra a la que fue) para ver las valoraciones.

@@ -117,6 +117,7 @@ export type Database = {
           image_key: string
           image_path: string | null
           location: string
+          organizer_archived_at: string | null
           organizer_id: string | null
           organizer_name: string
           pace: number
@@ -142,6 +143,7 @@ export type Database = {
           image_key?: string
           image_path?: string | null
           location: string
+          organizer_archived_at?: string | null
           organizer_id?: string | null
           organizer_name?: string
           pace?: number
@@ -166,6 +168,7 @@ export type Database = {
           image_key?: string
           image_path?: string | null
           location?: string
+          organizer_archived_at?: string | null
           organizer_id?: string | null
           organizer_name?: string
           pace?: number
@@ -498,6 +501,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      archive_my_meetup: { Args: { meetup_id: string }; Returns: undefined }
       can_review: {
         Args: { m_id: string; target_id: string }
         Returns: boolean
