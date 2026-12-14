@@ -606,7 +606,7 @@
 @media(max-width:420px){.plan-tabs{gap:6px;overflow-x:auto}.plan-tabs>button{flex:1 0 auto;min-width:max-content;padding-inline:10px;gap:5px;font-size:13px}.attendee-list{grid-template-columns:1fr}.discovery-home .swipe-card .featured-content{left:20px;right:20px}.plan-card>.plan-attendees{margin-inline:18px}}
 @media(min-width:900px){.plans-calendar{max-width:none;width:100%;padding:24px}.plans-calendar-grid{gap:8px}}
 
-@media(max-width:760px){.discovery-home .swipe-deck{--deck-height:clamp(600px,calc(100dvh - 210px),800px)}}
+@media(max-width:760px){.discovery-home .swipe-deck{--deck-height:clamp(400px,calc(100dvh - 330px),520px)}}
 
 /* Compact My plans: keep the extended plan information in its detail. */
 .plan-card-head{position:relative;display:grid;grid-template-columns:100px minmax(0,1fr);gap:14px;padding:16px;align-items:center}
@@ -631,3 +631,10 @@
 .detail-cover{display:block;width:100%;height:180px;object-fit:cover;border-radius:10px}
 .discovery-home .swipe-card .featured-content{bottom:112px}
 @media(max-width:420px){.plan-card-head{grid-template-columns:80px minmax(0,1fr);gap:12px}.plan-card-cover{height:96px}.plan-card-copy h3{font-size:18px}.detail-cover{height:156px}}
+
+@media(max-width:760px){.discovery-home .swipe-card .featured-content h2{font-size:clamp(26px,7.5vw,32px);line-height:1.08}.discovery-home .swipe-card .featured-date{margin-bottom:8px}.discovery-home .swipe-card .featured-content>p{margin-top:10px}.discovery-home .swipe-card .featured-stats{padding:12px 0 0;margin-top:4px}.discovery-home .swipe-card .featured-content{bottom:96px}}
+
+.memory-grid>article:has(.memory-actions){grid-column:1/-1}.memory-grid>article:has(.memory-actions) .memory-photo{max-width:200px}.memory-grid>article>.memory-actions{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}.memory-grid>article>.memory-actions>button{width:auto;flex:0 1 auto;min-width:0;white-space:nowrap;padding-inline:12px}.memory-grid>article>.memory-actions>button[aria-label^="Eliminar"]{width:38px;flex:0 0 38px;padding:0}.memory-visibility{font-size:12px;line-height:1.5;padding-top:8px}
+@media(max-width:370px){.memory-grid>article>.memory-actions{gap:4px}.memory-grid>article>.memory-actions>button{font-size:12px;padding-inline:8px}}
+
+.memory-grid>article>.memory-actions>button:first-child{flex:0 0 auto;width:auto}.memory-grid>article>.memory-actions>button:last-child:not([aria-label^="Eliminar"]){width:auto;height:38px;flex:0 0 auto}.memory-grid>article>.memory-actions>button[aria-label^="Eliminar"]{height:38px}

@@ -1,3 +1,4 @@
+import { AuthLink } from '@/components/auth-link';
 import { createFileRoute,Link } from '@tanstack/react-router';
 import { useEffect,useState,type ReactNode } from 'react';
 import { ArrowUpRight,Check,Clock,Hourglass,LogOut,Trash2,Undo2,X,Pencil,Ellipsis,Link2,UserPlus } from 'lucide-react';
@@ -67,7 +68,7 @@ function Plans(){
   const leaving=useMutation({mutationFn:leave,onSuccess:async()=>{toast.success('Solicitud retirada.');await load();},onError:error=>{toast.error(error instanceof Error?error.message:'No se pudo retirar.');}});
   const remove=useServerFn(removeRequest);
   const removing=useMutation({mutationFn:remove,onSuccess:async()=>{toast.success('Solicitud eliminada.');await load();},onError:error=>{toast.error(error instanceof Error?error.message:'No se pudo eliminar.');}});
-  if(!user)return <main className="page-content"><div className="eyebrow">CAMINOS POR COMPARTIR</div><h1>Tu próxima historia empieza aquí.</h1><p>Entra para ver tus solicitudes y gestionar tus quedadas.</p><Button asChild><Link to="/auth">Entrar <ArrowUpRight/></Link></Button></main>;
+  if(!user)return <main className="page-content"><div className="eyebrow">CAMINOS POR COMPARTIR</div><h1>Tu próxima historia empieza aquí.</h1><p>Entra para ver tus solicitudes y gestionar tus quedadas.</p><Button asChild><AuthLink>Entrar <ArrowUpRight/></AuthLink></Button></main>;
   const now=Date.now();
   const allOwned=plans.filter(p=>p.organizer_id===user.id&&!p.organizer_archived_at);
   const owned=allOwned.filter(p=>sport==='todos'||p.sport===sport);

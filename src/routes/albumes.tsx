@@ -1,3 +1,4 @@
+import { AuthLink } from '@/components/auth-link';
 import { useServerFn } from '@tanstack/react-start';
 import { listMemories } from '@/lib/meetup-memories.functions';
 import { createFileRoute, Link } from '@tanstack/react-router';
@@ -66,7 +67,7 @@ function Albums() {
       : <button type="button" key={`story-${tile.story.id}`} className="album-tile album-story" onClick={() => setStory(tile.index)} aria-label={`Ver tu story: ${tile.story.title}`}><StoryCanvas story={tile.story} {...(imageOverrides[tile.story.id] ? { image: imageOverrides[tile.story.id] } : {})}/><span className="album-story-label"><b>{tile.story.title}</b>{dateLabel(tile.story.starts_at)}</span></button>)}</div>
     {memoriesError && <p role="alert">No pudimos cargar tus fotos personales.</p>}<p>{memories.length ? 'Tus fotos son privadas. Solo los stories que publiques se comparten en la app.' : 'Añade tus fotos y crea un story de tus quedadas realizadas desde aquí o desde «Qué tal la quedada».'}</p>
     <Dialog open={creating !== null} onOpenChange={open => { if (!open) { setCreating(null); setMemoryPlan(null); } }}><DialogContent className="experience-dialog"><DialogTitle>{creating === 'story' ? 'Crear story' : 'Añadir fotos'}</DialogTitle><DialogDescription>{memoryPlan ? memoryPlan.title : 'Elige una quedada realizada para añadir tus fotos y crear un story con los datos de la ruta.'}</DialogDescription>
-      {!user ? <><p>Entra para guardar tus recuerdos en tu álbum personal.</p><Button asChild><Link to="/auth">Entrar para añadir recuerdos <ArrowUpRight/></Link></Button></>
+      {!user ? <><p>Entra para guardar tus recuerdos en tu álbum personal.</p><Button asChild><AuthLink>Entrar para añadir recuerdos <ArrowUpRight/></AuthLink></Button></>
         : memoryPlan ? <><Button variant="outline" size="sm" onClick={() => setMemoryPlan(null)}><ChevronLeft/>Cambiar quedada</Button><MemoriesPanel key={memoryPlan.id} meetup={memoryPlan}/></>
         : plansPending ? <p>Cargando tus quedadas…</p>
         : plansError ? <><p role="alert">No pudimos cargar tus quedadas.</p><Button variant="outline" onClick={() => void retryPlans()}>Volver a intentar</Button></>

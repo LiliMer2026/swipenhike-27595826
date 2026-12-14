@@ -15,7 +15,8 @@ const steps = [
 
 /** Immersive entrance to Discover: a full-screen cover; swiping up plays the photo-grid animation and the cover folds into the fixed header. Shown once per app load. */
 export function HomeCover() {
-  const path = useLocation().pathname;
+  const location = useLocation();
+  const path = location.pathname;
   const hydrated = useHydrated();
   const cover = useRef<HTMLElement>(null);
   const [phase, setPhase] = useState<Phase>('idle');
@@ -23,7 +24,8 @@ export function HomeCover() {
   const [pull, setPull] = useState(0);
   const drag = useRef<{ id: number; x: number; y: number; captured: boolean } | null>(null);
   const enter = useRef<HTMLButtonElement>(null);
-  const open = path === '/' && phase !== 'done';
+  const returning = location.hash === 'resume' || location.hash.startsWith('plan=');
+  const open = path === '/' && phase !== 'done' && !returning;
   useEffect(() => {
     if (!open) return;
     const root = document.documentElement;

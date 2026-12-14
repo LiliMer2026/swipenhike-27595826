@@ -159,3 +159,6 @@
 - [x] Refinar el movimiento del logo sin cambiar la cuadrícula de entrada; comprobado en móvil, escritorio, Saltar y movimiento reducido.
 - [x] Mostrar el perfil de quien organiza en Mis solicitudes; comprobada la apertura del perfil en móvil.
 - [x] Portada: descripción y tres pasos manuales antes de la cuadrícula; comprobados gestos, Saltar y movimiento reducido en móvil y ordenador.
+- [x] Reducir la altura de las tarjetas móviles sin solapar texto ni botones y comprobar filtros.
+- [x] Volver al mismo plan o pantalla después del registro, conservando filtros (retorno con sesión comprobado; Google y email reales no ejercitados).
+- [x] Alinear Ver story, Eliminar y Publicar en una misma fila.

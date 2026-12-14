@@ -1,6 +1,6 @@
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, useNavigate, useLocation } from '@tanstack/react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Compass, Footprints, Mountain, ShieldCheck, SlidersHorizontal } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MeetupDetail } from '@/components/meetup-detail';
@@ -41,6 +41,12 @@ function Discover() {
   const [detail, setDetail] = useState<Meetup | null>(null);
   const [join, setJoin] = useState(false);
   const [more, setMore] = useState(false);
+  const location = useLocation();
+  useEffect(() => {
+    const id = new URLSearchParams(location.hash).get('plan');
+    const item = id ? meetups.find(plan => plan.id === id) : undefined;
+    if (item) { setDetail(item); setJoin(true); setPassed(items.slice(0, items.findIndex(plan => plan.id === id)).map(plan => plan.id)); }
+  }, [location.hash, meetups]);
   function update(next: Partial<typeof filters>) { void navigate({ search: prev => ({ ...prev, ...next }), replace: true }); }
   function open(item: Meetup, joining: boolean) { setDetail(item); setJoin(joining); }
   return <main className="discovery-home"><img className="discovery-backdrop" src={mountain.url} alt=""/><div className="discovery-wash"/><section className="swipe-home-content"><div className="discovery-title"><div><span className="eyebrow">MADRID · SIERRA DE MADRID</span><h1>Tu gente.<br/><em>Tu próximo camino.</em></h1></div><span className="discovery-signature">Swipe & Hike.</span></div><MeetupStories items={items} onDetail={item => open(item, false)}/><div className="filter-bar"><div className="sport-filters">{(['todos', 'running', 'trekking'] as const).map(sport => <Button key={sport} variant={filters.sport === sport ? 'default' : 'ghost'} onClick={() => update({ sport })}>{sport === 'todos' ? <Compass/> : sport === 'running' ? <Footprints/> : <Mountain/>}{sport === 'todos' ? 'Todos' : sport === 'running' ? 'Running' : 'Trekking'}</Button>)}</div><div className="other-filters"><Button variant={filters.women ? 'women' : 'outline'} onClick={() => update({ women: !filters.women })}><ShieldCheck/>Solo mujeres</Button><Button variant={extra ? 'default' : 'outline'} size="icon" className="filters-toggle" title="Filtros" aria-label={extra ? `Filtros · ${extra} activos` : 'Filtros'} aria-expanded={more} onClick={() => setMore(value => !value)}><SlidersHorizontal/>{extra > 0 && <span aria-hidden="true">{extra}</span>}</Button></div></div>{more && <div className="expanded-filters">

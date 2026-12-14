@@ -68,3 +68,6 @@ use the editor.
 - Finish swipe exits on transform completion, preserving release position; use keyed front cards and inert full-card previews for a seamless handoff.
 
 - Use `EditMeetup`/`editMeetup` with shared validation, ownership, completed-plan guard and free-place concurrency checks; keep actions in one row.
+
+- Use `AuthLink` and `auth-return.ts` for safe sign-in returns; restore discovery plans from the hash.
+- Keep memory actions in one row; publish explicitly, separately from the draft.

@@ -1,3 +1,4 @@
+import { AuthLink } from '@/components/auth-link';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -56,7 +57,7 @@ function Profile() {
   useEffect(() => { if (form.current) { saved.current = snapshot(form.current); setDirty(false); } }, [profile?.id, user?.id]);
   const save = useServerFn(saveProfile); const saving = useMutation({ mutationFn: save });
   const remove = useServerFn(deleteAccount); const query = useQueryClient(); const navigate = useNavigate();
-  if (!user) return <main className="page-content"><div className="eyebrow">TU PUNTO DE PARTIDA</div><h1>Tu ritmo cuenta.</h1><p>Entra para completar tu perfil y conocer a gente de tu nivel.</p><Button asChild><Link to="/auth">Entrar <ArrowUpRight/></Link></Button></main>;
+  if (!user) return <main className="page-content"><div className="eyebrow">TU PUNTO DE PARTIDA</div><h1>Tu ritmo cuenta.</h1><p>Entra para completar tu perfil y conocer a gente de tu nivel.</p><Button asChild><AuthLink>Entrar <ArrowUpRight/></AuthLink></Button></main>;
   return <main className="page-content"><div className="eyebrow">TU PUNTO DE PARTIDA</div><h1>{profile?.name ? `Hola, ${profile.name}.` : 'Vamos a conocernos.'}</h1><p>Un poco sobre ti, muchos caminos por delante.</p>
     {profile && <div className="profile-summary"><ProfilePhoto userId={user.id} path={profile.avatar_path} name={profile.name} onSaved={refresh}/><div><b>{profile.name}</b><p>{profile.pace} min/km · Última ruta: {profile.last_km} km, {profile.last_elevation} m</p>{profile.zone && <p className="profile-zone"><MapPin size={13}/>{profile.zone}</p>}</div></div>}
     <form ref={form} key={profile?.id || 'new'} className="form-grid two-cols profile-form" onChange={event => setDirty(hasProfileChanges(saved.current, snapshot(event.currentTarget)))} onSubmit={async e => {

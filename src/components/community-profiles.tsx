@@ -1,3 +1,4 @@
+import { AuthLink } from '@/components/auth-link';
 import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
@@ -32,7 +33,7 @@ export function CommunityProfiles() {
   const fetchPeople = useServerFn(listCompatibleProfiles);
   const people = useQuery({ queryKey: ['compatible-profiles', user?.id], enabled: Boolean(user), queryFn: () => fetchPeople(), staleTime: 300000 });
   return <section className="community-profiles" aria-labelledby="community-profiles-title"><h2 id="community-profiles-title">Perfiles compatibles contigo</h2>
-    {!user ? <><p>Entra para descubrir gente de tu ritmo e invitarla a tus rutas.</p><Button asChild><Link to="/auth">Entrar <ArrowUpRight/></Link></Button></>
+    {!user ? <><p>Entra para descubrir gente de tu ritmo e invitarla a tus rutas.</p><Button asChild><AuthLink>Entrar <ArrowUpRight/></AuthLink></Button></>
     : people.isPending ? <p>Buscando gente de tu ritmo…</p>
     : people.isError ? <><p role="alert">No pudimos cargar los perfiles compatibles.</p><Button variant="outline" onClick={() => void people.refetch()}>Volver a intentar</Button></>
     : !people.data.hasProfile ? <><p>Completa tu perfil para encontrar gente de tu ritmo.</p><Button asChild><Link to="/perfil">Completar perfil <ArrowUpRight/></Link></Button></>
