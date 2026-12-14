@@ -17,12 +17,19 @@ function pointer(node: HTMLElement, type: string, x: number, y: number) {
   const event = new Event(type, { bubbles: true });
   Object.defineProperties(event, {
     clientX: { value: x }, clientY: { value: y }, pointerId: { value: 1 },
-    pointerType: { value: 'touch' }, isPrimary: { value: true },
+    pointerType: { value: 'mouse' }, isPrimary: { value: true }, button: { value: 0 },
   });
   fireEvent(node, event);
 }
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+function touch(node: HTMLElement, type: string, x: number, y: number) {
+  const point = { identifier: 1, clientX: x, clientY: y };
+  const event = new Event(type, { bubbles: true, cancelable: true });
+  Object.defineProperties(event, { touches: { value: type === 'touchend' ? [] : [point] }, changedTouches: { value: [point] } });
+  fireEvent(node, event);
+  return event;
+}
 describe('Scroll sobre una tarjeta de Descubrir', () => {
   function setup() {
     const onDetail = vi.fn();
@@ -54,5 +61,32 @@ describe('Scroll sobre una tarjeta de Descubrir', () => {
     expect(card).toHaveClass('is-dragging');
     pointer(card, 'pointercancel', 230, 304);
     expect(card).not.toHaveClass('is-dragging');
+  });
+  it('mantiene el swipe táctil aunque Safari cancele los eventos pointer', () => {
+    const { card } = setup();
+    touch(card, 'touchstart', 180, 300);
+    const cancellation = new Event('pointercancel', { bubbles: true });
+    Object.defineProperty(cancellation, 'pointerType', { value: 'touch' });
+    fireEvent(card, cancellation);
+    const move = touch(card, 'touchmove', 120, 308);
+    expect(move.defaultPrevented).toBe(true);
+    expect(card).toHaveClass('is-dragging');
+    expect(card.style.getPropertyValue('--drag-x')).toBe('-60px');
+  });
+  it('no bloquea ni sustituye el scroll táctil vertical', () => {
+    const { card, scroll } = setup();
+    touch(card, 'touchstart', 180, 300);
+    const move = touch(card, 'touchmove', 183, 230);
+    expect(move.defaultPrevented).toBe(false);
+    expect(card).not.toHaveClass('is-dragging');
+    expect(scroll).not.toHaveBeenCalled();
+  });
+  it('no confunde el temblor inicial diagonal con scroll cuando después se desliza de lado', () => {
+    const { card } = setup();
+    touch(card, 'touchstart', 180, 300);
+    touch(card, 'touchmove', 171, 311);
+    const move = touch(card, 'touchmove', 120, 314);
+    expect(move.defaultPrevented).toBe(true);
+    expect(card.style.getPropertyValue('--drag-x')).toBe('-60px');
   });
 });

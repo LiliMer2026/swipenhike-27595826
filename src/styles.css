@@ -606,7 +606,7 @@
 @media(max-width:420px){.plan-tabs{gap:6px;overflow-x:auto}.plan-tabs>button{flex:1 0 auto;min-width:max-content;padding-inline:10px;gap:5px;font-size:13px}.attendee-list{grid-template-columns:1fr}.discovery-home .swipe-card .featured-content{left:20px;right:20px}.plan-card>.plan-attendees{margin-inline:18px}}
 @media(min-width:900px){.plans-calendar{max-width:none;width:100%;padding:24px}.plans-calendar-grid{gap:8px}}
 
-.discovery-home .swipe-card,.discovery-home .swipe-card-detail{touch-action:pan-y pinch-zoom}
+.discovery-home .swipe-card,.discovery-home .swipe-card-detail{touch-action:auto}
 @media(max-width:760px){.discovery-home .swipe-deck{--deck-height:clamp(400px,calc(100svh - 330px),520px)}}
 
 /* Compact My plans: keep the extended plan information in its detail. */

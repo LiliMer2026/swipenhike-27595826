@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application architecture
-- Keep swipe gestures in a dedicated discovery component with pointer capture and cancellation cleanup; test width-aware thresholds and horizontal dominance in a helper so touch and buttons share the same decision flow.
+- Keep discovery gestures dedicated with shared width-aware decisions and cleanup for touch and buttons.
 - Keep deterministic story photo and decorative path selection in `src/lib/story-presentation.ts`, separate from actual meetup data; never present illustrative paths as verified routes.
 - Use `src/lib/meetups.ts` for shared validation and eligibility rules so forms and tests share one contract.
 - Keep app mutations in authenticated `meetups.functions.ts`; enforce ownership and private link visibility in database policies.
@@ -58,7 +58,7 @@ use the editor.
 - Keep filter rules (bands, `matchesPlace`, `paceLevel`, waiting list) in `src/lib/meetups.ts`, day math in `plan-calendar.ts`, distance in `src/lib/geo.ts`; position stays in component state. Trek pace keeps stored values, labels only change.
 - The database sets waiting list vs pending (`guard_request`); withdrawing uses `leave_meetup`, which promotes the oldest waiting request. Never set request status from the client.
 - Plan share page is `/quedada/$id` via `getMeetup` and the anonymous `publicClient()`; never share the private WhatsApp link.
-- Discovery card size lives in `.discovery-home .swipe-deck` (page scrolls; `.swipe-card` uses `touch-action: none`).
+- Use stable mobile height and non-passive touchmove for horizontal swipes; leave vertical scroll native to avoid Safari cancellation and jumps.
 - Discover cover (`home-cover.tsx`, root shell, `/` only) renders before the app and folds into the sticky header on `coverSwipe`; advance from the grid on `ob-tile-out` and finish on the cover's collapse animation to restore focus/scroll. Keep the logo centered, scale it with transforms rather than font-size, and fade it before collapse to avoid reflow and chasing the shrinking cover; show the cover once per app load.
 - Personal memories use `meetup-memories.functions.ts`, `meetup_memories` and the private `meetup-memories` bucket; only the uploader reads them, and only organizers or accepted members of completed plans may add them. Use signed URLs and `set_meetup_memory_story` for one story per person and plan.
 - Reuse `MemoriesPanel` for experience/organizer dialogs and `StoryViewer` image overrides for personal photos, so Albums and plan memories have the same view. `storyDismissSwipe` owns the downward-close rule; manual navigation stops autoplay without a pause button.

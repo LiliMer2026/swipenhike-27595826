@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useEffectEvent, useRef, useState, type CSSProperties } from 'react';
 import { Car, Clock, Footprints, Heart, MapPin, Mountain, RotateCcw, ShieldCheck, Thermometer, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { dateLabel, durationLabel, isFull, timeLabel, type Meetup } from '@/lib/meetups';
@@ -51,6 +51,65 @@ export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo,
       timer.current = setTimeout(finishExit, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450);
     });
   }
+  const finishTouch = useEffectEvent((dx: number, dy: number, axis: SwipeAxis | null, width: number) => {
+    if (!current || locked.current) return;
+    const decision = axis === 'horizontal' ? swipeGesture(dx, 0, width) : null;
+    if (decision) decide(decision, dx);
+    else {
+      resetGesture();
+      if (Math.hypot(dx, dy) <= 8 && !suppressDetail.current) {
+        suppressDetail.current = true;
+        onDetail(current);
+      }
+    }
+  });
+  useEffect(() => {
+    const node = card.current;
+    if (!node || !current) return;
+    const meetupId = current.id;
+    const width = () => node.clientWidth;
+    let touch: { id: number; x: number; y: number; axis: SwipeAxis | null } | null = null;
+    function start(event: TouchEvent) {
+      if (locked.current || event.touches.length !== 1) { touch = null; return; }
+      const point = event.touches[0];
+      if (!point) return;
+      suppressDetail.current = false;
+      touch = { id: point.identifier, x: point.clientX, y: point.clientY, axis: null };
+    }
+    function move(event: TouchEvent) {
+      if (!touch || locked.current) return;
+      if (event.touches.length !== 1) { touch = null; suppressDetail.current = true; resetGesture(); return; }
+      const point = Array.from(event.touches).find(point => point.identifier === touch?.id);
+      if (!point) return;
+      const dx = point.clientX - touch.x, dy = point.clientY - touch.y;
+      if (Math.hypot(dx, dy) > 8) suppressDetail.current = true;
+      touch.axis ??= swipeAxis(dx, dy);
+      if (touch.axis !== 'horizontal') return;
+      // A non-passive touch listener can reserve a sideways gesture on Safari,
+      // even when its pointer stream is cancelled. Vertical scroll remains native.
+      if (event.cancelable) event.preventDefault();
+      setMotion({ id: meetupId, x: dx, dragging: true });
+    }
+    function end(event: TouchEvent) {
+      const active = touch;
+      touch = null;
+      if (!active) return;
+      const point = Array.from(event.changedTouches).find(point => point.identifier === active.id);
+      if (!point) return;
+      const dx = point.clientX - active.x, dy = point.clientY - active.y;
+      if (active.axis === 'horizontal' && event.cancelable) event.preventDefault();
+      finishTouch(dx, dy, active.axis ?? swipeAxis(dx, dy), width());
+    }
+    function cancel() { touch = null; suppressDetail.current = true; if (!locked.current) resetGesture(); }
+    node.addEventListener('touchstart', start, { passive: true });
+    node.addEventListener('touchmove', move, { passive: false });
+    node.addEventListener('touchend', end, { passive: false });
+    node.addEventListener('touchcancel', cancel);
+    return () => {
+      node.removeEventListener('touchstart', start); node.removeEventListener('touchmove', move);
+      node.removeEventListener('touchend', end); node.removeEventListener('touchcancel', cancel);
+    };
+  }, [current?.id, cycle]);
   return <div className={`swipe-experience ${leaving ? 'is-leaving' : ''}`}>
     <div className="deck-progress" aria-live="polite"><span>{remaining.length} {remaining.length === 1 ? 'plan por descubrir' : 'planes por descubrir'}</span><span>Madrid y la sierra</span></div>
     <div className="swipe-deck">
@@ -61,6 +120,7 @@ export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo,
         style={{ '--drag-x': `${drag}px`, '--drag-angle': `${Math.max(-12, Math.min(12, drag / 28))}deg`, '--exit-x': `${exit?.distance ?? 0}px` } as CSSProperties}
         onTransitionEnd={event => { if (event.target === event.currentTarget && event.propertyName === 'transform' && leaving) finishExit(); }}
         onPointerDown={event => {
+          if (event.pointerType === 'touch') return;
           if (locked.current || gesture.current || !event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
           suppressDetail.current = false;
           gesture.current = { x: event.clientX, y: event.clientY, id: event.pointerId, axis: null };
@@ -95,7 +155,7 @@ export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo,
           }
           if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
         }}
-        onPointerCancel={() => { suppressDetail.current = true; if (!locked.current) resetGesture(); }} onLostPointerCapture={event => { if (event.target !== event.currentTarget) return; gesture.current = null; if (!locked.current) resetGesture(); }}>
+        onPointerCancel={event => { if (event.pointerType === 'touch') return; suppressDetail.current = true; if (!locked.current) resetGesture(); }} onLostPointerCapture={event => { if (event.pointerType === 'touch' || event.target !== event.currentTarget) return; gesture.current = null; if (!locked.current) resetGesture(); }}>
         <MeetupCardFace current={current} drag={drag} leaving={leaving} front/>
         <button type="button" className="swipe-card-detail" aria-label={`Ver detalle de ${current.title}`} disabled={Boolean(leaving)} onClick={event => { if (!locked.current && (event.detail === 0 || !suppressDetail.current)) onDetail(current); }}/>
       </article> : <div className="deck-empty"><Mountain size={40}/><h2>{items.length ? 'Ya has visto todos los planes.' : 'No hay planes con estos filtros.'}</h2>{canUndo && <Button variant="outline" onClick={onUndo}><RotateCcw/>Recuperar último plan</Button>}</div>}
