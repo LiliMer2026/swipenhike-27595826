@@ -158,3 +158,4 @@
 
 - [x] Refinar el movimiento del logo sin cambiar la cuadrícula de entrada; comprobado en móvil, escritorio, Saltar y movimiento reducido.
 - [x] Mostrar el perfil de quien organiza en Mis solicitudes; comprobada la apertura del perfil en móvil.
+- [x] Portada: descripción y tres pasos manuales antes de la cuadrícula; comprobados gestos, Saltar y movimiento reducido en móvil y ordenador.
