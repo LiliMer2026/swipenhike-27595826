@@ -25,7 +25,8 @@ export function HomeCover() {
   const drag = useRef<{ id: number; x: number; y: number; captured: boolean } | null>(null);
   const enter = useRef<HTMLButtonElement>(null);
   const returning = location.hash === 'resume' || location.hash.startsWith('plan=');
-  const open = path === '/' && phase !== 'done' && !returning;
+  // The server cannot see the return hash; wait for hydration so both renders agree.
+  const open = hydrated && path === '/' && phase !== 'done' && !returning;
   useEffect(() => {
     if (!open) return;
     const root = document.documentElement;

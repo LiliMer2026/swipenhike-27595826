@@ -638,3 +638,11 @@
 @media(max-width:370px){.memory-grid>article>.memory-actions{gap:4px}.memory-grid>article>.memory-actions>button{font-size:12px;padding-inline:8px}}
 
 .memory-grid>article>.memory-actions>button:first-child{flex:0 0 auto;width:auto}.memory-grid>article>.memory-actions>button:last-child:not([aria-label^="Eliminar"]){width:auto;height:38px;flex:0 0 auto}.memory-grid>article>.memory-actions>button[aria-label^="Eliminar"]{height:38px}
+
+/* Legal footer link: readable type and a comfortable touch target on every viewport. */
+.site-footer>a:last-child{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;line-height:1.5;color:var(--foreground)}
+.site-footer>a:last-child:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:4px}
+.auth-legal{font-size:14px;line-height:1.7}
+.form-grid label.check-label{font-size:14px}
+.legal-copy{font-size:16px}
+.legal-copy .notice{font-size:14px}
