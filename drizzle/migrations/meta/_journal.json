@@ -148,6 +148,13 @@
       "when": 1797196229324,
       "tag": "0020_published_stories_read_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1797237797192,
+      "tag": "0021_restrict_direct_published_photo_reads",
+      "breakpoints": true
     }
   ]
 }

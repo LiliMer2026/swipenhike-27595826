@@ -154,4 +154,4 @@
 - [x] Retirar el mosaico animado de la portada a petición, conservando descripción y guía.
 
 - [x] Recuperar solo la portada original de las 15:04 (38be9769), sin deshacer los demás cambios.
-- [ ] Corregir solo los dos avisos seleccionados de lectura de portadas y fotos de stories; conservar publicaciones y verificar acceso privado.
+- [x] Corregir solo los dos avisos seleccionados de lectura de portadas y fotos de stories; descargas directas privadas, publicación controlada y 8 pruebas de acceso correctas.
