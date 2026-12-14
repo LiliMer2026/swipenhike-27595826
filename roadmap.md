@@ -162,3 +162,4 @@
 - [x] Reducir la altura de las tarjetas móviles sin solapar texto ni botones y comprobar filtros.
 - [x] Volver al mismo plan o pantalla después del registro, conservando filtros (retorno con sesión comprobado; Google y email reales no ejercitados).
 - [x] Alinear Ver story, Eliminar y Publicar en una misma fila.
+- [x] Corregir el movimiento roto al hacer scroll móvil sobre la tarjeta y comprobar que conserva el swipe lateral.

@@ -20,7 +20,7 @@ export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo,
   const dragging = motion?.id === current?.id && Boolean(motion?.dragging);
   const leaving = exit?.id === current?.id ? exit?.decision ?? null : null;
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const gesture = useRef<{ x: number; y: number; lastY: number; id: number; axis: SwipeAxis | null } | null>(null);
+  const gesture = useRef<{ x: number; y: number; id: number; axis: SwipeAxis | null } | null>(null);
   const card = useRef<HTMLElement>(null);
   const exitFrame = useRef<number | null>(null);
   const locked = useRef(false);
@@ -63,8 +63,7 @@ export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo,
         onPointerDown={event => {
           if (locked.current || gesture.current || !event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
           suppressDetail.current = false;
-          gesture.current = { x: event.clientX, y: event.clientY, lastY: event.clientY, id: event.pointerId, axis: null };
-          event.currentTarget.setPointerCapture(event.pointerId);
+          gesture.current = { x: event.clientX, y: event.clientY, id: event.pointerId, axis: null };
         }}
         onPointerMove={event => {
           const start = gesture.current;
@@ -72,11 +71,8 @@ export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo,
           const dx = event.clientX - start.x;
           if (Math.hypot(dx, event.clientY - start.y) > 8) suppressDetail.current = true;
           start.axis ??= swipeAxis(dx, event.clientY - start.y);
-          if (start.axis === 'vertical' && event.pointerType === 'touch') {
-            window.scrollBy({ top: start.lastY - event.clientY, behavior: 'instant' });
-            start.lastY = event.clientY;
-            return;
-          }
+          // Vertical gestures belong to the browser, including momentum and toolbar movement.
+          // Capture only a horizontal drag; native pan-y cancels the pointer on scroll.
           if (start.axis !== 'horizontal') return;
           if (!event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.setPointerCapture(event.pointerId);
           setMotion({ id: current.id, x: dx, dragging: true });
