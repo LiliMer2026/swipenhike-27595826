@@ -292,7 +292,7 @@
 @media(max-width:760px){.home-cover{--cover-header:62px;--cover-pad:20px;--cover-brand:22px}}
 .home-cover-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;animation:ob-breathe 5s ease-in-out infinite;transition:opacity .6s ease}
 .home-cover-wash{position:absolute;inset:0;background:linear-gradient(180deg,oklch(from var(--ob-bg) l c h / .55) 0%,oklch(from var(--ob-bg) l c h / .1) 38%,oklch(from var(--ob-bg) l c h / .92) 100%);transition:opacity .6s ease}
-.home-cover-logo{position:absolute;left:50%;top:40%;transform:translate(-50%,calc(-50% + var(--pull) * .35));font-size:clamp(40px,12vw,68px);font-weight:500;letter-spacing:-.02em;white-space:nowrap;z-index:2;transition:left .7s cubic-bezier(.7,0,.2,1),top .7s cubic-bezier(.7,0,.2,1),font-size .7s cubic-bezier(.7,0,.2,1)}
+.home-cover-logo{position:absolute;left:50%;top:40dvh;transform:translate(-50%,-50%) scale(1);transform-origin:center;font-size:clamp(40px,12vw,68px);font-weight:500;letter-spacing:-.02em;white-space:nowrap;z-index:2;transition:top .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1),opacity .3s ease;will-change:transform,opacity}
 .home-cover-copy{position:absolute;left:24px;right:24px;bottom:112px;text-align:center;transform:translateY(calc(var(--pull) * .5));transition:opacity .4s ease}
 .home-cover-copy>span{font-size:10px;letter-spacing:2px;color:var(--story-lime)}
 .home-cover-copy p{font-size:clamp(24px,7vw,34px);line-height:1.1;letter-spacing:-.02em;margin-top:10px;text-wrap:balance}
@@ -304,7 +304,7 @@
 @keyframes ob-breathe{0%,100%{filter:brightness(.92);transform:scale(1)}50%{filter:brightness(1.18);transform:scale(1.025)}}
 .home-cover-skip{position:absolute;top:18px;right:18px;z-index:3;background:oklch(from var(--ob-ink) l c h / .1);border:1px solid oklch(from var(--ob-ink) l c h / .25);color:var(--ob-ink);border-radius:30px;padding:8px 14px;font-size:11px}
 .home-cover.is-playing .home-cover-photo,.home-cover.is-leaving .home-cover-photo,.home-cover.is-playing .home-cover-wash,.home-cover.is-leaving .home-cover-wash,.home-cover.is-playing .home-cover-copy,.home-cover.is-leaving .home-cover-copy{opacity:0}
-.home-cover.is-playing .home-cover-logo{top:13%;font-size:26px}
+.home-cover.is-playing .home-cover-logo{top:13dvh;transform:translate(-50%,-50%) scale(.6)}
 .home-cover-stage{position:absolute;left:50%;top:52%;width:min(78vw,330px,52dvh);aspect-ratio:1;transform:translate(-50%,-50%);transition:opacity .35s ease}
 .home-cover-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:6px}
 .home-cover-grid>div{position:relative;overflow:hidden;opacity:0;animation:ob-tile-in .5s calc(.3s + var(--i) * 60ms) cubic-bezier(.2,.8,.2,1) both,ob-tile-out .6s 2.6s cubic-bezier(.7,0,.3,1) forwards}
@@ -315,7 +315,7 @@
 @keyframes ob-swap{to{opacity:1}}
 .home-cover.is-leaving{animation:cover-collapse .95s cubic-bezier(.7,0,.2,1) forwards}
 .home-cover.is-leaving .home-cover-stage{opacity:0}
-.home-cover.is-leaving .home-cover-logo{left:var(--cover-pad);top:50%;transform:translate(0,-50%);font-size:var(--cover-brand)}
+.home-cover.is-leaving .home-cover-logo{top:13dvh;transform:translate(-50%,-50%) scale(.58);opacity:0}
 @keyframes cover-collapse{0%{height:100dvh;opacity:1}78%{height:var(--cover-header);opacity:1}100%{height:var(--cover-header);opacity:0}}
 
 /* Long review forms remain inside the viewport, with their own scrolling area. */
@@ -351,6 +351,7 @@
 @media(max-width:760px){.discovery-home .swipe-home-content{padding-bottom:76px}}
 
 .home-cover:focus{outline:none}
+.plan-request-organizer{display:flex;align-items:center;gap:10px;margin:0 16px 12px;min-width:0}.plan-request-organizer .avatar{width:32px;height:32px;flex-shrink:0}.plan-request-organizer>div{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.plan-request-organizer>div>span{font-size:11px;color:var(--photo);opacity:.8}.plan-request-organizer button,.plan-request-organizer b{height:auto;min-height:28px;padding:0;font-size:13px;font-weight:500;white-space:normal;text-align:left;color:var(--photo)}
 .form-select-control{position:relative;display:block;width:100%;min-width:0}.form-grid .form-select-control>select{appearance:none;padding-left:14px;padding-right:42px}.form-select-control>svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted-foreground);pointer-events:none}
 
 /* Shared typography for filter chips and plan/request badges at every viewport. */

@@ -155,3 +155,6 @@
 
 - [x] Recuperar solo la portada original de las 15:04 (38be9769), sin deshacer los demás cambios.
 - [x] Corregir solo los dos avisos seleccionados de lectura de portadas y fotos de stories; descargas directas privadas, publicación controlada y 8 pruebas de acceso correctas.
+
+- [x] Refinar el movimiento del logo sin cambiar la cuadrícula de entrada; comprobado en móvil, escritorio, Saltar y movimiento reducido.
+- [x] Mostrar el perfil de quien organiza en Mis solicitudes; comprobada la apertura del perfil en móvil.
