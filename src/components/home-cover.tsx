@@ -67,8 +67,7 @@ export function HomeCover() {
     <div className="home-cover-copy"><span>MADRID · SIERRA DE MADRID</span><p>Tu gente. <em>Tu próximo camino.</em></p></div>
     {phase === 'idle' && <button ref={enter} type="button" className="home-cover-enter" onClick={play}><ChevronUp/>Desliza hacia arriba</button>}
     {phase !== 'idle' && <div className="home-cover-stage" aria-hidden="true">
-      <div className="home-cover-grid">{meetupImages.slice(0, 9).map((image, index) => <div key={image.key} style={{ '--i': index, '--dx': `${(1 - index % 3) * 100}%`, '--dy': `${(1 - Math.floor(index / 3)) * 100}%` } as CSSProperties}><img src={image.url} alt=""/><img src={meetupImages[(index + 5) % meetupImages.length]?.url} alt=""/></div>)}</div>
-      <img className="home-cover-peak" src={mountain.url} alt="" onAnimationEnd={event => { event.stopPropagation(); setPhase(current => current === 'playing' ? 'leaving' : current); }}/>
+      <div className="home-cover-grid" onAnimationEnd={event => { if (event.animationName === 'ob-tile-out') { event.stopPropagation(); setPhase(current => current === 'playing' ? 'leaving' : current); } }}>{meetupImages.slice(0, 9).map((image, index) => <div key={image.key} style={{ '--i': index, '--dx': `${(1 - index % 3) * 100}%`, '--dy': `${(1 - Math.floor(index / 3)) * 100}%` } as CSSProperties}><img src={image.url} alt=""/><img src={meetupImages[(index + 5) % meetupImages.length]?.url} alt=""/></div>)}</div>
     </div>}
     {phase === 'playing' && <button type="button" className="home-cover-skip" onClick={skip}>Saltar</button>}
   </section>;
