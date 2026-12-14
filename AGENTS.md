@@ -43,7 +43,7 @@ use the editor.
 
 - Use the shared Shadcn Calendar and time popover in `src/components/plan-datetime.tsx`; serialize to the existing local datetime field so validation stays unchanged.
 
-- Organizer-uploaded covers live in the private `meetup-images` bucket (public buckets are blocked) under the user's folder, stored as `meetups.image_path` and served by `/api/public/meetup-image/$id`, which reads as an anonymous visitor so only publicly visible plans resolve.
+- Covers and published story photos stay in private buckets with owner-only direct reads; public image handlers authorize the exact publication anonymously and validate its owner path before privileged download. Never accept a caller-supplied file path; use no-store so withdrawals take effect.
 - Demo meetups accept join requests (they stay pending, having no organizer); do not display example badges or explanatory demo copy.
 - Store profile photos in the private `profile-photos` bucket under the authenticated user's folder; verify ownership and file existence before saving the profile path.
 - Keep discovery filters in URL search state and use shared `FilterSelect` controls so location, date and pace remain consistent across reloads.
