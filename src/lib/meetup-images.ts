@@ -10,8 +10,14 @@ import steps from '@/assets/pasos-asfalto.asset.json';
 import street from '@/assets/carrera-calle.asset.json';
 import meadow from '@/assets/sendero-pradera.asset.json';
 import hillside from '@/assets/grupo-ladera.asset.json';
+import pinar from '@/assets/plan-pinar.asset.json';
+import river from '@/assets/plan-rio.asset.json';
+import valley from '@/assets/plan-valle.asset.json';
+import riverRun from '@/assets/plan-running-rio.asset.json';
+import parkRun from '@/assets/plan-running-parque.asset.json';
+import treeRun from '@/assets/plan-running-arboles.asset.json';
 
-export const MEETUP_IMAGE_KEYS = ['ridge', 'hiking', 'runners', 'park', 'peaks', 'lake', 'lagoon', 'avenue', 'steps', 'street', 'meadow', 'hillside'] as const;
+export const MEETUP_IMAGE_KEYS = ['ridge', 'hiking', 'runners', 'park', 'peaks', 'lake', 'lagoon', 'avenue', 'steps', 'street', 'meadow', 'hillside', 'pinar', 'river', 'valley', 'river-run', 'park-run', 'tree-run'] as const;
 export type MeetupImageKey = typeof MEETUP_IMAGE_KEYS[number];
 export const meetupImages = [
   { key: 'ridge', url: ridge.url, label: 'Sendero entre cumbres' },
@@ -26,6 +32,12 @@ export const meetupImages = [
   { key: 'street', url: street.url, label: 'Corredores en la ciudad' },
   { key: 'meadow', url: meadow.url, label: 'Sendero por la pradera' },
   { key: 'hillside', url: hillside.url, label: 'Grupo en la ladera' },
+  { key: 'pinar', url: pinar.url, label: 'Camino entre pinos' },
+  { key: 'river', url: river.url, label: 'Puente junto al río' },
+  { key: 'valley', url: valley.url, label: 'Vistas de la sierra' },
+  { key: 'river-run', url: riverRun.url, label: 'Running junto al río' },
+  { key: 'park-run', url: parkRun.url, label: 'Carrera al atardecer' },
+  { key: 'tree-run', url: treeRun.url, label: 'Running entre árboles' },
 ] as const;
 
 export function selectedMeetupImage(key: string | undefined) {
