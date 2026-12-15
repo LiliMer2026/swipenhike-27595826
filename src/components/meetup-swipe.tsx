@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState, type CSSProperties } from 'react';
-import { Car, Clock, Footprints, Heart, MapPin, Mountain, RotateCcw, ShieldCheck, Thermometer, X } from 'lucide-react';
+import { Car, Footprints, Heart, MapPin, Mountain, RotateCcw, ShieldCheck, Thermometer, Users, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { dateLabel, durationLabel, isFull, timeLabel, type Meetup } from '@/lib/meetups';
+import { dateLabel, goingCount, isFull, paceLabel, timeLabel, type Meetup } from '@/lib/meetups';
 import { useTemperature } from './meetup-temperature';
 import { swipeAxis, swipeGesture, type SwipeAxis, type SwipeDecision } from '@/lib/swipe';
 import { meetupImage } from '@/lib/meetup-images';
@@ -163,13 +163,22 @@ export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo,
   </div>;
 }
 
+function DurationStat({ minutes }: { minutes: number | null | undefined }) {
+  if (!minutes || minutes <= 0) return <>—</>;
+  const h = Math.floor(minutes / 60), m = minutes % 60;
+  if (h && m) return <>{h}<small>h</small> {m}<small>m</small></>;
+  if (h) return <>{h}<small> h</small></>;
+  return <>{m}<small> min</small></>;
+}
+
 function MeetupCardFace({ current, drag = 0, leaving = null, front = false }: { current: Meetup; drag?: number; leaving?: SwipeDecision | null; front?: boolean }) {
   const temperature = useTemperature(current);
+  const people = goingCount(current);
   return <>
         <img draggable={false} fetchPriority={front ? "high" : "auto"} width={768} height={1153} src={meetupImage(current).url} alt={meetupImage(current).label}/><div className="card-shade"/>
-        <div className="featured-top"><span className="photo-badge">{current.sport === 'running' ? <Footprints/> : <Mountain/>}{current.sport === 'running' ? 'RUNNING' : 'TREKKING'}</span><div className="featured-badges">{current.women_only && <span className="photo-badge women-badge"><ShieldCheck/>Solo mujeres</span>}{current.car_spots > 0 && <span className="photo-badge" title="Plazas de coche"><Car/>{current.car_spots} <span className="sr-only">plazas de coche</span></span>}{current.no_children && <span className="photo-badge">Sin niños</span>}{isFull(current) && <span className="photo-badge full-badge">Completo · lista de espera</span>}</div></div>
+        <div className="featured-top"><span className="photo-badge">{current.sport === 'running' ? <Footprints/> : <Mountain/>}{current.sport === 'running' ? 'RUNNING' : 'TREKKING'}</span><div className="featured-badges"><span className="photo-badge" title={people === 1 ? '1 persona apuntada' : `${people} personas apuntadas`}><Users/>{people} <span className="sr-only">{people === 1 ? 'persona apuntada' : 'personas apuntadas'}</span></span>{current.women_only && <span className="photo-badge women-badge"><ShieldCheck/>Solo mujeres</span>}{current.car_spots > 0 && <span className="photo-badge" title="Plazas de coche"><Car/>{current.car_spots} <span className="sr-only">plazas de coche</span></span>}{current.no_children && <span className="photo-badge">Sin niños</span>}{isFull(current) && <span className="photo-badge full-badge">Completo · lista de espera</span>}</div></div>
         {(drag > 25 || leaving === 'join') && <span className="swipe-stamp stamp-join">ME APUNTO</span>}
         {(drag < -25 || leaving === 'pass') && <span className="swipe-stamp stamp-pass">PASO</span>}
-        <div className="featured-content"><span className="featured-date">{dateLabel(current.starts_at)} · {timeLabel(current.starts_at)}</span><h2>{current.title}</h2><p><MapPin size={14}/>{current.location}</p><p className="featured-facts">{current.duration_min ? <span><Clock size={14}/>{durationLabel(current.duration_min)}</span> : null}{temperature !== null && <span title="Temperatura prevista a la hora de salida"><Thermometer size={14}/>Unos {temperature} °C</span>}</p><div className="featured-stats"><span><b>{current.distance}<small> km</small></b>Distancia</span><span><b>{current.sport === 'trekking' ? current.elevation : current.pace}<small>{current.sport === 'trekking' ? ' m' : ' /km'}</small></b>{current.sport === 'trekking' ? 'Desnivel' : 'Ritmo'}</span><span><b>{current.spots}</b>{isFull(current) ? 'Completo' : 'Plazas libres'}</span></div></div>
+        <div className="featured-content"><span className="featured-date">{dateLabel(current.starts_at)} · {timeLabel(current.starts_at)}</span><h2>{current.title}</h2><p><MapPin size={14}/>{current.location}</p>{temperature !== null && <p className="featured-facts"><span title="Temperatura prevista a la hora de salida"><Thermometer size={14}/>Unos {temperature} °C</span></p>}<div className="featured-stats"><span><b>{current.distance}<small> km</small></b>Distancia</span><span><b>{current.sport === 'trekking' ? current.elevation : paceLabel(current.pace)}<small>{current.sport === 'trekking' ? ' m' : ' /km'}</small></b>{current.sport === 'trekking' ? 'Desnivel' : 'Ritmo'}</span><span><b><DurationStat minutes={current.duration_min}/></b>Tiempo</span></div></div>
   </>;
 }

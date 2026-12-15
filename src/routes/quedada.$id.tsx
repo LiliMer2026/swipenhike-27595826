@@ -9,7 +9,7 @@ import { MeetupMap } from '@/components/meetup-map';
 import { ShareMeetup } from '@/components/share-meetup';
 import { PlanAttendees } from '@/components/plan-attendees';
 import { meetupQuery } from '@/lib/meetups.functions';
-import { dateLabel, durationLabel, isFull, timeLabel, trekPaceLabel } from '@/lib/meetups';
+import { dateLabel, durationLabel, isFull, paceLabel, timeLabel, trekPaceLabel } from '@/lib/meetups';
 import { meetupImage } from '@/lib/meetup-images';
 import { pageMeta } from '@/lib/page-meta';
 
@@ -43,7 +43,7 @@ function SharedMeetup() {
       <li><MapPin/>{meetup.location}</li>
       <li><Mountain/>{meetup.distance} km · {meetup.elevation} m de desnivel</li>
       {meetup.duration_min && <li><Clock/>Duración estimada: {durationLabel(meetup.duration_min)}</li>}
-      {(running || meetup.trek_pace) && <li><Gauge/>{running ? `Ritmo ${meetup.pace} min/km` : `Ritmo ${trekPaceLabel(meetup.trek_pace).toLowerCase()}`}</li>}
+      {(running || meetup.trek_pace) && <li><Gauge/>{running ? `Ritmo ${paceLabel(meetup.pace)} min/km` : `Ritmo ${trekPaceLabel(meetup.trek_pace).toLowerCase()}`}</li>}
       <li><Users/>{closed ? (meetup.status === 'cancelada' ? 'Quedada cancelada' : past ? 'Esta quedada ya pasó' : 'Inscripciones cerradas') : isFull(meetup) ? 'Grupo completo · hay lista de espera' : `${meetup.spots} ${meetup.spots === 1 ? 'plaza libre' : 'plazas libres'}`}</li>
     </ul>
     <PlanAttendees meetupId={meetup.id}/>

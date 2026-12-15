@@ -8,7 +8,7 @@ import { ArrowUpRight, ChevronDown, LogOut, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useRitmoSession } from '@/components/ritmo-session';
 import { saveProfile, deleteAccount } from '@/lib/meetups.functions';
-import { TREK_PACES, dateLabel, profileSchema } from '@/lib/meetups';
+import { TREK_PACES, dateLabel, paceLabel, profileSchema } from '@/lib/meetups';
 import { supabase } from '@/integrations/supabase/client';
 import { pageMeta } from '@/lib/page-meta';
 import { canDeleteAccount, hasProfileChanges } from '@/lib/profile-actions';
@@ -41,7 +41,7 @@ function RouteHistory({ userId }: { userId: string }) {
   return <section className="route-history"><h2>Histórico de rutas</h2>
     {isPending ? <p>Cargando tus rutas…</p> : routes.length === 0 ? <p className="text-muted-foreground">Todavía no tienes rutas en tu histórico. Aparecerán aquí cuando pase una quedada que organices o en la que te acepten.</p>
       : <><p className="route-history-total"><b>{routes.length}</b> {routes.length === 1 ? 'ruta' : 'rutas'} · <b>{Math.round(km * 10) / 10}</b> km compartidos</p>
-        <ul>{routes.map(item => <li key={item.id}><img src={meetupImage(item).url} alt="" width={72} height={72} loading="lazy"/><div><b>{item.title}</b><span>{dateLabel(item.starts_at)} · {item.location}</span><span>{item.distance} km{item.sport === 'trekking' ? ` · ${item.elevation} m` : ` · ${item.pace} min/km`} · {item.organizer_id === userId ? 'Organizaste' : 'Participaste'}</span></div></li>)}</ul></>}
+        <ul>{routes.map(item => <li key={item.id}><img src={meetupImage(item).url} alt="" width={72} height={72} loading="lazy"/><div><b>{item.title}</b><span>{dateLabel(item.starts_at)} · {item.location}</span><span>{item.distance} km{item.sport === 'trekking' ? ` · ${item.elevation} m` : ` · ${paceLabel(item.pace)} min/km`} · {item.organizer_id === userId ? 'Organizaste' : 'Participaste'}</span></div></li>)}</ul></>}
   </section>;
 }
 
@@ -59,7 +59,7 @@ function Profile() {
   const remove = useServerFn(deleteAccount); const query = useQueryClient(); const navigate = useNavigate();
   if (!user) return <main className="page-content"><div className="eyebrow">TU PUNTO DE PARTIDA</div><h1>Tu ritmo cuenta.</h1><p>Entra para completar tu perfil y conocer a gente de tu nivel.</p><Button asChild><AuthLink>Entrar <ArrowUpRight/></AuthLink></Button></main>;
   return <main className="page-content"><div className="eyebrow">TU PUNTO DE PARTIDA</div><h1>{profile?.name ? `Hola, ${profile.name}.` : 'Vamos a conocernos.'}</h1><p>Un poco sobre ti, muchos caminos por delante.</p>
-    {profile && <div className="profile-summary"><ProfilePhoto userId={user.id} path={profile.avatar_path} name={profile.name} onSaved={refresh}/><div><b>{profile.name}</b><p>{profile.pace} min/km · Última ruta: {profile.last_km} km, {profile.last_elevation} m</p>{profile.zone && <p className="profile-zone"><MapPin size={13}/>{profile.zone}</p>}</div></div>}
+    {profile && <div className="profile-summary"><ProfilePhoto userId={user.id} path={profile.avatar_path} name={profile.name} onSaved={refresh}/><div><b>{profile.name}</b><p>{paceLabel(profile.pace)} min/km · Última ruta: {profile.last_km} km, {profile.last_elevation} m</p>{profile.zone && <p className="profile-zone"><MapPin size={13}/>{profile.zone}</p>}</div></div>}
     <form ref={form} key={profile?.id || 'new'} className="form-grid two-cols profile-form" onChange={event => setDirty(hasProfileChanges(saved.current, snapshot(event.currentTarget)))} onSubmit={async e => {
       e.preventDefault(); const f = new FormData(e.currentTarget);
       const result = profileSchema.safeParse({ name: f.get('name'), gender: f.get('gender'), pace: f.get('pace'), last_km: f.get('last_km'), last_elevation: f.get('last_elevation'), bio: f.get('bio'), zone: f.get('zone'), trek_pace: f.get('trek_pace'), adult: f.get('adult') === 'on', terms: f.get('terms') === 'on' });

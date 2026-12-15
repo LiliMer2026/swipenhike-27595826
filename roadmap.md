@@ -176,3 +176,5 @@
 - [x] Quitar el contador y Madrid y la sierra encima de la tarjeta.
 - [x] Acceso: separar la descripción del botón de Google y usar el fondo de Home.
 - [x] Mostrar el pie general únicamente en Perfil.
+- [x] Mostrar el ritmo de running en formato minutos:segundos (ej. 6:30).
+- [x] En las tarjetas de Descubrir (running y trekking), sustituir plazas libres por tiempo y mostrar arriba a la derecha las personas apuntadas.

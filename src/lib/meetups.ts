@@ -17,8 +17,9 @@ const ALL_GEAR: readonly string[] = [...GEAR_TAGS.trekking, ...GEAR_TAGS.running
 /** Keeps only the suggested tags that belong to the plan's sport, without repeats. */
 export function cleanGear(sport: string, gear: readonly string[]) { const allowed = gearSuggestions(sport); return [...new Set(gear)].filter(tag => allowed.includes(tag)); }
 /** People with a place: accepted requests plus the organizer when the plan has one. */
+export function goingCount(m: Pick<Meetup, 'going' | 'organizer_id'>) { return (m.going ?? 0) + (m.organizer_id ? 1 : 0); }
 export function goingLabel(m: Pick<Meetup, 'going' | 'organizer_id'>) {
-  const people = (m.going ?? 0) + (m.organizer_id ? 1 : 0);
+  const people = goingCount(m);
   return people === 0 ? 'Sé la primera persona en apuntarte' : people === 1 ? '1 persona apuntada' : `${people} personas apuntadas`;
 }
 export const filtersSchema = z.object({ sport: z.enum(['todos','trekking','running']).default('todos'), women: z.boolean().default(false), day: z.string().default('todos'), pace: z.string().default('todos'), location: z.string().optional(), zone: z.string().default('todos').catch('todos'), near: z.string().default('todos').catch('todos'), km: z.string().default('todos').catch('todos'), climb: z.string().default('todos').catch('todos'), time: z.string().default('todos').catch('todos') });
@@ -47,6 +48,13 @@ function isNear(m: Meetup, near: string | undefined, position: Point | null | un
 /** Shared level names. Trekking stores lento/moderado/rapido; running is banded by min/km (6:30 or slower, 5:30 to 6:30, faster). */
 export const PACE_LEVELS = [{ value: 'iniciacion', label: 'Iniciación' }, { value: 'intermedio', label: 'Intermedio' }, { value: 'avanzado', label: 'Avanzado' }] as const;
 export type PaceLevel = typeof PACE_LEVELS[number]['value'];
+/** Formats decimal min/km pace as m:ss, e.g. 6.5 -> "6:30", 6 -> "6:00". */
+export function paceLabel(pace: number | string | null | undefined) {
+  const value = Number(pace);
+  if (!Number.isFinite(value) || value <= 0) return '';
+  const totalSeconds = Math.round(value * 60);
+  return `${Math.floor(totalSeconds / 60)}:${String(totalSeconds % 60).padStart(2, '0')}`;
+}
 export function paceLevel(m: Pick<Meetup, 'sport' | 'pace' | 'trek_pace'>): PaceLevel | null {
   if (m.sport === 'running') { const pace = Number(m.pace); return pace >= 6.5 ? 'iniciacion' : pace >= 5.5 ? 'intermedio' : 'avanzado'; }
   return m.trek_pace === 'lento' ? 'iniciacion' : m.trek_pace === 'moderado' ? 'intermedio' : m.trek_pace === 'rapido' ? 'avanzado' : null;

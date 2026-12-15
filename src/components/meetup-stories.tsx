@@ -5,7 +5,7 @@ import { listPublishedStories } from '@/lib/published-stories.functions';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Flag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { dateLabel, timeLabel, trekPaceLabel, type Meetup } from '@/lib/meetups';
+import { dateLabel, paceLabel, timeLabel, trekPaceLabel, type Meetup } from '@/lib/meetups';
 import { storyDismissSwipe } from '@/lib/swipe';
 import { storyPresentation } from '@/lib/story-presentation';
 
@@ -37,7 +37,7 @@ export function StoryViewer({ items, start, onClose, onDetail, imageOverrides = 
       onLostPointerCapture={() => { drag.current=null; }}><ChevronRight aria-hidden="true"/></button>
     <div className="story-progress" data-playing={playing}>{items.map((item, index) => <button type="button" key={item.story_id ?? item.id} aria-label={`Ir al story ${index + 1}: ${item.title}`} aria-current={index === active} className={index < active ? 'story-seen' : index === active ? 'story-current' : ''} onClick={() => { setPlaying(false); setActive(index); }}><i><span key={index === active ? `run-${active}` : 'idle'} onAnimationEnd={index === active ? next : undefined}/></i></button>)}</div>
     <div className="story-heading"><span>{story.story_author ? `STORY DE ${story.story_author}` : 'SWIPE & HIKE'}</span><h2>{story.title}</h2></div>
-    <div className="story-caption"><div><span>{story.location}</span><b>{story.distance} KM · {story.sport === 'running' ? 'RUNNING' : 'TREKKING'}</b><span>{story.sport === 'running' ? `Ritmo ${story.pace} min/km` : `Desnivel ${story.elevation} m${story.trek_pace ? ` · Ritmo ${trekPaceLabel(story.trek_pace)}` : ''}`}</span></div><div><span>{dateLabel(story.starts_at)}</span><b>{timeLabel(story.starts_at)} HRS</b></div></div>
+    <div className="story-caption"><div><span>{story.location}</span><b>{story.distance} KM · {story.sport === 'running' ? 'RUNNING' : 'TREKKING'}</b><span>{story.sport === 'running' ? `Ritmo ${paceLabel(story.pace)} min/km` : `Desnivel ${story.elevation} m${story.trek_pace ? ` · Ritmo ${trekPaceLabel(story.trek_pace)}` : ''}`}</span></div><div><span>{dateLabel(story.starts_at)}</span><b>{timeLabel(story.starts_at)} HRS</b></div></div>
     <div className="story-bottom"><span>Trazado ilustrativo · desliza abajo para cerrar</span>{onDetail && <Button variant="hero" onClick={() => { onClose(); onDetail(story); }}>Ver plan <ArrowUpRight/></Button>}</div>
     {footer && <div className="story-publication">{footer}</div>}
     <Button className="story-prev" variant="ghost" size="icon" aria-label="Story anterior" disabled={active === 0} onClick={() => { setPlaying(false); setActive(Math.max(0, active - 1)); }}><ChevronLeft/></Button>

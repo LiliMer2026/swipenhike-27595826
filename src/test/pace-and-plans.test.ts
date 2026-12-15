@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { paceWarning, transportLabel, transportOptions } from '@/lib/meetups';
+import { paceLabel, paceWarning, transportLabel, transportOptions } from '@/lib/meetups';
 import { meetupImage, meetupImages, templateImages } from '@/lib/meetup-images';
 import { averageStars, hasProfileChanges } from '@/lib/profile-actions';
 import { madridDay, monthCells, upcomingPlans } from '@/lib/plan-calendar';
@@ -17,6 +17,13 @@ describe('Aviso de ritmo', () => {
     expect(paceWarning({ sport: 'trekking', pace: 6, trek_pace: 'lento' }, { ...me, trek_pace: 'rapido' })).toBe('slower');
     expect(paceWarning({ sport: 'trekking', pace: 6, trek_pace: 'moderado' }, me)).toBeNull();
     expect(paceWarning({ sport: 'trekking', pace: 6, trek_pace: null }, me)).toBeNull();
+  });
+  it('formatea el ritmo en minutos:segundos (ej. 6:30)', () => {
+    expect(paceLabel(6.5)).toBe('6:30');
+    expect(paceLabel(6)).toBe('6:00');
+    expect(paceLabel(5.1)).toBe('5:06');
+    expect(paceLabel(5.999)).toBe('6:00');
+    expect(paceLabel(null)).toBe('');
   });
 });
 describe('Imágenes sin repetir', () => {
