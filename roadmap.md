@@ -167,3 +167,4 @@
 
 - [x] Dar más luz al cristal y añadir detalles blancos y coral, manteniendo lima, fotos y gestos.
 - [x] Comprobar el acabado editorial en móvil y ordenador.
+- [x] Quitar el fondo del contenedor de filtros y aclarar ligeramente la capa del paisaje; comprobar móvil y ordenador.
