@@ -178,3 +178,4 @@
 - [x] Mostrar el pie general únicamente en Perfil.
 - [x] Mostrar el ritmo de running en formato minutos:segundos (ej. 6:30).
 - [x] En las tarjetas de Descubrir (running y trekking), sustituir plazas libres por tiempo y mostrar arriba a la derecha las personas apuntadas.
+- [x] Dar un tono más verde al fondo oscuro general de la app.
