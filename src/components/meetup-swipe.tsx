@@ -111,7 +111,6 @@ export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo,
     };
   }, [current?.id, cycle]);
   return <div className={`swipe-experience ${leaving ? 'is-leaving' : ''}`}>
-    <div className="deck-progress" aria-live="polite"><span>{remaining.length} {remaining.length === 1 ? 'plan por descubrir' : 'planes por descubrir'}</span><span>Madrid y la sierra</span></div>
     <div className="swipe-deck">
       {remaining.slice(1, 3).map((item, index) => <div key={item.id} className={`featured-meetup swipe-card deck-back ${index === 0 ? 'deck-back-next' : 'deck-back-far'}`} aria-hidden="true" inert><MeetupCardFace current={item}/></div>)}
       {current ? <article key={`${current.id}-${cycle}`} className={`featured-meetup swipe-card ${dragging ? 'is-dragging' : ''} ${leaving ? `leaving-${leaving}` : ''}`}

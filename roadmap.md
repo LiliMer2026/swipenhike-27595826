@@ -172,3 +172,7 @@
 - [x] Descubrir: sustituir el paisaje por un fondo liso oscuro para destacar las fotografías de las tarjetas.
 
 - [x] Probar la textura verde aportada como fondo de Descubrir, oscurecida y suavizada sin cambiar las tarjetas.
+
+- [x] Quitar el contador y Madrid y la sierra encima de la tarjeta.
+- [x] Acceso: separar la descripción del botón de Google y usar el fondo de Home.
+- [x] Mostrar el pie general únicamente en Perfil.
