@@ -654,7 +654,7 @@
   --editorial-coral-ink:oklch(.25 .035 30);
   --editorial-glow:oklch(.79 .12 34 / .09);
   --editorial-lime-glow:oklch(.84 .115 112 / .08);
-  --discovery-wash:linear-gradient(180deg,oklch(.18 .025 145 / .72),oklch(.18 .025 145 / .82));
+  --discovery-wash:linear-gradient(180deg,oklch(.18 .025 145 / .56),oklch(.18 .025 145 / .66));
   --discovery-ink:var(--foreground);
   --discovery-accent-ink:var(--primary);
   --editorial-glass:linear-gradient(135deg,oklch(1 0 0 / .13),oklch(1 0 0 / .035));
