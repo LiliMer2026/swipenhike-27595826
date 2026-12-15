@@ -170,3 +170,5 @@
 - [x] Quitar el fondo del contenedor de filtros y aclarar ligeramente la capa del paisaje; comprobar móvil y ordenador.
 
 - [x] Descubrir: sustituir el paisaje por un fondo liso oscuro para destacar las fotografías de las tarjetas.
+
+- [x] Probar la textura verde aportada como fondo de Descubrir, oscurecida y suavizada sin cambiar las tarjetas.

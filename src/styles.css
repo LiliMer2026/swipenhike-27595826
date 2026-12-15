@@ -654,7 +654,7 @@
   --editorial-coral-ink:oklch(.25 .035 30);
   --editorial-glow:oklch(.79 .12 34 / .09);
   --editorial-lime-glow:oklch(.84 .115 112 / .08);
-  --discovery-wash:oklch(.27 .022 100);
+  --discovery-wash:linear-gradient(180deg,oklch(.18 .025 145 / .72),oklch(.18 .025 145 / .82));
   --discovery-ink:var(--foreground);
   --discovery-accent-ink:var(--primary);
   --editorial-glass:linear-gradient(135deg,oklch(1 0 0 / .13),oklch(1 0 0 / .035));
@@ -667,6 +667,7 @@
   --community-glass-surface:linear-gradient(135deg,oklch(1 0 0 / .18),oklch(.3 .035 135 / .4));
 }
 .discovery-wash{background:var(--discovery-wash)}
+.discovery-home .discovery-backdrop{filter:blur(2px) saturate(.65);transform:scale(1.015);object-position:center}
 .discovery-home{color:var(--discovery-ink)}
 .discovery-home .discovery-title .eyebrow,.discovery-home .story-trigger>span:last-child,.discovery-home .deck-progress{color:var(--discovery-ink)}
 .discovery-home .discovery-title h1 em{color:var(--discovery-accent-ink)}
