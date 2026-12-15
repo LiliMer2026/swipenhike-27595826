@@ -18,15 +18,19 @@ export function HomeCover() {
   const location = useLocation();
   const path = location.pathname;
   const hydrated = useHydrated();
+  const returning = location.hash === 'resume' || location.hash.startsWith('plan=');
+  const [landing] = useState(() => path === '/' && !returning);
   const cover = useRef<HTMLElement>(null);
   const [phase, setPhase] = useState<Phase>('idle');
   const [step, setStep] = useState(0);
   const [pull, setPull] = useState(0);
   const drag = useRef<{ id: number; x: number; y: number; captured: boolean } | null>(null);
   const enter = useRef<HTMLButtonElement>(null);
-  const returning = location.hash === 'resume' || location.hash.startsWith('plan=');
   // The server cannot see the return hash; wait for hydration so both renders agree.
-  const open = hydrated && path === '/' && phase !== 'done' && !returning;
+  const open = hydrated && landing && path === '/' && phase !== 'done' && !returning;
+  useEffect(() => {
+    if (path !== '/' || returning) setPhase('done');
+  }, [path, returning]);
   useEffect(() => {
     if (!open) return;
     const root = document.documentElement;
