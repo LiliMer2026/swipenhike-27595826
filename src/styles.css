@@ -525,10 +525,12 @@
 .profile-form input:autofill,.profile-form textarea:autofill{box-shadow:0 0 0 1000px var(--profile-field-surface) inset}
 
 .discovery-home .swipe-home-content{padding-top:24px}
-.discovery-home .story-strip{margin-top:24px;margin-bottom:0;padding-bottom:6px}
+.discovery-home .story-strip{margin-top:24px;margin-bottom:0;padding-block:4px 6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity}
+.discovery-home .story-trigger{flex-shrink:0;scroll-snap-align:start}
+.discovery-home .story-ring{flex-shrink:0}
 .discovery-home .filter-bar{margin-top:18px;margin-bottom:18px;padding-top:14px;padding-bottom:14px}
 .discovery-home .deck-progress{padding-top:6px;padding-bottom:16px}
-@media(max-width:760px){.discovery-home .story-strip{margin-top:0}.discovery-home .filter-bar{margin-top:18px;margin-bottom:18px}}
+@media(max-width:760px){.discovery-home .story-strip{margin-top:0;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}.discovery-home .filter-bar{margin-top:18px;margin-bottom:18px}}
 
 /* Editorial My plans: landscape cover, clear hierarchy, actions remain attached. */
 .plan-card{border-radius:14px}
