@@ -164,3 +164,6 @@
 - [x] Alinear Ver story, Eliminar y Publicar en una misma fila.
 - [x] Corregir el movimiento roto al hacer scroll móvil sobre la tarjeta y comprobar que conserva el swipe lateral.
 - [x] Corregir la cancelación del swipe táctil conservando el scroll nativo; comprobados gestos diagonales y cancelación simulada (pendiente confirmar en iPhone real).
+
+- [x] Dar más luz al cristal y añadir detalles blancos y coral, manteniendo lima, fotos y gestos.
+- [x] Comprobar el acabado editorial en móvil y ordenador.
