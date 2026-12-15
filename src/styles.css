@@ -690,7 +690,7 @@
 .plan-group>h2 span{background:var(--light-panel);color:var(--light-panel-ink)}
 .plan-card:not(.plan-card-tone-rechazada){background:var(--editorial-glass),linear-gradient(135deg,var(--plan-surface),var(--plan-surface-deep));border-color:var(--editorial-edge);box-shadow:var(--editorial-highlight)}
 .plan-card-copy h3{font-weight:550;letter-spacing:-.45px}
-.plan-tabs{padding:5px;border:1px solid var(--editorial-edge);background:var(--editorial-glass);border-radius:14px;box-shadow:var(--editorial-highlight)}
+.plan-tabs{padding:0;border:0;background:transparent;border-radius:0;box-shadow:none}
 .community-list>li{box-shadow:var(--editorial-highlight),var(--shadow-soft)}
 .community-reasons svg{color:var(--editorial-coral)}
 .profile-form input:not([type="checkbox"]),.profile-form textarea,.form-grid .datetime-trigger,.form-grid .filter-select-trigger{box-shadow:var(--editorial-highlight)}
