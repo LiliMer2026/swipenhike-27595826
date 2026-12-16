@@ -717,3 +717,13 @@
 .auth-page .google-button::before{content:"";position:absolute;inset:-5px;z-index:-1;border-radius:inherit;background:linear-gradient(135deg,oklch(1 0 0 / .22),oklch(1 0 0 / .06));border:1px solid oklch(1 0 0 / .28);backdrop-filter:blur(18px);pointer-events:none;box-shadow:inset 0 1px 0 oklch(1 0 0 / .2)}
 .auth-page .google-button:hover{background:#131314;box-shadow:0 8px 24px oklch(0 0 0 / .24),0 0 0 1px oklch(1 0 0 / .2)}
 .auth-page .google-button svg{width:18px;height:18px}
+
+.plan-contact{display:grid;gap:14px;padding:20px;border:1px solid var(--editorial-edge);border-radius:12px;background:var(--editorial-glass);backdrop-filter:blur(18px);box-shadow:var(--editorial-highlight);color:var(--foreground);min-width:0;margin-block:8px}
+.plan-contact h3{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600}
+.plan-contact h3 svg{width:20px;height:20px;color:var(--primary)}
+.plan-contact p{font-size:14px;line-height:1.7}
+.plan-contact a{justify-self:start;max-width:100%;white-space:normal;min-height:44px;height:auto;padding-block:10px}
+.plan-contact-sample{display:grid;gap:8px;border-top:1px solid var(--editorial-edge);padding-top:12px;font-size:14px}
+.plan-contact-sample span,.plan-contact-private{color:var(--muted-foreground)}
+.plan-contact-sample code{font-size:14px;overflow-wrap:anywhere;color:var(--primary)}
+#plan-contact-help{font-size:14px;line-height:1.6;color:var(--muted-foreground)}

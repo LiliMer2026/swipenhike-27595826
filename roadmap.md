@@ -179,3 +179,5 @@
 - [x] Mostrar el ritmo de running en formato minutos:segundos (ej. 6:30).
 - [x] En las tarjetas de Descubrir (running y trekking), sustituir plazas libres por tiempo y mostrar arriba a la derecha las personas apuntadas.
 - [x] Dar un tono más verde al fondo oscuro general de la app.
+- [x] Añadir contacto y coordinación por WhatsApp al detalle y la página compartida, con muestra no activa y enlaces reales privados.
+- [x] Comprobar contacto en móvil y ordenador y permisos de los enlaces (4 pruebas; sin acceder a grupos externos).

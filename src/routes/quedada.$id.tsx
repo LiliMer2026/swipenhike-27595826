@@ -8,6 +8,7 @@ import { MeetupDetail } from '@/components/meetup-detail';
 import { MeetupMap } from '@/components/meetup-map';
 import { ShareMeetup } from '@/components/share-meetup';
 import { PlanAttendees } from '@/components/plan-attendees';
+import { PlanContact } from '@/components/plan-contact';
 import { meetupQuery } from '@/lib/meetups.functions';
 import { dateLabel, durationLabel, isFull, paceLabel, timeLabel, trekPaceLabel } from '@/lib/meetups';
 import { meetupImage } from '@/lib/meetup-images';
@@ -48,6 +49,7 @@ function SharedMeetup() {
     </ul>
     <PlanAttendees meetupId={meetup.id}/>
     {meetup.description && <p>{meetup.description}</p>}
+    <PlanContact meetupId={meetup.id} demo={meetup.demo}/>
     <MeetupMap routeUrl={meetup.route_url}/>
     <div className="shared-plan-actions">
       {closed ? <Button asChild><Link to="/">Descubrir otras quedadas <ArrowUpRight/></Link></Button> : <Button onClick={() => setOpen(true)}>{isFull(meetup) ? 'Ver plan y lista de espera' : 'Ver plan y pedir unirme'} <ArrowUpRight/></Button>}
