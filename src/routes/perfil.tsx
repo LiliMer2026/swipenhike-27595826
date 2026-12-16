@@ -17,7 +17,7 @@ import { ProfileReviews } from '@/components/trust-controls';
 import { meetupImage } from '@/lib/meetup-images';
 import { ProfileLocation } from '@/components/profile-location';
 
-export const Route = createFileRoute('/perfil')({ head: () => pageMeta('Mi perfil deportivo', 'Tu ritmo, tus rutas y tus próximos encuentros en Swipe & Hike.'), component: Profile });
+export const Route = createFileRoute('/perfil')({ head: () => pageMeta('Mi perfil deportivo', 'Tu ritmo, tus rutas y tus próximos encuentros en drift.'), component: Profile });
 
 function snapshot(form: HTMLFormElement) {
   return Object.fromEntries([...new FormData(form).entries()].map(([key, value]) => [key, String(value)]));

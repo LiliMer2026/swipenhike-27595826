@@ -31,7 +31,7 @@
 - [x] Stories: cierre con swipe down, sin botón de pausa y X alineada.
 - [x] «Qué tal la quedada»: formulario limitado a la pantalla y desplazamiento en móvil.
 - [x] Añadir fotos propias y crear story en «Qué tal la quedada»; también accesible al organizar. Fotos privadas y stories en Álbumes.
-# Swipe & Hike
+# drift
 - [x] Portada inmersiva al abrir Descubrir: deslizar hacia arriba salta directamente la portada y queda la cabecera fija. Sustituye al onboarding tras registrarse.
 - [x] Mis planes: pestañas más cerca de las listas de Próximas y Terminadas.
 - [x] Contacto de los perfiles inventados: un email inventado.
@@ -78,7 +78,7 @@
 - [x] Aplicar estética inmersiva oliva/carbón a toda la app según nueva referencia.
 - [x] Álbumes con portadas fotográficas y meses grandes; utilizar paisajes sin personas según elección de la usuaria.
 - [x] Descubrimiento editorial, fotografía, filtros, swipe y detalle.
-- [x] Nombre elegido Swipe & Hike en todas las pantallas.
+- [x] Nombre elegido drift en todas las pantallas.
 - [x] Google y enlace mágico, perfil deportivo y solicitudes persistentes.
 - [x] Publicación, cierre/reapertura, cancelación y aceptación con plazas atómicas.
 - [x] Mis planes, perfiles públicos, reportes y borrado de cuenta.
@@ -181,3 +181,5 @@
 - [x] Dar un tono más verde al fondo oscuro general de la app.
 - [x] Añadir contacto y coordinación por WhatsApp al detalle y la página compartida, con muestra no activa y enlaces reales privados.
 - [x] Comprobar contacto en móvil y ordenador y permisos de los enlaces (4 pruebas; sin acceder a grupos externos).
+- [x] Renombrar la app y el proyecto a drift, con portada, textos, títulos e icono coherentes.
+- [x] Comprobar la nueva marca en móvil y ordenador y mantener la URL actual.

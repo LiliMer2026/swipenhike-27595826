@@ -10,7 +10,7 @@ beforeEach(() => { route.pathname = '/'; route.hash = ''; });
 describe('Bienvenida solo al aterrizar en la app', () => {
   it('aparece al entrar directamente en Descubrir', () => {
     render(<HomeCover/>);
-    expect(screen.getByRole('dialog', { name: 'Portada de Swipe & Hike' })).toBeVisible();
+    expect(screen.getByRole('dialog', { name: 'Portada de drift' })).toBeVisible();
   });
   it('no aparece al llegar a Descubrir desde otra pantalla', () => {
     route.pathname = '/mis-planes';
