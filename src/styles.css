@@ -768,3 +768,7 @@
 @media(min-width:1024px){.swipe-home-content{width:min(100%,1320px);padding-inline:32px}}
 @media(min-width:1180px){.discovery-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}}
 @media(min-width:1024px) and (hover:hover) and (pointer:fine){.discovery-view-bar{display:none}.discovery-home .filter-bar{margin-bottom:18px}}
+
+/* Evita que el móvil amplíe la página: sin zoom por doble toque ni al enfocar campos (iOS amplía si el texto es <16px). El pellizco para ampliar sigue disponible. */
+html{touch-action:manipulation;text-size-adjust:100%}
+@media(pointer:coarse){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),select,textarea{font-size:16px!important}}
