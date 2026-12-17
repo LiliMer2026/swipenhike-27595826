@@ -59,7 +59,7 @@ function Albums() {
   stories.slice(next).forEach((item, offset) => tiles.push({ kind: 'story', story: item, index: next + offset }));
   return <main className="page-content album-page"><div className="eyebrow">TU GENTE, TUS CAMINOS</div><div className="album-heading"><h1>Troopers.</h1><Users/></div>
     <CommunityProfiles/>
-    <h2 className="community-photos-title">Fotos con tu comunidad</h2>
+    <h2 className="community-photos-title">Fotos con tus troopers</h2>
     <p className="album-intro">{stories.length ? `${stories.length} ${stories.length === 1 ? 'story tuyo' : 'stories tuyos'} entre las fotos.` : user ? 'Los stories de las quedadas que organizas o a las que vas aparecerán aquí, en formato alargado, entre las fotos.' : 'Entra para ver aquí los stories de tus quedadas, en formato alargado, entre las fotos.'}</p>
     <div className="album-create-actions"><Button onClick={() => openCreation('photos')}><Plus/>Añadir fotos</Button><Button variant="outline" onClick={() => openCreation('story')}><Images/>Crear story</Button></div>
     <div className="album-grid">{tiles.map((tile, index) => tile.kind === 'photo'
