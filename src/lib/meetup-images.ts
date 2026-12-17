@@ -16,8 +16,12 @@ import valley from '@/assets/plan-valle.asset.json';
 import riverRun from '@/assets/plan-running-rio.asset.json';
 import parkRun from '@/assets/plan-running-parque.asset.json';
 import treeRun from '@/assets/plan-running-arboles.asset.json';
+import embalse from '@/assets/plan-embalse.asset.json';
+import cumbreOtono from '@/assets/plan-cumbre-otono.asset.json';
+import retiroRun from '@/assets/plan-running-retiro.asset.json';
+import amanecerRun from '@/assets/plan-running-amanecer.asset.json';
 
-export const MEETUP_IMAGE_KEYS = ['ridge', 'hiking', 'runners', 'park', 'peaks', 'lake', 'lagoon', 'avenue', 'steps', 'street', 'meadow', 'hillside', 'pinar', 'river', 'valley', 'river-run', 'park-run', 'tree-run'] as const;
+export const MEETUP_IMAGE_KEYS = ['ridge', 'hiking', 'runners', 'park', 'peaks', 'lake', 'lagoon', 'avenue', 'steps', 'street', 'meadow', 'hillside', 'pinar', 'river', 'valley', 'river-run', 'park-run', 'tree-run', 'embalse', 'cumbre-otono', 'retiro-run', 'amanecer-run'] as const;
 export type MeetupImageKey = typeof MEETUP_IMAGE_KEYS[number];
 export const meetupImages = [
   { key: 'ridge', url: ridge.url, label: 'Sendero entre cumbres' },
@@ -38,6 +42,10 @@ export const meetupImages = [
   { key: 'river-run', url: riverRun.url, label: 'Running junto al río' },
   { key: 'park-run', url: parkRun.url, label: 'Carrera al atardecer' },
   { key: 'tree-run', url: treeRun.url, label: 'Running entre árboles' },
+  { key: 'embalse', url: embalse.url, label: 'Sendero junto al embalse' },
+  { key: 'cumbre-otono', url: cumbreOtono.url, label: 'Cresta de granito en la sierra' },
+  { key: 'retiro-run', url: retiroRun.url, label: 'Trote por el parque al atardecer' },
+  { key: 'amanecer-run', url: amanecerRun.url, label: 'Running al amanecer junto al río' },
 ] as const;
 
 export function selectedMeetupImage(key: string | undefined) {

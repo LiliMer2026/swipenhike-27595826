@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { recoverPassed, withoutRequested } from '@/lib/discovery-state';
+import { recoverPassed, resolveDiscoveryView, withoutRequested } from '@/lib/discovery-state';
 import { filtersSchema } from '@/lib/meetups';
 
 describe('Recuperar planes descartados', () => {
@@ -17,6 +17,12 @@ describe('Recuperar planes descartados', () => {
   it('conserva la vista listado y los filtros al leer el enlace', () => {
     expect(filtersSchema.parse({ view: 'listado', sport: 'trekking', women: true })).toMatchObject({ view: 'listado', sport: 'trekking', women: true });
     expect(filtersSchema.parse({}).view).toBe('swipe');
+  });
+  it('en escritorio siempre muestra listado y en móvil o tablet respeta swipe y listado', () => {
+    expect(resolveDiscoveryView('swipe', true)).toBe('listado');
+    expect(resolveDiscoveryView(undefined, true)).toBe('listado');
+    expect(resolveDiscoveryView('swipe', false)).toBe('swipe');
+    expect(resolveDiscoveryView('listado', false)).toBe('listado');
   });
 });
 

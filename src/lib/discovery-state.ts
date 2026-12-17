@@ -8,3 +8,9 @@ export function withoutRequested<T extends { id: string }>(plans: readonly T[], 
   const ids = new Set(requested);
   return plans.filter(plan => !ids.has(plan.id));
 }
+
+/** Desktop screens without touch only offer the list view; mobile and tablet keep swipe and list. */
+export function resolveDiscoveryView(requestedView: string | undefined, desktopOnly: boolean): 'swipe' | 'listado' {
+  if (desktopOnly) return 'listado';
+  return requestedView === 'listado' ? 'listado' : 'swipe';
+}

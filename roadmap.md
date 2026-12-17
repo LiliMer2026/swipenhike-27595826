@@ -200,3 +200,7 @@
 - [x] Suavizar el fondo de Descubrir en escritorio para evitar la textura pixelada al ampliarlo; comprobado visualmente.
 
 - [x] Igualar el tamaño y acabado de los iconos de vista al botón de filtros; comprobado en móvil y escritorio.
+- [x] Añadir botón «Aplicar» en el panel de filtros para cerrarlo tras elegir opciones.
+- [x] Escritorio solo en vista listado (sin selector ni swipe); mantener swipe y listado en móvil y tablet.
+- [x] Cambiar «Equipo drift» por «Equipo troop» en las quedadas existentes y generar más tarjetas de planes con fotos únicas.
+- [x] Sustituir «Pasar» por «Descartar» en las tarjetas del listado (confirmado por la usuaria).
