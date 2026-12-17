@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from './ui/button';
+import { whatsappGroupUrl } from '@/lib/meetups';
 import { useRitmoSession } from './ritmo-session';
 
 export function PlanContact({ meetupId }: { meetupId: string; demo?: boolean }) {
@@ -18,11 +19,11 @@ export function PlanContact({ meetupId }: { meetupId: string; demo?: boolean }) 
     },
   });
   const url = user ? contact.data : null;
-  const valid = url && /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+$/.test(url);
+  const valid = url ? whatsappGroupUrl(url) : null;
   return <section className="plan-contact" aria-label="Contacto y coordinación">
     <h3><MessageCircle aria-hidden="true"/>Contacto y coordinación</h3>
     <p>Quien organiza podrá contactarte por el teléfono o email que indiques en tu solicitud. Ese contacto no se muestra públicamente.</p>
-    <p>Cuando te acepte, encontrarás el grupo privado de WhatsApp en Mis planes. Allí podréis concretar el punto de encuentro, compartir coche y avisar de cambios.</p>
-    {user && contact.isError ? <p role="status">No pudimos cargar el enlace. Vuelve a abrir el plan para intentarlo de nuevo.</p> : valid ? <Button asChild variant="outline"><a href={url} target="_blank" rel="noopener noreferrer">Abrir grupo de WhatsApp <ArrowUpRight/></a></Button> : <p className="plan-contact-private">El enlace solo está disponible para quien organiza y las personas con plaza aceptada.</p>}
+    <p>Quien organiza puede contactar posteriormente o añadir un grupo privado de WhatsApp. Si hay grupo, solo tendrás acceso cuando te acepte.</p>
+    {user && contact.isError ? <p role="status">No pudimos cargar el enlace. Vuelve a abrir el plan para intentarlo de nuevo.</p> : valid ? <Button asChild variant="outline"><a href={valid ?? undefined} target="_blank" rel="noopener noreferrer">Abrir grupo de WhatsApp <ArrowUpRight/></a></Button> : <p className="plan-contact-private">Si hay un grupo, el enlace solo está disponible para quien organiza y las personas con plaza aceptada.</p>}
   </section>;
 }

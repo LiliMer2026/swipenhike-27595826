@@ -59,11 +59,11 @@ function Profile() {
   const remove = useServerFn(deleteAccount); const query = useQueryClient(); const navigate = useNavigate();
   if (!user) return <main className="page-content"><div className="eyebrow">TU PUNTO DE PARTIDA</div><h1>Tu ritmo cuenta.</h1><p>Entra para completar tu perfil y conocer a gente de tu nivel.</p><Button asChild><AuthLink>Entrar <ArrowUpRight/></AuthLink></Button></main>;
   return <main className="page-content"><div className="eyebrow">TU PUNTO DE PARTIDA</div><h1>{profile?.name ? `Hola, ${profile.name}.` : 'Vamos a conocernos.'}</h1><p>Un poco sobre ti, muchos caminos por delante.</p>
-    {profile && <div className="profile-summary"><ProfilePhoto userId={user.id} path={profile.avatar_path} name={profile.name} onSaved={refresh}/><div><b>{profile.name}</b><p>{paceLabel(profile.pace)} min/km · Última ruta: {profile.last_km} km, {profile.last_elevation} m</p>{profile.zone && <p className="profile-zone"><MapPin size={13}/>{profile.zone}</p>}</div></div>}
+    {profile && <div className="profile-summary"><ProfilePhoto userId={user.id} path={profile.avatar_path} name={profile.name} onSaved={refresh}/><div><b>{profile.name}</b><p>{[profile.age !== null ? `${profile.age} años` : '', profile.pace !== null ? `${paceLabel(profile.pace)} min/km` : '', profile.last_km !== null ? `Última ruta: ${profile.last_km} km` : '', profile.last_elevation !== null ? `${profile.last_elevation} m de desnivel` : ''].filter(Boolean).join(' · ')}</p>{profile.zone && <p className="profile-zone"><MapPin size={13}/>{profile.zone}</p>}</div></div>}
     <form ref={form} key={profile?.id || 'new'} className="form-grid two-cols profile-form" onChange={event => setDirty(hasProfileChanges(saved.current, snapshot(event.currentTarget)))} onSubmit={async e => {
       e.preventDefault(); const f = new FormData(e.currentTarget);
-      const result = profileSchema.safeParse({ name: f.get('name'), gender: f.get('gender'), pace: f.get('pace'), last_km: f.get('last_km'), last_elevation: f.get('last_elevation'), bio: f.get('bio'), zone: f.get('zone'), trek_pace: f.get('trek_pace'), adult: f.get('adult') === 'on', terms: f.get('terms') === 'on' });
-      if (!result.success) { toast.error('Revisa tus datos y acepta la edad y las condiciones.'); return; }
+      const result = profileSchema.safeParse({ name: f.get('name'), gender: f.get('gender'), age: f.get('age'), pace: f.get('pace'), last_km: f.get('last_km'), last_elevation: f.get('last_elevation'), bio: f.get('bio'), zone: f.get('zone'), trek_pace: f.get('trek_pace'), adult: f.get('adult') === 'on', terms: f.get('terms') === 'on' });
+      if (!result.success) { toast.error('Revisa los datos que has indicado y acepta la edad y las condiciones.'); return; }
       setBusy(true);
       try { await saving.mutateAsync({ data: result.data }); await refresh(); toast.success('Tu perfil está listo.'); await navigate({ to: '/', search: { sport: 'todos', women: false, day: 'todos', pace: 'todos' } }); }
       catch (e) { toast.error(e instanceof Error ? e.message : 'No se pudo guardar'); }
@@ -71,11 +71,12 @@ function Profile() {
     }}>
       <label>Nombre<input name="name" required minLength={2} maxLength={80} defaultValue={profile?.name || ''}/></label>
       <label>Género declarado<span className="form-select-control"><select name="gender" defaultValue={profile?.gender || 'mujer'}><option value="mujer">Mujer</option><option value="hombre">Hombre</option><option value="otro">Otro</option></select><ChevronDown aria-hidden="true"/></span></label>
+      <label>Edad · años (opcional)<input type="number" name="age" min={18} max={120} step={1} defaultValue={profile?.age ?? ''} placeholder="Tu edad"/></label>
       <ProfileLocation initialZone={profile?.zone || ''} onZoneChange={zone => { if (form.current) setDirty(hasProfileChanges(saved.current, { ...snapshot(form.current), zone })); }}/>
-      <label>Ritmo running · min/km<input type="number" name="pace" min={2} max={15} step="0.1" defaultValue={profile?.pace || 6}/></label>
-      <label>Ritmo trekking<span className="form-select-control"><select name="trek_pace" defaultValue={profile?.trek_pace || 'moderado'}>{TREK_PACES.map(pace => <option key={pace.value} value={pace.value}>{pace.label}</option>)}</select><ChevronDown aria-hidden="true"/></span></label>
-      <label>Última ruta · km<input type="number" name="last_km" min={0} max={200} step="0.1" defaultValue={profile?.last_km || 10}/></label>
-      <label>Desnivel de tu última ruta · m<input type="number" name="last_elevation" min={0} max={10000} defaultValue={profile?.last_elevation || 300}/></label>
+      <label>Ritmo running · min/km (opcional)<input type="number" name="pace" min={2} max={15} step="0.1" defaultValue={profile?.pace ?? ''} placeholder="Si practicas running"/></label>
+      <label>Ritmo trekking (opcional)<span className="form-select-control"><select name="trek_pace" defaultValue={profile?.trek_pace ?? ''}><option value="">Sin especificar</option>{TREK_PACES.map(pace => <option key={pace.value} value={pace.value}>{pace.label}</option>)}</select><ChevronDown aria-hidden="true"/></span></label>
+      <label>Última ruta · km (opcional)<input type="number" name="last_km" min={0} max={200} step="0.1" defaultValue={profile?.last_km ?? ''}/></label>
+      <label>Desnivel de tu última ruta · m (opcional)<input type="number" name="last_elevation" min={0} max={10000} defaultValue={profile?.last_elevation ?? ''}/></label>
       <label className="wide">Sobre ti<textarea name="bio" maxLength={1000} defaultValue={profile?.bio || ''} placeholder="Qué te gusta hacer ahí fuera…"/></label>
       <label className="wide check-label"><input type="checkbox" name="adult" required defaultChecked={profile?.adult}/>Tengo 18 años o más.</label>
       <label className="wide check-label"><input type="checkbox" name="terms" required defaultChecked={Boolean(profile?.terms_at)}/>Acepto las condiciones y la política de privacidad.</label>

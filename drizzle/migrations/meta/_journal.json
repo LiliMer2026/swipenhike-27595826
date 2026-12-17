@@ -155,6 +155,13 @@
       "when": 1797237797192,
       "tag": "0021_restrict_direct_published_photo_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1797534877432,
+      "tag": "0022_optional_profile_sports_and_age",
+      "breakpoints": true
     }
   ]
 }

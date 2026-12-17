@@ -312,45 +312,48 @@ export type Database = {
       profiles: {
         Row: {
           adult: boolean
+          age: number | null
           avatar_path: string | null
           bio: string
           gender: string
           id: string
-          last_elevation: number
-          last_km: number
+          last_elevation: number | null
+          last_km: number | null
           name: string
-          pace: number
+          pace: number | null
           terms_at: string | null
-          trek_pace: string
+          trek_pace: string | null
           zone: string
         }
         ComputedFields: never
         Insert: {
           adult?: boolean
+          age?: number | null
           avatar_path?: string | null
           bio?: string
           gender?: string
           id: string
-          last_elevation?: number
-          last_km?: number
+          last_elevation?: number | null
+          last_km?: number | null
           name?: string
-          pace?: number
+          pace?: number | null
           terms_at?: string | null
-          trek_pace?: string
+          trek_pace?: string | null
           zone?: string
         }
         Update: {
           adult?: boolean
+          age?: number | null
           avatar_path?: string | null
           bio?: string
           gender?: string
           id?: string
-          last_elevation?: number
-          last_km?: number
+          last_elevation?: number | null
+          last_km?: number | null
           name?: string
-          pace?: number
+          pace?: number | null
           terms_at?: string | null
-          trek_pace?: string
+          trek_pace?: string | null
           zone?: string
         }
         Relationships: []

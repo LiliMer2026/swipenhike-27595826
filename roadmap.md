@@ -208,6 +208,7 @@
 - [x] Añadir 10 tarjetas de planes de ejemplo más con fotos únicas.
 - [x] Ajustar los márgenes y alineación de la barra de botones de cada tarjeta del listado en móvil y escritorio.
 
-- [ ] Añadir y comprobar banner al enviar email de confirmación.
-- [ ] Hacer opcionales los datos deportivos del perfil sin inventar niveles.
-- [ ] Añadir edad al perfil y validar su guardado.
+- [x] Añadir y comprobar banner al enviar email de confirmación (envío simulado).
+- [x] Hacer opcionales los datos deportivos del perfil sin inventar niveles; validación y guardado con pruebas.
+- [x] Añadir edad opcional al perfil; comprobar formulario y guardado con pruebas.
+- [x] Publicar: WhatsApp opcional, elegir enlace o contactar después; pegado desde portapapeles comprobado y guardado con pruebas.
