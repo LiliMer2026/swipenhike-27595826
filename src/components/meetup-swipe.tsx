@@ -157,9 +157,9 @@ export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo,
         onPointerCancel={event => { if (event.pointerType === 'touch') return; suppressDetail.current = true; if (!locked.current) resetGesture(); }} onLostPointerCapture={event => { if (event.pointerType === 'touch' || event.target !== event.currentTarget) return; gesture.current = null; if (!locked.current) resetGesture(); }}>
         <MeetupCardFace current={current} drag={drag} leaving={leaving} front/>
         <button type="button" className="swipe-card-detail" aria-label={`Ver detalle de ${current.title}`} disabled={Boolean(leaving)} onClick={event => { if (!locked.current && (event.detail === 0 || !suppressDetail.current)) onDetail(current); }}/>
-      </article> : <div className="deck-empty"><Mountain size={40}/><h2>{items.length ? 'Ya has visto todos los planes.' : 'No hay planes con estos filtros.'}</h2>{canUndo && <Button variant="outline" onClick={onUndo}><RotateCcw/>Recuperar último plan</Button>}</div>}
+      </article> : <div className="deck-empty"><Mountain size={40}/><h2>{items.length ? 'Ya has visto todos los planes.' : 'No hay planes con estos filtros.'}</h2></div>}
     </div>
-    <div className="deck-actions"><Button variant="outline" size="icon" className="deck-pass" title="Pasar plan" aria-label="Pasar plan" disabled={!current || Boolean(leaving)} onClick={() => decide('pass')}><X/></Button><Button size="icon" className="deck-join" title="Quiero unirme" aria-label="Quiero unirme" disabled={!current || Boolean(leaving)} onClick={() => decide('join')}><Heart/></Button></div>
+    <div className="deck-actions"><Button variant="outline" size="icon" className="deck-undo" title="Recuperar último plan" aria-label="Recuperar último plan" disabled={!canUndo || Boolean(leaving)} onClick={onUndo}><RotateCcw aria-hidden="true"/></Button><Button variant="outline" size="icon" className="deck-pass" title="Pasar plan" aria-label="Pasar plan" disabled={!current || Boolean(leaving)} onClick={() => decide('pass')}><X/></Button><Button size="icon" className="deck-join" title="Quiero unirme" aria-label="Quiero unirme" disabled={!current || Boolean(leaving)} onClick={() => decide('join')}><Heart/></Button></div>
   </div>;
 }
 
