@@ -189,3 +189,6 @@
 - [x] Permitir recuperar el último plan descartado o todos en Descubrir.
 
 - [x] Aclarar los verdes generales y sustituir el negro de la entrada por verde oscuro.
+
+- [x] Selector Swipe/Listado con iconos discretos del tamaño de los filtros; comprobado en móvil y escritorio.
+- [x] Aclarar el fondo verde detrás de la montaña de la portada y comprobar legibilidad en móvil y escritorio.
