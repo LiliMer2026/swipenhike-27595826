@@ -204,3 +204,6 @@
 - [x] Escritorio solo en vista listado (sin selector ni swipe); mantener swipe y listado en móvil y tablet.
 - [x] Cambiar «Equipo drift» por «Equipo troop» en las quedadas existentes y generar más tarjetas de planes con fotos únicas.
 - [x] Sustituir «Pasar» por «Descartar» en las tarjetas del listado (confirmado por la usuaria).
+- [x] Reducir los márgenes laterales en escritorio ampliando el contenedor de Descubrir y mostrando el listado en 3 columnas.
+- [x] Añadir 10 tarjetas de planes de ejemplo más con fotos únicas.
+- [x] Ajustar los márgenes y alineación de la barra de botones de cada tarjeta del listado en móvil y escritorio.

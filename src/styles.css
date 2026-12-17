@@ -747,8 +747,8 @@
 .discovery-list-copy{position:absolute;inset:auto 20px 20px;display:grid;gap:8px;font-size:14px}
 .discovery-list-copy h2{font-size:26px;line-height:1.15;font-weight:600;letter-spacing:-.035em}
 .discovery-list-place{display:flex;gap:6px;align-items:center}
-.discovery-list-actions{display:flex;gap:10px;padding:14px 16px}
-.discovery-list-actions>button{flex:1;min-height:44px}
+.discovery-list-actions{display:flex;gap:10px;padding:16px 20px}
+.discovery-list-actions>button{flex:1 1 0;min-width:0;min-height:44px;padding-inline:12px}
 .discovery-list-detail:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
 @media(max-width:699px){.discovery-list{grid-template-columns:minmax(0,1fr);gap:20px}.discovery-list-detail{height:290px}.discovery-list-copy h2{font-size:24px}}
 
@@ -765,4 +765,6 @@
 .featured-restrictions{grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end}
 .filters-actions{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:4px}
 .filters-actions>button:last-child{border-radius:30px;padding-inline:22px;min-height:40px}
+@media(min-width:1024px){.swipe-home-content{width:min(100%,1320px);padding-inline:32px}}
+@media(min-width:1180px){.discovery-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}}
 @media(min-width:1024px) and (hover:hover) and (pointer:fine){.discovery-view-bar{display:none}.discovery-home .filter-bar{margin-bottom:18px}}

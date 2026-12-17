@@ -20,8 +20,18 @@ import embalse from '@/assets/plan-embalse.asset.json';
 import cumbreOtono from '@/assets/plan-cumbre-otono.asset.json';
 import retiroRun from '@/assets/plan-running-retiro.asset.json';
 import amanecerRun from '@/assets/plan-running-amanecer.asset.json';
+import bosqueNiebla from '@/assets/plan-bosque-niebla.asset.json';
+import cascadaSierra from '@/assets/plan-cascada-sierra.asset.json';
+import sendaGranito from '@/assets/plan-senda-granito.asset.json';
+import refugioNorte from '@/assets/plan-refugio-norte.asset.json';
+import atardecerCuerda from '@/assets/plan-atardecer-cuerda.asset.json';
+import dehesaRun from '@/assets/plan-running-dehesa.asset.json';
+import puenteRun from '@/assets/plan-running-puente.asset.json';
+import pistaRun from '@/assets/plan-running-pista.asset.json';
+import oesteRun from '@/assets/plan-running-parque-oeste.asset.json';
+import valdebebasRun from '@/assets/plan-running-valdebebas.asset.json';
 
-export const MEETUP_IMAGE_KEYS = ['ridge', 'hiking', 'runners', 'park', 'peaks', 'lake', 'lagoon', 'avenue', 'steps', 'street', 'meadow', 'hillside', 'pinar', 'river', 'valley', 'river-run', 'park-run', 'tree-run', 'embalse', 'cumbre-otono', 'retiro-run', 'amanecer-run'] as const;
+export const MEETUP_IMAGE_KEYS = ['ridge', 'hiking', 'runners', 'park', 'peaks', 'lake', 'lagoon', 'avenue', 'steps', 'street', 'meadow', 'hillside', 'pinar', 'river', 'valley', 'river-run', 'park-run', 'tree-run', 'embalse', 'cumbre-otono', 'retiro-run', 'amanecer-run', 'bosque-niebla', 'cascada-sierra', 'senda-granito', 'refugio-norte', 'atardecer-cuerda', 'dehesa-run', 'puente-run', 'pista-run', 'oeste-run', 'valdebebas-run'] as const;
 export type MeetupImageKey = typeof MEETUP_IMAGE_KEYS[number];
 export const meetupImages = [
   { key: 'ridge', url: ridge.url, label: 'Sendero entre cumbres' },
@@ -46,6 +56,16 @@ export const meetupImages = [
   { key: 'cumbre-otono', url: cumbreOtono.url, label: 'Cresta de granito en la sierra' },
   { key: 'retiro-run', url: retiroRun.url, label: 'Trote por el parque al atardecer' },
   { key: 'amanecer-run', url: amanecerRun.url, label: 'Running al amanecer junto al río' },
+  { key: 'bosque-niebla', url: bosqueNiebla.url, label: 'Sendero entre hayas y niebla' },
+  { key: 'cascada-sierra', url: cascadaSierra.url, label: 'Puente sobre arroyo de montaña' },
+  { key: 'senda-granito', url: sendaGranito.url, label: 'Senda entre granito en La Pedriza' },
+  { key: 'refugio-norte', url: refugioNorte.url, label: 'Refugio de piedra en la sierra' },
+  { key: 'atardecer-cuerda', url: atardecerCuerda.url, label: 'Cuerda de montaña al atardecer' },
+  { key: 'dehesa-run', url: dehesaRun.url, label: 'Trote entre pinos en la Dehesa' },
+  { key: 'puente-run', url: puenteRun.url, label: 'Rodaje nocturno por pasarela' },
+  { key: 'pista-run', url: pistaRun.url, label: 'Series en pista exterior' },
+  { key: 'oeste-run', url: oesteRun.url, label: 'Carrera matinal en Parque del Oeste' },
+  { key: 'valdebebas-run', url: valdebebasRun.url, label: 'Rodaje abierto en Valdebebas' },
 ] as const;
 
 export function selectedMeetupImage(key: string | undefined) {
