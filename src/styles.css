@@ -780,5 +780,5 @@ html{touch-action:manipulation;text-size-adjust:100%}
 .auth-email-banner b{overflow-wrap:anywhere}
 
 .plan-contact-choice{margin:0;padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--glass);display:grid;gap:16px;min-width:0}
-.plan-contact-choice legend{font-size:14px;padding-inline:6px}
+.plan-contact-choice .plan-contact-title{font-size:14px;padding:0;margin:0}
 .plan-contact-choice p,.plan-contact-choice label>span{font-size:14px;line-height:1.6}
