@@ -207,3 +207,7 @@
 - [x] Reducir los márgenes laterales en escritorio ampliando el contenedor de Descubrir y mostrando el listado en 3 columnas.
 - [x] Añadir 10 tarjetas de planes de ejemplo más con fotos únicas.
 - [x] Ajustar los márgenes y alineación de la barra de botones de cada tarjeta del listado en móvil y escritorio.
+
+- [ ] Añadir y comprobar banner al enviar email de confirmación.
+- [ ] Hacer opcionales los datos deportivos del perfil sin inventar niveles.
+- [ ] Añadir edad al perfil y validar su guardado.
