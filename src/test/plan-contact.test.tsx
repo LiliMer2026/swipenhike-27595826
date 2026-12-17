@@ -18,13 +18,19 @@ it('abre el enlace real devuelto bajo las políticas de la cuenta', () => {
   render(<PlanContact meetupId="plan"/>);
   expect(screen.getByRole('link', { name: 'Abrir grupo de WhatsApp' })).toHaveAttribute('href', state.data);
 });
-it('no convierte la muestra inventada en un enlace a un grupo ajeno', () => {
+it('no muestra ni siquiera el enlace inventado antes de ser aceptado', () => {
   render(<PlanContact meetupId="plan" demo/>);
-  expect(screen.getByText('https://chat.whatsapp.com/EjemploTroop')).toBeInTheDocument();
+  expect(screen.queryByText('https://chat.whatsapp.com/EjemploTroop')).not.toBeInTheDocument();
   expect(screen.queryByRole('link')).not.toBeInTheDocument();
 });
 it('no abre una dirección ajena a grupos de WhatsApp', () => {
   state.user = { id: 'accepted' }; state.data = 'https://example.com';
   render(<PlanContact meetupId="plan"/>);
   expect(screen.queryByRole('link')).not.toBeInTheDocument();
+});
+it.each(['pendiente', 'espera', 'rechazada', 'cancelada'])('no muestra grupo cuando la política no permite leerlo: %s', status => {
+  state.user = { id: status };
+  render(<PlanContact meetupId="plan" demo/>);
+  expect(screen.queryByRole("link")).not.toBeInTheDocument();
+  expect(screen.queryByText("https://chat.whatsapp.com/EjemploTroop")).not.toBeInTheDocument();
 });

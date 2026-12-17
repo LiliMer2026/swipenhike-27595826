@@ -1,3 +1,6 @@
+- [x] Tarjetas: personas y coches arriba a la derecha, completo debajo sin solapar información; comprobado en móvil y escritorio.
+- [x] Ocultar de Descubrir todas las quedadas ya solicitadas y comprobar recarga y ambas vistas.
+- [x] Mostrar el grupo privado de WhatsApp solo tras aceptación (o a quien organiza), sin muestras visibles antes; comprobadas políticas, pruebas y detalle pendiente.
 - [x] Aplicar cristal iOS a todos los modales, conservando scroll y controles.
 - [x] Publicar: usar el mismo acabado de campos que Perfil.
 - [x] Comunidad: efecto cristal iOS en tarjetas de perfiles compatibles.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { recoverPassed } from '@/lib/discovery-state';
+import { recoverPassed, withoutRequested } from '@/lib/discovery-state';
 import { filtersSchema } from '@/lib/meetups';
 
 describe('Recuperar planes descartados', () => {
@@ -17,5 +17,16 @@ describe('Recuperar planes descartados', () => {
   it('conserva la vista listado y los filtros al leer el enlace', () => {
     expect(filtersSchema.parse({ view: 'listado', sport: 'trekking', women: true })).toMatchObject({ view: 'listado', sport: 'trekking', women: true });
     expect(filtersSchema.parse({}).view).toBe('swipe');
+  });
+});
+
+describe('Planes ya solicitados', () => {
+  it.each(['pendiente', 'aceptada', 'espera', 'rechazada', 'cancelada'])('oculta solicitudes %s al cargar los planes', status => {
+    const requests = [{ meetup_id: 'solicitado', status }];
+    expect(withoutRequested([{ id: 'solicitado' }, { id: 'nuevo' }], requests.map(request => request.meetup_id))).toEqual([{ id: 'nuevo' }]);
+  });
+  it('recuperar descartes no recupera planes solicitados', () => {
+    const plans = withoutRequested([{ id: 'solicitado' }, { id: 'descartado' }], ['solicitado']);
+    expect(withoutRequested(plans, recoverPassed(['descartado']))).toEqual([{ id: 'descartado' }]);
   });
 });

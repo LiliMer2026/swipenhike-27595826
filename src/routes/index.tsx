@@ -1,12 +1,14 @@
 import { createFileRoute, useNavigate, useLocation } from '@tanstack/react-router';
-import { useSuspenseQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { Compass, Footprints, Mountain, ShieldCheck, SlidersHorizontal, Layers, List } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { MeetupDetail } from '@/components/meetup-detail';
 import { MeetupSwipe } from '@/components/meetup-swipe';
 import { MeetupList } from '@/components/meetup-list';
-import { recoverPassed } from '@/lib/discovery-state';
+import { recoverPassed, withoutRequested } from '@/lib/discovery-state';
+import { useRitmoSession } from '@/components/ritmo-session';
+import { supabase } from '@/integrations/supabase/client';
 import { MeetupStories } from '@/components/meetup-stories';
 import { filterMeetups, filtersSchema, NEAR_OPTIONS, PACE_LEVELS, RANGE_FILTERS, type Meetup } from '@/lib/meetups';
 import { meetupsQuery } from '@/lib/meetups.functions';
@@ -34,12 +36,35 @@ function Discover() {
   const filters = Route.useSearch();
   const navigate = useNavigate({ from: '/' });
   const [position, setPosition] = useState<Point | null>(null);
-  const items = useMemo(() => filterMeetups(meetups, filters, position), [meetups, filters, position]);
+  const { user, ready } = useRitmoSession();
+  const queryClient = useQueryClient();
+  const [sentRequests, setSentRequests] = useState<{ userId: string | undefined; ids: string[] }>({ userId: undefined, ids: [] });
+  const requested = sentRequests.userId === user?.id ? sentRequests.ids : [];
+  const myRequests = useQuery({
+    queryKey: ['discovery-requests', user?.id, meetups.map(plan => plan.id)],
+    enabled: ready && Boolean(user),
+    gcTime: 0,
+    queryFn: async () => {
+      if (!user || !meetups.length) return [];
+      const ids: string[] = [];
+      // Scope before paging, and continue even when the service returns a short page.
+      for (let offset = 0; ; ) {
+        const { data, error } = await supabase.from('requests').select('id,meetup_id').eq('profile_id', user.id).in('meetup_id', meetups.map(plan => plan.id)).order('id').range(offset, offset + 79);
+        if (error) throw new Error('No pudimos comprobar tus solicitudes.');
+        if (!data.length) return ids;
+        ids.push(...data.map(request => request.meetup_id));
+        offset += data.length;
+      }
+    },
+  });
+  const items = useMemo(() => {
+    if (!ready || (user && (myRequests.isPending || myRequests.isError))) return [];
+    return filterMeetups(withoutRequested(meetups, [...(user ? myRequests.data ?? [] : []), ...requested]), filters, position);
+  }, [meetups, filters, position, ready, user, myRequests.data, myRequests.isPending, myRequests.isError, requested]);
   const extra = [filters.day, PACE_LEVELS.some(level => level.value === filters.pace) ? filters.pace : 'todos', filters.zone, filters.near, filters.km, filters.climb, filters.time].filter(value => value !== 'todos').length + (filters.location ? 1 : 0);
   // The position stays in this tab only: it is never saved or put in the link.
   function locate() { if (!('geolocation' in navigator)) { toast.error('Tu navegador no permite compartir la ubicación.'); return; } navigator.geolocation.getCurrentPosition(found => setPosition({ lat: found.coords.latitude, lng: found.coords.longitude }), () => toast.error('No pudimos obtener tu ubicación. Revisa el permiso del navegador.'), { maximumAge: 600000, timeout: 10000 }); }
   const [passed, setPassed] = useState<string[]>([]);
-  const [requested, setRequested] = useState<string[]>([]);
   const [detail, setDetail] = useState<Meetup | null>(null);
   const [join, setJoin] = useState(false);
   const [more, setMore] = useState(false);
@@ -59,5 +84,5 @@ function Discover() {
 <FilterSelect label="Desnivel" value={filters.climb} onChange={climb => update({ climb })} options={[{ value:'todos',label:'Cualquier desnivel' }, ...RANGE_FILTERS.climb.map(({ value, label }) => ({ value, label }))]}/>
 <FilterSelect label="Duración" value={filters.time} onChange={time => update({ time })} options={[{ value:'todos',label:'Cualquier duración' }, ...RANGE_FILTERS.time.map(({ value, label }) => ({ value, label }))]}/>
 <FilterSelect label="Ritmo" value={PACE_LEVELS.some(level => level.value === filters.pace) ? filters.pace : 'todos'} onChange={pace=>update({pace})} options={[{value:'todos',label:'Todos los ritmos'},...PACE_LEVELS]}/>
-<Button variant="ghost" onClick={()=>update({sport:'todos',women:false,day:'todos',pace:'todos',location:'',zone:'todos',near:'todos',km:'todos',climb:'todos',time:'todos'})}>Limpiar filtros</Button>{filters.near !== 'todos' && <p className="filters-note" role="status">{position ? 'Distancia aproximada en línea recta hasta el punto o la zona de salida. Tu ubicación no se guarda.' : <>Para filtrar por distancia necesitamos tu ubicación. <button type="button" onClick={locate}>Usar mi ubicación</button></>}</p>}</div>}<div className="discovery-view-bar"><div role="group" aria-label="Vista de planes" className="discovery-view-select"><Button size="icon" variant={filters.view !== 'listado' ? 'default' : 'outline'} aria-label="Vista swipe" title="Vista swipe" aria-pressed={filters.view !== 'listado'} onClick={() => update({ view: 'swipe' })}><Layers aria-hidden="true"/></Button><Button size="icon" variant={filters.view === 'listado' ? 'default' : 'outline'} aria-label="Vista listado" title="Vista listado" aria-pressed={filters.view === 'listado'} onClick={() => update({ view: 'listado' })}><List aria-hidden="true"/></Button></div></div>{filters.view === 'listado' ? <MeetupList canUndo={passed.length > 0} onUndo={() => setPassed(previous => recoverPassed(previous))} items={items} excluded={[...passed, ...requested]} onPass={item => setPassed(previous => [...previous, item.id])} onJoin={item => open(item, true)} onDetail={item => open(item, false)}/> : <MeetupSwipe items={items} excluded={[...passed, ...requested]} canUndo={passed.length > 0} onPass={item => setPassed(previous => [...previous, item.id])} onUndo={() => setPassed(previous => recoverPassed(previous))} onJoin={item => open(item, true)} onDetail={item => open(item, false)}/>}</section>{detail && <MeetupDetail key={detail.id} meetup={detail} joinInitially={join} onClose={() => setDetail(null)} onRequested={() => setRequested(previous => [...previous, detail.id])} onDecline={() => setPassed(previous => previous.includes(detail.id) ? previous : [...previous, detail.id])}/>}</main>;
+<Button variant="ghost" onClick={()=>update({sport:'todos',women:false,day:'todos',pace:'todos',location:'',zone:'todos',near:'todos',km:'todos',climb:'todos',time:'todos'})}>Limpiar filtros</Button>{filters.near !== 'todos' && <p className="filters-note" role="status">{position ? 'Distancia aproximada en línea recta hasta el punto o la zona de salida. Tu ubicación no se guarda.' : <>Para filtrar por distancia necesitamos tu ubicación. <button type="button" onClick={locate}>Usar mi ubicación</button></>}</p>}</div>}<div className="discovery-view-bar"><div role="group" aria-label="Vista de planes" className="discovery-view-select"><Button size="icon" variant={filters.view !== 'listado' ? 'default' : 'outline'} aria-label="Vista swipe" title="Vista swipe" aria-pressed={filters.view !== 'listado'} onClick={() => update({ view: 'swipe' })}><Layers aria-hidden="true"/></Button><Button size="icon" variant={filters.view === 'listado' ? 'default' : 'outline'} aria-label="Vista listado" title="Vista listado" aria-pressed={filters.view === 'listado'} onClick={() => update({ view: 'listado' })}><List aria-hidden="true"/></Button></div></div>{!ready || (user && myRequests.isPending) ? <p role="status">Comprobando tus solicitudes…</p> : user && myRequests.isError ? <div role="alert"><p>No pudimos comprobar tus solicitudes.</p><Button variant="outline" onClick={() => void myRequests.refetch()}>Volver a intentar</Button></div> : filters.view === 'listado' ? <MeetupList canUndo={passed.length > 0} onUndo={() => setPassed(previous => recoverPassed(previous))} items={items} excluded={[...passed, ...requested]} onPass={item => setPassed(previous => [...previous, item.id])} onJoin={item => open(item, true)} onDetail={item => open(item, false)}/> : <MeetupSwipe items={items} excluded={[...passed, ...requested]} canUndo={passed.length > 0} onPass={item => setPassed(previous => [...previous, item.id])} onUndo={() => setPassed(previous => recoverPassed(previous))} onJoin={item => open(item, true)} onDetail={item => open(item, false)}/>}</section>{detail && <MeetupDetail key={detail.id} meetup={detail} joinInitially={join} onClose={() => setDetail(null)} onRequested={() => { setSentRequests(previous => ({ userId: user?.id, ids: [...(previous.userId === user?.id ? previous.ids : []), detail.id] })); void queryClient.invalidateQueries({ queryKey: ['discovery-requests', user?.id] }); }} onDecline={() => setPassed(previous => previous.includes(detail.id) ? previous : [...previous, detail.id])}/>}</main>;
 }
