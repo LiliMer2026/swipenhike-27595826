@@ -115,6 +115,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="es">
       <head>
         <HeadContent />
+        <script src="https://t.contentsquare.net/uxa/105dd58865ff5.js" async />
       </head>
       <body>
         {children}
