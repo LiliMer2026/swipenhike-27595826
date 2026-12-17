@@ -18,7 +18,7 @@ import { dateLabel, ownStories, type Meetup } from '@/lib/meetups';
 import { pageMeta } from '@/lib/page-meta';
 
 export const Route = createFileRoute('/albumes')({
-  head: () => pageMeta('Comunidad', 'Gente de tu ritmo para invitar a tus rutas y las fotos de vuestros caminos compartidos en drift.'),
+  head: () => pageMeta('Comunidad', 'Gente de tu ritmo para invitar a tus rutas y las fotos de vuestros caminos compartidos en troop.'),
   component: Albums,
 });
 type AlbumPhoto = { key: string; label: string; url: string };

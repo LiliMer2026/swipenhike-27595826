@@ -20,7 +20,7 @@ it('abre el enlace real devuelto bajo las políticas de la cuenta', () => {
 });
 it('no convierte la muestra inventada en un enlace a un grupo ajeno', () => {
   render(<PlanContact meetupId="plan" demo/>);
-  expect(screen.getByText('https://chat.whatsapp.com/EjemploDrift')).toBeInTheDocument();
+  expect(screen.getByText('https://chat.whatsapp.com/EjemploTroop')).toBeInTheDocument();
   expect(screen.queryByRole('link')).not.toBeInTheDocument();
 });
 it('no abre una dirección ajena a grupos de WhatsApp', () => {

@@ -72,14 +72,14 @@ export function HomeCover() {
     release();
     if (go) play();
   }
-  return <section ref={cover} tabIndex={-1} data-ready={hydrated} className={`home-cover is-${phase}`} role="dialog" aria-modal="true" aria-label="Portada de drift" style={{ '--pull': `${pull}px` } as CSSProperties}
+  return <section ref={cover} tabIndex={-1} data-ready={hydrated} className={`home-cover is-${phase}`} role="dialog" aria-modal="true" aria-label="Portada de troop" style={{ '--pull': `${pull}px` } as CSSProperties}
     onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={release} onLostPointerCapture={event => { if (event.target === event.currentTarget) release(); }}
     onWheel={event => { if (event.deltaY > 20) play(); }}
     onKeyDown={event => { if (event.key === 'Escape') skip(); else if (event.key === 'ArrowUp' || event.key === 'ArrowDown' || event.key === 'PageDown') play(); }}
     onAnimationEnd={event => { if (event.target === event.currentTarget) setPhase('done'); }}>
     <img className="home-cover-photo" src={mountain.url} alt="" fetchPriority="high" width={1104} height={1472} draggable={false}/>
     <div className="home-cover-wash"/>
-    <span className="home-cover-logo">drift<span className="brand-dot">.</span></span>
+    <span className="home-cover-logo">troop<span className="brand-dot">.</span></span>
     {phase === 'idle' && <div className="home-cover-copy"><span>MADRID · SIERRA DE MADRID</span><p>Tu gente. <em>Tu próximo camino.</em></p><div className="home-cover-description">Encuentra personas con tu ritmo para correr o hacer trekking por Madrid y su sierra. Elige una quedada y comparte el camino.</div></div>}
     {phase === 'guide' && <div className="home-cover-guide" aria-live="polite">
       <span className="home-cover-step">0{step + 1} / 03</span>

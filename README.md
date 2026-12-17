@@ -1,4 +1,4 @@
-# drift
+# troop
 
 Oye, ayudame a construir este PRD. Te dejo las referencias del visual en estas capturas. Diseño muy visual, editorial e intuitivo.
 

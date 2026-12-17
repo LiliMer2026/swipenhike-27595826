@@ -21,7 +21,7 @@ export const Route = createFileRoute('/quedada/$id')({
     if (!meetup) throw notFound();
     return { title: meetup.title, summary: `${meetup.sport === 'running' ? 'Running' : 'Trekking'} · ${dateLabel(meetup.starts_at)} · ${meetup.location} · ${meetup.distance} km` };
   },
-  head: ({ loaderData }) => loaderData ? pageMeta(loaderData.title, loaderData.summary) : { meta: [{ title: 'Quedada · drift' }, { name: 'robots', content: 'noindex' }] },
+  head: ({ loaderData }) => loaderData ? pageMeta(loaderData.title, loaderData.summary) : { meta: [{ title: 'Quedada · troop' }, { name: 'robots', content: 'noindex' }] },
   errorComponent: () => <main className="page-content"><h1>No pudimos cargar esta quedada.</h1><Button onClick={() => window.location.reload()}>Volver a intentar</Button></main>,
   notFoundComponent: () => <main className="page-content"><div className="eyebrow">ENLACE NO DISPONIBLE</div><h1>Esta quedada ya no está disponible.</h1><p>Puede que se haya retirado o que el enlace no sea correcto.</p><Button asChild><Link to="/">Descubrir otras quedadas <ArrowUpRight/></Link></Button></main>,
   component: SharedMeetup,

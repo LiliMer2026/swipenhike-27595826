@@ -26,7 +26,7 @@ import { DropdownMenu,DropdownMenuTrigger,DropdownMenuContent,DropdownMenuItem }
 import { Accordion,AccordionItem,AccordionTrigger,AccordionContent } from '@/components/ui/accordion';
 import { meetupImage } from '@/lib/meetup-images';
 type Request=Database['public']['Tables']['requests']['Row'];
-export const Route=createFileRoute('/mis-planes')({head:()=>pageMeta('Mis planes','Consulta tus solicitudes y organiza tus quedadas de drift.'),component:Plans});
+export const Route=createFileRoute('/mis-planes')({head:()=>pageMeta('Mis planes','Consulta tus solicitudes y organiza tus quedadas de troop.'),component:Plans});
 const STAGES:{stage:PlanStage;title:string;badge:string}[]=[{stage:'proxima',title:'Próximas',badge:'Próxima'},{stage:'terminada',title:'Terminadas',badge:'Terminada'},{stage:'cancelada',title:'Canceladas',badge:'Cancelada'}];
 const REQUEST_STATUS:Record<string,string>={pendiente:'Pendiente',aceptada:'Aceptada',rechazada:'Rechazada',espera:'Lista de espera',cancelada:'Retirada'};
 function StatusPill({status}:{status:string}){const Icon=status==='aceptada'?Check:status==='rechazada'?X:status==='espera'?Hourglass:status==='cancelada'?Undo2:Clock;return <span className={`request-pill request-pill-${status}`}><Icon aria-hidden="true"/>{REQUEST_STATUS[status]??status}</span>;}

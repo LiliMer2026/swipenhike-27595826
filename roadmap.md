@@ -183,3 +183,9 @@
 - [x] Comprobar contacto en móvil y ordenador y permisos de los enlaces (4 pruebas; sin acceder a grupos externos).
 - [x] Renombrar la app y el proyecto a drift, con portada, textos, títulos e icono coherentes.
 - [x] Comprobar la nueva marca en móvil y ordenador y mantener la URL actual.
+
+- [x] Renombrar la marca a troop sin modificar la dirección publicada.
+- [x] Añadir vista listado y selector junto a la vista swipe; conservar filtros.
+- [x] Permitir recuperar el último plan descartado o todos en Descubrir.
+
+- [x] Aclarar los verdes generales y sustituir el negro de la entrada por verde oscuro.
