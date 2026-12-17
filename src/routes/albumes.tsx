@@ -18,7 +18,7 @@ import { dateLabel, ownStories, type Meetup } from '@/lib/meetups';
 import { pageMeta } from '@/lib/page-meta';
 
 export const Route = createFileRoute('/albumes')({
-  head: () => pageMeta('Comunidad', 'Gente de tu ritmo para invitar a tus rutas y las fotos de vuestros caminos compartidos en troop.'),
+  head: () => pageMeta('Troopers', 'Gente de tu ritmo para invitar a tus rutas y las fotos de vuestros caminos compartidos en troop.'),
   component: Albums,
 });
 type AlbumPhoto = { key: string; label: string; url: string };
@@ -57,7 +57,7 @@ function Albums() {
     tiles.push({ kind: 'photo', photo: item });
   });
   stories.slice(next).forEach((item, offset) => tiles.push({ kind: 'story', story: item, index: next + offset }));
-  return <main className="page-content album-page"><div className="eyebrow">TU GENTE, TUS CAMINOS</div><div className="album-heading"><h1>Comunidad.</h1><Users/></div>
+  return <main className="page-content album-page"><div className="eyebrow">TU GENTE, TUS CAMINOS</div><div className="album-heading"><h1>Troopers.</h1><Users/></div>
     <CommunityProfiles/>
     <h2 className="community-photos-title">Fotos con tu comunidad</h2>
     <p className="album-intro">{stories.length ? `${stories.length} ${stories.length === 1 ? 'story tuyo' : 'stories tuyos'} entre las fotos.` : user ? 'Los stories de las quedadas que organizas o a las que vas aparecerán aquí, en formato alargado, entre las fotos.' : 'Entra para ver aquí los stories de tus quedadas, en formato alargado, entre las fotos.'}</p>
