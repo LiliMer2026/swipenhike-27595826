@@ -192,3 +192,8 @@
 
 - [x] Selector Swipe/Listado con iconos discretos del tamaño de los filtros; comprobado en móvil y escritorio.
 - [x] Aclarar el fondo verde detrás de la montaña de la portada y comprobar legibilidad en móvil y escritorio.
+
+- [x] Alinear el selector de vistas a la derecha y acercarlo a los filtros.
+- [x] Suavizar el fondo de Descubrir en escritorio para evitar la textura pixelada al ampliarlo; comprobado visualmente.
+
+- [x] Igualar el tamaño y acabado de los iconos de vista al botón de filtros; comprobado en móvil y escritorio.
