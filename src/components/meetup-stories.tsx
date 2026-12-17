@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/compone
 import { dateLabel, paceLabel, timeLabel, trekPaceLabel, type Meetup } from '@/lib/meetups';
 import { storyDismissSwipe } from '@/lib/swipe';
 import { storyPresentation } from '@/lib/story-presentation';
+import { discoveryStories } from '@/lib/discovery-stories';
 
 type StoryItem = Meetup & { story_id?: string; story_author?: string; story_image?: string };
 export function StoryCanvas({ story, image }: { story: StoryItem; image?: string }) {
@@ -45,12 +46,12 @@ export function StoryViewer({ items, start, onClose, onDetail, imageOverrides = 
 }
 
 export function MeetupStories({ items, onDetail }: { items: Meetup[]; onDetail: (item: Meetup) => void }) {
-  const [active, setActive] = useState<number | null>(null);
+  const [viewer, setViewer] = useState<{ items: StoryItem[]; start: number } | null>(null);
   const fetchStories = useServerFn(listPublishedStories);
   const { data: published = [] } = useQuery({ queryKey: ['published-stories'], queryFn: () => fetchStories(), staleTime: 60000 });
-  const stories: StoryItem[] = [...published, ...items];
-  if (!stories.length) return null;
-  return <><div className="story-strip" aria-label="Stories de planes">{stories.map((item, index) => <Button variant="ghost" className="story-trigger" key={item.story_id ?? item.id} onClick={() => setActive(index)} aria-label={item.story_author ? `Ver story de ${item.story_author}: ${item.title}` : `Ver story: ${item.title}`}><span className="story-ring"><img src={item.story_image ?? storyPresentation(item).image} alt="" width={76} height={76} loading={index < 6 ? 'eager' : 'lazy'}/></span><span>{item.story_author ?? item.title}</span></Button>)}</div>
-    {active !== null && <StoryViewer items={stories} start={active} onClose={() => setActive(null)} onDetail={onDetail}/>}
+  const stories: StoryItem[] = discoveryStories(published, items);
+  if (!stories.length && !viewer) return null;
+  return <><div className="story-strip" aria-label="Stories de planes">{stories.map((item, index) => <Button variant="ghost" className="story-trigger" key={item.story_id ?? item.id} onClick={() => setViewer({ items: stories, start: index })} aria-label={item.story_author ? `Ver story de ${item.story_author}: ${item.title}` : `Ver story: ${item.title}`}><span className="story-ring"><img src={item.story_image ?? storyPresentation(item).image} alt="" width={76} height={76} loading={index < 6 ? 'eager' : 'lazy'}/></span><span>{item.story_author ?? item.title}</span></Button>)}</div>
+    {viewer && <StoryViewer items={viewer.items} start={viewer.start} onClose={() => setViewer(null)} onDetail={onDetail}/>}
   </>;
 }
