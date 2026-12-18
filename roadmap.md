@@ -212,3 +212,6 @@
 - [x] Hacer opcionales los datos deportivos del perfil sin inventar niveles; validación y guardado con pruebas.
 - [x] Añadir edad opcional al perfil; comprobar formulario y guardado con pruebas.
 - [x] Publicar: WhatsApp opcional, elegir enlace o contactar después; pegado desde portapapeles comprobado y guardado con pruebas.
+
+- [x] Descubrir: mostrar «Limpiar filtros» cuando no haya coincidencias; comprobado en ambas vistas.
+- [x] Ocultar «Mi cuenta» cuando ya estás en tu perfil; navegación comprobada con sesión.
