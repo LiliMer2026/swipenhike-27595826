@@ -215,3 +215,6 @@
 
 - [x] Descubrir: mostrar «Limpiar filtros» cuando no haya coincidencias; comprobado en ambas vistas.
 - [x] Ocultar «Mi cuenta» cuando ya estás en tu perfil; navegación comprobada con sesión.
+
+- [x] Carga móvil: fotos ligeras por tamaño, tipografía propia, detalle y filtros bajo demanda, feedback tras la carga; medido antes/después y subida de fotos validada.
+- [ ] Carga móvil: confirmar las cifras en la app publicada tras publicar (medición hecha en una réplica local de producción).

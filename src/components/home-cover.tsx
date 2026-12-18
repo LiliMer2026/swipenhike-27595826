@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
+import { responsiveImage } from '@/lib/responsive-image';
 import { useHydrated, useLocation } from '@tanstack/react-router';
 import { ChevronUp } from 'lucide-react';
 import { meetupImages } from '@/lib/meetup-images';
@@ -77,7 +78,7 @@ export function HomeCover() {
     onWheel={event => { if (event.deltaY > 20) play(); }}
     onKeyDown={event => { if (event.key === 'Escape') skip(); else if (event.key === 'ArrowUp' || event.key === 'ArrowDown' || event.key === 'PageDown') play(); }}
     onAnimationEnd={event => { if (event.target === event.currentTarget) setPhase('done'); }}>
-    <img className="home-cover-photo" src={mountain.url} alt="" fetchPriority="high" width={1104} height={1472} draggable={false}/>
+    <img className="home-cover-photo" {...responsiveImage(mountain.url, 'full')} alt="" fetchPriority="high" width={1104} height={1472} draggable={false}/>
     <div className="home-cover-wash"/>
     <span className="home-cover-logo">troop<span className="brand-dot">.</span></span>
     {phase === 'idle' && <div className="home-cover-copy"><span>MADRID · SIERRA DE MADRID</span><p>Tu gente. <em>Tu próximo camino.</em></p><div className="home-cover-description">Encuentra personas con tu ritmo para correr o hacer trekking por Madrid y su sierra. Elige una quedada y comparte el camino.</div></div>}
@@ -89,7 +90,7 @@ export function HomeCover() {
     </div>}
     {phase === 'idle' && <button ref={enter} type="button" className="home-cover-enter" onClick={play}><ChevronUp/>Desliza hacia arriba</button>}
     {(phase === 'playing' || phase === 'leaving') && <div className="home-cover-stage" aria-hidden="true">
-      <div className="home-cover-grid" onAnimationEnd={event => { if (event.animationName === 'ob-tile-out') { event.stopPropagation(); setPhase(current => current === 'playing' ? 'leaving' : current); } }}>{meetupImages.slice(0, 9).map((image, index) => <div key={image.key} style={{ '--i': index, '--dx': `${(1 - index % 3) * 100}%`, '--dy': `${(1 - Math.floor(index / 3)) * 100}%` } as CSSProperties}><img src={image.url} alt=""/><img src={meetupImages[(index + 5) % meetupImages.length]?.url} alt=""/></div>)}</div>
+      <div className="home-cover-grid" onAnimationEnd={event => { if (event.animationName === 'ob-tile-out') { event.stopPropagation(); setPhase(current => current === 'playing' ? 'leaving' : current); } }}>{meetupImages.slice(0, 9).map((image, index) => <div key={image.key} style={{ '--i': index, '--dx': `${(1 - index % 3) * 100}%`, '--dy': `${(1 - Math.floor(index / 3)) * 100}%` } as CSSProperties}><img {...responsiveImage(image.url, 'third')} alt=""/><img {...responsiveImage(meetupImages[(index + 5) % meetupImages.length]?.url, 'third')} alt=""/></div>)}</div>
     </div>}
     {phase !== 'leaving' && <button type="button" className="home-cover-skip" onClick={skip}>Saltar</button>}
   </section>;

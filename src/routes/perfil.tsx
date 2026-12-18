@@ -1,4 +1,5 @@
 import { AuthLink } from '@/components/auth-link';
+import { responsiveImage } from '@/lib/responsive-image';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -41,7 +42,7 @@ function RouteHistory({ userId }: { userId: string }) {
   return <section className="route-history"><h2>Histórico de rutas</h2>
     {isPending ? <p>Cargando tus rutas…</p> : routes.length === 0 ? <p className="text-muted-foreground">Todavía no tienes rutas en tu histórico. Aparecerán aquí cuando pase una quedada que organices o en la que te acepten.</p>
       : <><p className="route-history-total"><b>{routes.length}</b> {routes.length === 1 ? 'ruta' : 'rutas'} · <b>{Math.round(km * 10) / 10}</b> km compartidos</p>
-        <ul>{routes.map(item => <li key={item.id}><img src={meetupImage(item).url} alt="" width={72} height={72} loading="lazy"/><div><b>{item.title}</b><span>{dateLabel(item.starts_at)} · {item.location}</span><span>{item.distance} km{item.sport === 'trekking' ? ` · ${item.elevation} m` : ` · ${paceLabel(item.pace)} min/km`} · {item.organizer_id === userId ? 'Organizaste' : 'Participaste'}</span></div></li>)}</ul></>}
+        <ul>{routes.map(item => <li key={item.id}><img {...responsiveImage(meetupImage(item).url, 'thumb')} alt="" width={72} height={72} loading="lazy"/><div><b>{item.title}</b><span>{dateLabel(item.starts_at)} · {item.location}</span><span>{item.distance} km{item.sport === 'trekking' ? ` · ${item.elevation} m` : ` · ${paceLabel(item.pace)} min/km`} · {item.organizer_id === userId ? 'Organizaste' : 'Participaste'}</span></div></li>)}</ul></>}
   </section>;
 }
 

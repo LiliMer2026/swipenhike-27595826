@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { responsiveImage } from '@/lib/responsive-image';
 import { Check, ImagePlus } from 'lucide-react';
 import { toast } from 'sonner';
 import { templateImages, type MeetupImageKey } from '@/lib/meetup-images';
@@ -29,12 +30,12 @@ export function MeetupImagePicker({ sport, value, onChange, file, onFile, curren
     <div className="meetup-image-options">
       {(file && preview) || currentImage
         ? <label className="meetup-image-option"><input type="radio" name="image_choice" value="custom" checked={value === 'custom'} onChange={() => onChange('custom')}/>
-            <img src={preview || currentImage} alt="" width={160} height={200}/>
+            <img {...responsiveImage(preview || currentImage, 'picker')} alt="" width={160} height={200}/>
             <span>Tu foto <button type="button" className="meetup-image-change" disabled={preparing} onClick={() => input.current?.click()}>Cambiar</button></span><Check className="image-selection-check" aria-hidden="true"/></label>
         : <button type="button" className="meetup-image-option meetup-image-upload" disabled={preparing} onClick={() => input.current?.click()}><ImagePlus aria-hidden="true"/><span>{preparing?'Preparando foto…':'Subir foto propia'}</span></button>}
       {templateImages(sport).map(image => <label key={image.key} className="meetup-image-option">
         <input type="radio" name="image_choice" value={image.key} checked={value === image.key} onChange={() => onChange(image.key)}/>
-        <img src={image.url} alt="" width={160} height={200} loading="lazy"/>
+        <img {...responsiveImage(image.url, 'picker')} alt="" width={160} height={200} loading="lazy"/>
         <span>{image.label}</span><Check className="image-selection-check" aria-hidden="true"/>
       </label>)}
     </div>

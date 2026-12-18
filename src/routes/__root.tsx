@@ -95,8 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" },
+      { rel: "preload", as: "font", type: "font/woff2", href: "/__l5e/assets-v1/7f6f7ab0-7d7c-4f8e-9619-0d965ca66e13/dm-sans-latin.woff2", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
         href: appCss,
@@ -115,7 +114,6 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="es">
       <head>
         <HeadContent />
-        <script src="https://t.contentsquare.net/uxa/105dd58865ff5.js" async />
       </head>
       <body>
         {children}
@@ -127,6 +125,25 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // Feedback and visit tool: added once the page has finished loading and the browser is idle,
+  // so it does not compete with the first screen.
+  useEffect(() => {
+    const add = () => {
+      if (document.querySelector("script[data-feedback-tag]")) return;
+      const tag = document.createElement("script");
+      tag.src = "https://t.contentsquare.net/uxa/105dd58865ff5.js";
+      tag.async = true;
+      tag.setAttribute("data-feedback-tag", "");
+      document.head.appendChild(tag);
+    };
+    const schedule = () => {
+      if ("requestIdleCallback" in window) window.requestIdleCallback(add, { timeout: 4000 });
+      else setTimeout(add, 2000);
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
+    return () => window.removeEventListener("load", schedule);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

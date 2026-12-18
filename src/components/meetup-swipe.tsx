@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent, useRef, useState, type CSSProperties } from 'react';
+import { responsiveImage } from '@/lib/responsive-image';
 import { Car, Footprints, Heart, MapPin, Mountain, RotateCcw, ShieldCheck, Thermometer, Users, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { dateLabel, goingCount, isFull, paceLabel, timeLabel, type Meetup } from '@/lib/meetups';
@@ -175,7 +176,7 @@ function MeetupCardFace({ current, drag = 0, leaving = null, front = false }: { 
   const temperature = useTemperature(current);
   const people = goingCount(current);
   return <>
-        <img draggable={false} fetchPriority={front ? "high" : "auto"} width={768} height={1153} src={meetupImage(current).url} alt={meetupImage(current).label}/><div className="card-shade"/>
+        <img draggable={false} fetchPriority={front ? "high" : "auto"} width={768} height={1153} {...responsiveImage(meetupImage(current).url, 'card')} alt={meetupImage(current).label}/><div className="card-shade"/>
         <div className="featured-top"><span className="photo-badge">{current.sport === 'running' ? <Footprints/> : <Mountain/>}{current.sport === 'running' ? 'RUNNING' : 'TREKKING'}</span><div className="featured-badges"><div className="featured-counts"><span className="photo-badge" title={people === 1 ? '1 persona apuntada' : `${people} personas apuntadas`}><Users/>{people} <span className="sr-only">{people === 1 ? 'persona apuntada' : 'personas apuntadas'}</span></span>{current.car_spots > 0 && <span className="photo-badge" title="Plazas de coche"><Car/>{current.car_spots} <span className="sr-only">plazas de coche</span></span>}</div>{isFull(current) && <span className="photo-badge full-badge">Completo · lista de espera</span>}</div>{(current.women_only || current.no_children) && <div className="featured-restrictions">{current.women_only && <span className="photo-badge women-badge"><ShieldCheck/>Solo mujeres</span>}{current.no_children && <span className="photo-badge">Sin niños</span>}</div>}</div>
         {(drag > 25 || leaving === 'join') && <span className="swipe-stamp stamp-join">ME APUNTO</span>}
         {(drag < -25 || leaving === 'pass') && <span className="swipe-stamp stamp-pass">PASO</span>}

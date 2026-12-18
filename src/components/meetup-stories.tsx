@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { responsiveImage } from '@/lib/responsive-image';
 import { useQuery } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { listPublishedStories } from '@/lib/published-stories.functions';
@@ -14,7 +15,7 @@ type StoryItem = Meetup & { story_id?: string; story_author?: string; story_imag
 export function StoryCanvas({ story, image }: { story: StoryItem; image?: string }) {
   const presentation = storyPresentation(story);
   const photo = image ?? story.story_image;
-  return <><img className="story-photo" src={photo ?? presentation.image} width={430} height={780} alt={photo ? `Foto de ${story.title}` : presentation.alt}/><div className="story-shade"/>
+  return <><img className="story-photo" {...responsiveImage(photo ?? presentation.image, 'story')} width={430} height={780} alt={photo ? `Foto de ${story.title}` : presentation.alt}/><div className="story-shade"/>
     <div className="story-route" aria-hidden="true"><Flag/><svg viewBox="0 0 240 440" fill="none"><path data-testid="story-path" d={presentation.path}/></svg></div></>;
 }
 
@@ -51,7 +52,7 @@ export function MeetupStories({ items, onDetail }: { items: Meetup[]; onDetail: 
   const { data: published = [] } = useQuery({ queryKey: ['published-stories'], queryFn: () => fetchStories(), staleTime: 60000 });
   const stories: StoryItem[] = discoveryStories(published, items);
   if (!stories.length && !viewer) return null;
-  return <><div className="story-strip" aria-label="Stories de planes">{stories.map((item, index) => <Button variant="ghost" className="story-trigger" key={item.story_id ?? item.id} onClick={() => setViewer({ items: stories, start: index })} aria-label={item.story_author ? `Ver story de ${item.story_author}: ${item.title}` : `Ver story: ${item.title}`}><span className="story-ring"><img src={item.story_image ?? storyPresentation(item).image} alt="" width={76} height={76} loading={index < 6 ? 'eager' : 'lazy'}/></span><span>{item.story_author ?? item.title}</span></Button>)}</div>
+  return <><div className="story-strip" aria-label="Stories de planes">{stories.map((item, index) => <Button variant="ghost" className="story-trigger" key={item.story_id ?? item.id} onClick={() => setViewer({ items: stories, start: index })} aria-label={item.story_author ? `Ver story de ${item.story_author}: ${item.title}` : `Ver story: ${item.title}`}><span className="story-ring"><img {...responsiveImage(item.story_image ?? storyPresentation(item).image, 'thumb')} alt="" width={76} height={76} loading={index < 6 ? 'eager' : 'lazy'}/></span><span>{item.story_author ?? item.title}</span></Button>)}</div>
     {viewer && <StoryViewer items={viewer.items} start={viewer.start} onClose={() => setViewer(null)} onDetail={onDetail}/>}
   </>;
 }

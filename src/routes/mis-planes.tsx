@@ -1,4 +1,5 @@
 import { AuthLink } from '@/components/auth-link';
+import { responsiveImage } from '@/lib/responsive-image';
 import { createFileRoute,Link } from '@tanstack/react-router';
 import { useEffect,useState,type ReactNode } from 'react';
 import { ArrowUpRight,Check,Clock,Hourglass,LogOut,Trash2,Undo2,X,Pencil,Ellipsis,Link2,UserPlus } from 'lucide-react';
@@ -33,7 +34,7 @@ function StatusPill({status}:{status:string}){const Icon=status==='aceptada'?Che
 /** One plan = one card: everything inside it (actions, requests) belongs to that plan. */
 function PlanCard({plan,badge,stage,tone,children,onDetail}:{plan:Meetup;badge:ReactNode;stage:PlanStage;tone?:string;children?:ReactNode;onDetail:(plan:Meetup)=>void}){
   return <article className={`plan-card plan-card-${stage}${tone?` plan-card-tone-${tone}`:''}`} aria-label={plan.title}>
-    <div className="plan-card-head"><button type="button" className="plan-card-open" aria-label={`Ver detalle de ${plan.title}`} onClick={()=>onDetail(plan)}/><div className="plan-card-cover-badge">{typeof badge==='string'?<span className={`plan-badge plan-badge-${stage}`}>{badge}</span>:badge}</div><div className="plan-card-cover"><img src={meetupImage(plan).url} width={640} height={360} loading="lazy" alt=""/></div>
+    <div className="plan-card-head"><button type="button" className="plan-card-open" aria-label={`Ver detalle de ${plan.title}`} onClick={()=>onDetail(plan)}/><div className="plan-card-cover-badge">{typeof badge==='string'?<span className={`plan-badge plan-badge-${stage}`}>{badge}</span>:badge}</div><div className="plan-card-cover"><img {...responsiveImage(meetupImage(plan).url, 'list')} width={640} height={360} loading="lazy" alt=""/></div>
       <div className="plan-card-copy"><p className="plan-card-date">{dateLabel(plan.starts_at)}</p><h3>{plan.title}</h3><p>{plan.location}</p><p className="plan-card-sport">{plan.sport==='running'?'Running':'Trekking'} · {plan.distance} km</p></div></div>
     {children}
   </article>;

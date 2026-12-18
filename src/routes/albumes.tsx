@@ -1,4 +1,5 @@
 import { AuthLink } from '@/components/auth-link';
+import { responsiveImage } from '@/lib/responsive-image';
 import { useServerFn } from '@tanstack/react-start';
 import { listMemories } from '@/lib/meetup-memories.functions';
 import { createFileRoute, Link } from '@tanstack/react-router';
@@ -63,7 +64,7 @@ function Albums() {
     <p className="album-intro">{stories.length ? `${stories.length} ${stories.length === 1 ? 'story tuyo' : 'stories tuyos'} entre las fotos.` : user ? 'Los stories de las quedadas que organizas o a las que vas aparecerán aquí, en formato alargado, entre las fotos.' : 'Entra para ver aquí los stories de tus quedadas, en formato alargado, entre las fotos.'}</p>
     <div className="album-create-actions"><Button onClick={() => openCreation('photos')}><Plus/>Añadir fotos</Button><Button variant="outline" onClick={() => openCreation('story')}><Images/>Crear story</Button></div>
     <div className="album-grid">{tiles.map((tile, index) => tile.kind === 'photo'
-      ? <button type="button" key={tile.photo.key} className="album-tile" onClick={() => setPhoto(tile.photo)} aria-label={`Ver foto: ${tile.photo.label}`}><img src={tile.photo.url} alt="" width={400} height={400} loading={index < 6 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'auto'}/></button>
+      ? <button type="button" key={tile.photo.key} className="album-tile" onClick={() => setPhoto(tile.photo)} aria-label={`Ver foto: ${tile.photo.label}`}><img {...responsiveImage(tile.photo.url, 'tile')} alt="" width={400} height={400} loading={index < 6 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'auto'}/></button>
       : <button type="button" key={`story-${tile.story.id}`} className="album-tile album-story" onClick={() => setStory(tile.index)} aria-label={`Ver tu story: ${tile.story.title}`}><StoryCanvas story={tile.story} {...(imageOverrides[tile.story.id] ? { image: imageOverrides[tile.story.id] } : {})}/><span className="album-story-label"><b>{tile.story.title}</b>{dateLabel(tile.story.starts_at)}</span></button>)}</div>
     {memoriesError && <p role="alert">No pudimos cargar tus fotos personales.</p>}<p>{memories.length ? 'Tus fotos son privadas. Solo los stories que publiques se comparten en la app.' : 'Añade tus fotos y crea un story de tus quedadas realizadas desde aquí o desde «Qué tal la quedada».'}</p>
     <Dialog open={creating !== null} onOpenChange={open => { if (!open) { setCreating(null); setMemoryPlan(null); } }}><DialogContent className="experience-dialog"><DialogTitle>{creating === 'story' ? 'Crear story' : 'Añadir fotos'}</DialogTitle><DialogDescription>{memoryPlan ? memoryPlan.title : 'Elige una quedada realizada para añadir tus fotos y crear un story con los datos de la ruta.'}</DialogDescription>
@@ -71,7 +72,7 @@ function Albums() {
         : memoryPlan ? <><Button variant="outline" size="sm" onClick={() => setMemoryPlan(null)}><ChevronLeft/>Cambiar quedada</Button><MemoriesPanel key={memoryPlan.id} meetup={memoryPlan}/></>
         : plansPending ? <p>Cargando tus quedadas…</p>
         : plansError ? <><p role="alert">No pudimos cargar tus quedadas.</p><Button variant="outline" onClick={() => void retryPlans()}>Volver a intentar</Button></>
-        : completedPlans.length ? <div className="album-plan-choices">{completedPlans.map(plan => <button type="button" key={plan.id} onClick={() => setMemoryPlan(plan)} aria-label={`Elegir quedada: ${plan.title}`}><img src={meetupImage(plan).url} alt="" width={64} height={80}/><span><b>{plan.title}</b><small>{dateLabel(plan.starts_at)} · {plan.sport === 'running' ? 'Running' : 'Trekking'}</small></span><ArrowUpRight aria-hidden="true"/></button>)}</div>
+        : completedPlans.length ? <div className="album-plan-choices">{completedPlans.map(plan => <button type="button" key={plan.id} onClick={() => setMemoryPlan(plan)} aria-label={`Elegir quedada: ${plan.title}`}><img {...responsiveImage(meetupImage(plan).url, 'thumb')} alt="" width={64} height={80}/><span><b>{plan.title}</b><small>{dateLabel(plan.starts_at)} · {plan.sport === 'running' ? 'Running' : 'Trekking'}</small></span><ArrowUpRight aria-hidden="true"/></button>)}</div>
         : <><p>Podrás añadir fotos cuando una quedada que organizaste o a la que te aceptaron esté marcada como realizada.</p><Button asChild variant="outline"><Link to="/mis-planes">Ver mis planes <ArrowUpRight/></Link></Button></>}
     </DialogContent></Dialog>
     {photo && <PhotoCarousel photos={photos} start={photos.findIndex(item => item.key === photo.key)} onClose={() => setPhoto(null)}/>}
@@ -93,7 +94,7 @@ function PhotoCarousel({ start, onClose, photos }: { start: number; onClose: () 
     <DialogTitle>{current?.label ?? 'Tu foto'}</DialogTitle><DialogDescription>Foto · {active + 1} de {photos.length}</DialogDescription>
     <div className="album-carousel">
       <div ref={track} className="album-track" role="group" aria-roledescription="carrusel" aria-label="Fotos del álbum" onScroll={event => { const node = event.currentTarget; if (node.clientWidth) setActive(Math.round(node.scrollLeft / node.clientWidth)); }}>
-        {photos.map((item, index) => <div key={item.key} className="album-slide" aria-hidden={index !== active}><img src={item.url} alt={item.label} loading={Math.abs(index - start) < 2 ? 'eager' : 'lazy'}/></div>)}
+        {photos.map((item, index) => <div key={item.key} className="album-slide" aria-hidden={index !== active}><img {...responsiveImage(item.url, 'wide')} alt={item.label} loading={Math.abs(index - start) < 2 ? 'eager' : 'lazy'}/></div>)}
       </div>
       <Button type="button" variant="ghost" size="icon" className="album-arrow album-arrow-prev" aria-label="Foto anterior" disabled={active === 0} onClick={() => go(active - 1)}><ChevronLeft/></Button>
       <Button type="button" variant="ghost" size="icon" className="album-arrow album-arrow-next" aria-label="Foto siguiente" disabled={active === photos.length - 1} onClick={() => go(active + 1)}><ChevronRight/></Button>

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { responsiveImage } from '@/lib/responsive-image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { timeLabel, type Meetup } from '@/lib/meetups';
@@ -23,10 +24,10 @@ export function PlansCalendar({ plans }: { plans: Meetup[] }) {
         if (!day) return <span key={`pad-${index}`}/>;
         const items = byDay.get(day); const first = items?.[0]; const number = Number(day.slice(8));
         if (!first) return <span key={day} className={`plans-day${day === today ? ' is-today' : ''}`}>{number}</span>;
-        return <button type="button" key={day} className={`plans-day has-plan${day === selected ? ' is-selected' : ''}`} aria-pressed={day === selected} aria-label={`${number} · ${items.map(item => item.title).join(', ')}`} onClick={() => setSelected(day)}><img src={meetupImage(first).url} alt="" width={90} height={90} loading="lazy"/><b>{number}</b>{items.length > 1 && <small>+{items.length - 1}</small>}</button>;
+        return <button type="button" key={day} className={`plans-day has-plan${day === selected ? ' is-selected' : ''}`} aria-pressed={day === selected} aria-label={`${number} · ${items.map(item => item.title).join(', ')}`} onClick={() => setSelected(day)}><img {...responsiveImage(meetupImage(first).url, 'thumb')} alt="" width={90} height={90} loading="lazy"/><b>{number}</b>{items.length > 1 && <small>+{items.length - 1}</small>}</button>;
       })}</div>
     {plans.length === 0 ? <p className="plans-calendar-note">Todavía no tienes planes previstos. Cuando pidas unirte u organices uno, aparecerá aquí con su foto.</p>
-      : dayPlans.length ? <div className="plans-day-list">{dayPlans.map(plan => <article key={plan.id}><img src={meetupImage(plan).url} alt="" width={64} height={64} loading="lazy"/><div><b>{plan.title}</b><span>{timeLabel(plan.starts_at)} · {plan.location}</span></div></article>)}</div>
+      : dayPlans.length ? <div className="plans-day-list">{dayPlans.map(plan => <article key={plan.id}><img {...responsiveImage(meetupImage(plan).url, 'thumb')} alt="" width={64} height={64} loading="lazy"/><div><b>{plan.title}</b><span>{timeLabel(plan.starts_at)} · {plan.location}</span></div></article>)}</div>
       : <p className="plans-calendar-note">Toca un día con foto para ver el plan.</p>}
   </section>;
 }

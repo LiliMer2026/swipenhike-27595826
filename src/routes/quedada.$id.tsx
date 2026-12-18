@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router';
+import { responsiveImage } from '@/lib/responsive-image';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { ArrowUpRight, CalendarDays, Clock, Gauge, MapPin, Mountain, Users } from 'lucide-react';
@@ -37,7 +38,7 @@ function SharedMeetup() {
   const closed = past || meetup.status !== 'activa';
   const running = meetup.sport === 'running';
   return <main className="page-content shared-plan">
-    <div className="shared-plan-cover"><img src={image.url} alt={image.label} width={768} height={1153} fetchPriority="high"/><div className="card-shade"/>
+    <div className="shared-plan-cover"><img {...responsiveImage(image.url, 'wide')} alt={image.label} width={768} height={1153} fetchPriority="high"/><div className="card-shade"/>
       <div><span className="featured-date">{running ? 'Running' : 'Trekking'}</span><h1>{meetup.title}</h1><p>Organiza {meetup.organizer_name}</p></div></div>
     <ul className="shared-plan-facts">
       <li><CalendarDays/>{dateLabel(meetup.starts_at)} · {timeLabel(meetup.starts_at)}</li>
