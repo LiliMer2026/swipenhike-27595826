@@ -713,6 +713,7 @@
 }
 
 .auth-page .page-content{width:100%}
+.auth-page .auth-layout>a{display:flex;width:fit-content;margin-inline:auto}
 .auth-page .auth-intro{color:var(--foreground);line-height:1.7;margin-bottom:28px}
 .auth-page .auth-layout>.eyebrow,.auth-page .auth-divider,.auth-page .auth-legal{color:var(--foreground)}
 
