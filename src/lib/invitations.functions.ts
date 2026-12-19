@@ -52,7 +52,14 @@ export const listCompatibleProfiles = createServerFn({ method: 'GET' }).middlewa
     if (!me) return { hasProfile: false, people: [] };
     const { data: others, error } = await context.supabase.from('profiles').select('id,name,zone,pace,trek_pace,avatar_path').neq('id', context.userId).not('terms_at', 'is', null).limit(300);
     if (error) throw new Error('No pudimos cargar los perfiles compatibles.');
-    const matches = compatibleProfiles(me, others);
+    const dismissedIds: string[] = [];
+    for (let offset = 0; ; offset += 200) {
+      const { data: dismissed, error: dismissedError } = await context.supabase.from('profile_suggestion_dismissals').select('suggested_profile_id').eq('profile_id', context.userId).order('suggested_profile_id').range(offset, offset + 199);
+      if (dismissedError) throw new Error('No pudimos cargar tus sugerencias.');
+      dismissedIds.push(...dismissed.map(row => row.suggested_profile_id));
+      if (dismissed.length < 200) break;
+    }
+    const matches = compatibleProfiles(me, others, 12, dismissedIds);
     const paths = matches.flatMap(({ person }) => person.avatar_path ? [person.avatar_path] : []);
     const { data: signed } = paths.length ? await context.supabase.storage.from('profile-photos').createSignedUrls(paths, 3600) : { data: [] };
     const people = matches.map(({ person, reasons }) => ({ id: person.id, name: person.name, zone: person.zone, pace: person.pace, trek_pace: person.trek_pace, reasons, photo: signed?.find(item => item.path === person.avatar_path)?.signedUrl ?? '' }));
@@ -72,4 +79,20 @@ export const listInvitablePlans = createServerFn({ method: 'GET' }).middleware([
     if (error) throw new Error('No pudimos cargar tus quedadas.');
     const invited = new Set((sent.data ?? []).map(row => row.meetup_id));
     return plans.map(plan => ({ ...plan, invited: invited.has(plan.id) }));
+  });
+
+export const dismissProfileSuggestion = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator(z.object({ profileId: z.uuid() }))
+  .handler(async ({ data, context }) => {
+    if (data.profileId === context.userId) throw new Error('No puedes eliminar tu propio perfil como sugerencia.');
+    const { error } = await context.supabase.from('profile_suggestion_dismissals').upsert({ profile_id: context.userId, suggested_profile_id: data.profileId }, { onConflict: 'profile_id,suggested_profile_id', ignoreDuplicates: true });
+    if (error) throw new Error('No se pudo eliminar la sugerencia. Inténtalo de nuevo.');
+    return true;
+  });
+export const restoreProfileSuggestion = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator(z.object({ profileId: z.uuid() }))
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase.from('profile_suggestion_dismissals').delete().eq('profile_id', context.userId).eq('suggested_profile_id', data.profileId);
+    if (error) throw new Error('No se pudo recuperar la sugerencia.');
+    return true;
   });

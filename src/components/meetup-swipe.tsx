@@ -1,16 +1,15 @@
 import { useEffect, useEffectEvent, useRef, useState, type CSSProperties } from 'react';
 import { responsiveImage } from '@/lib/responsive-image';
-import { Car, Footprints, Heart, MapPin, Mountain, RotateCcw, ShieldCheck, Thermometer, Users, X } from 'lucide-react';
+import { Car, Footprints, Heart, MapPin, Mountain, ShieldCheck, Thermometer, Users, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { dateLabel, goingCount, isFull, paceLabel, timeLabel, type Meetup } from '@/lib/meetups';
 import { useTemperature } from './meetup-temperature';
 import { swipeAxis, swipeGesture, type SwipeAxis, type SwipeDecision } from '@/lib/swipe';
 import { meetupImage } from '@/lib/meetup-images';
 
-export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo, canUndo }: {
+export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass }: {
   items: Meetup[]; excluded: string[]; onJoin: (meetup: Meetup) => void;
   onDetail: (meetup: Meetup) => void; onPass: (meetup: Meetup) => void;
-  onUndo: () => void; canUndo: boolean;
 }) {
   const remaining = items.filter(item => !excluded.includes(item.id));
   const current = remaining[0];
@@ -112,7 +111,6 @@ export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo,
     };
   }, [current?.id, cycle]);
   return <div className={`swipe-experience ${leaving ? 'is-leaving' : ''}`}>
-    <div className="discovery-recovery-bar"><Button variant="outline" size="icon" className="discovery-recover" title="Recuperar último plan" aria-label="Recuperar último plan" disabled={!canUndo || Boolean(leaving)} onClick={onUndo}><RotateCcw aria-hidden="true"/></Button></div>
     <div className="swipe-deck">
       {remaining.slice(1, 3).map((item, index) => <div key={item.id} className={`featured-meetup swipe-card deck-back ${index === 0 ? 'deck-back-next' : 'deck-back-far'}`} aria-hidden="true" inert><MeetupCardFace current={item}/></div>)}
       {current ? <article key={`${current.id}-${cycle}`} className={`featured-meetup swipe-card ${dragging ? 'is-dragging' : ''} ${leaving ? `leaving-${leaving}` : ''}`}

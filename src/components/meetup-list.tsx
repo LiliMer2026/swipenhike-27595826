@@ -1,17 +1,15 @@
-import { Heart, MapPin, RotateCcw, Users, X } from 'lucide-react';
+import { Heart, MapPin, Users, X } from 'lucide-react';
 import { responsiveImage } from '@/lib/responsive-image';
 import { Button } from './ui/button';
 import { dateLabel, goingCount, paceLabel, timeLabel, type Meetup } from '@/lib/meetups';
 import { meetupImage } from '@/lib/meetup-images';
 
-export function MeetupList({ items, excluded, onDetail, onJoin, onPass, canUndo, onUndo }: {
+export function MeetupList({ items, excluded, onDetail, onJoin, onPass }: {
   items: Meetup[]; excluded: string[]; onDetail: (plan: Meetup) => void;
   onJoin: (plan: Meetup) => void; onPass: (plan: Meetup) => void;
-  canUndo: boolean; onUndo: () => void;
 }) {
   const visible = items.filter(plan => !excluded.includes(plan.id));
   return <section className="discovery-list" aria-label="Listado de quedadas">
-    <div className="discovery-recovery-bar"><Button variant="outline" size="icon" className="discovery-recover" title="Recuperar último plan" aria-label="Recuperar último plan" disabled={!canUndo} onClick={onUndo}><RotateCcw aria-hidden="true"/></Button></div>
     {!visible.length && <div className="empty-state"><h2>{items.length ? 'Ya has visto todos los planes.' : 'No hay planes con estos filtros.'}</h2></div>}
     {visible.map((plan, index) => <article className="discovery-list-card" key={plan.id} aria-label={`Plan: ${plan.title}`}>
       <button type="button" className="discovery-list-detail" aria-label={`Ver detalle de ${plan.title}`} onClick={() => onDetail(plan)}>

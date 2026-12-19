@@ -309,6 +309,37 @@ export type Database = {
           },
         ]
       }
+      profile_suggestion_dismissals: {
+        Row: {
+          profile_id: string
+          suggested_profile_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          profile_id: string
+          suggested_profile_id: string
+        }
+        Update: {
+          profile_id?: string
+          suggested_profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profile_suggestion_dismissals_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "profile_suggestion_dismissals_suggested_profile_id_fkey"
+            columns: ["suggested_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           adult: boolean

@@ -222,6 +222,6 @@
 - [x] Mantener visible Recuperar encima de las tarjetas a la izquierda, separado de X y Feedback; comprobado en ambas vistas.
 - [x] Álbum personal en Troopers, confirmado: solo con sesión, fotos propias y quedadas realizadas; comprobado con y sin sesión.
 
-- [ ] Alinear Recuperar con Swipe/Listado y darles el mismo tamaño.
-- [ ] Recuperar imágenes anteriores en Troopers, también ilustrativas, solo con sesión.
-- [ ] Añadir eliminar sugerencia de perfil, guardado por cuenta sin borrar el perfil.
+- [x] Recuperar alineado con Swipe/Listado y mismo tamaño; comprobado en móvil, tablet y escritorio.
+- [x] Recuperadas doce imágenes ilustrativas en Troopers, con sesión; comprobados galería y carrusel.
+- [x] Eliminar sugerencias por cuenta con Deshacer; comprobadas desaparición, persistencia y restauración.

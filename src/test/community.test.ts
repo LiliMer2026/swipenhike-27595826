@@ -21,3 +21,10 @@ describe('Perfiles compatibles', () => {
     expect(list[0]?.reasons).toEqual(['Ritmo de running parecido', 'Mismo nivel de trekking', 'Misma zona']);
   });
 });
+
+it('omite sugerencias eliminadas antes de aplicar el límite sin cambiar el perfil', () => {
+  const people = [{ id: 'removed', name: 'Ana', ...me }, { id: 'visible', name: 'Bea', ...me }];
+  expect(compatibleProfiles(me, people, 1, ['removed']).map(item => item.person.id)).toEqual(['visible']);
+  expect(people).toHaveLength(2);
+  expect(compatibleProfiles(me, people, 1).map(item => item.person.id)).toEqual(['removed']);
+});

@@ -162,6 +162,13 @@
       "when": 1797534877432,
       "tag": "0022_optional_profile_sports_and_age",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1797704100689,
+      "tag": "0023_private_profile_suggestion_dismissals",
+      "breakpoints": true
     }
   ]
 }

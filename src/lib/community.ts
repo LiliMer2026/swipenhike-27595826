@@ -11,7 +11,8 @@ export function compatibility(me: PaceProfile, other: PaceProfile) {
   return { compatible: paceMatch, score: reasons.length, reasons };
 }
 /** Compatible people first by how much they share, then by name. */
-export function compatibleProfiles<T extends PaceProfile & { name: string }>(me: PaceProfile, others: T[], limit = 12) {
-  return others.map(person => ({ person, ...compatibility(me, person) })).filter(item => item.compatible)
+export function compatibleProfiles<T extends PaceProfile & { name: string }>(me: PaceProfile, others: T[], limit = 12, dismissedIds: string[] = []) {
+  const dismissed = new Set(dismissedIds);
+  return others.filter(person => !('id' in person && typeof person.id === 'string' && dismissed.has(person.id))).map(person => ({ person, ...compatibility(me, person) })).filter(item => item.compatible)
     .sort((a, b) => b.score - a.score || a.person.name.localeCompare(b.person.name, 'es')).slice(0, limit);
 }

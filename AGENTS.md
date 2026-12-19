@@ -73,3 +73,5 @@ use the editor.
 - Keep memory actions in one row; publish explicitly, separately from the draft.
 - Render bundled photos through `responsiveImage` (`src/lib/responsive-image.ts`) so each view fetches a right-sized WebP; lighter copies live in `src/assets/optimized/` and are mapped in the generated `src/lib/image-variants.ts`, keyed by the original URL. Uploaded photos pass through untouched.
 - Keep the first screen light: self-hosted font, plan detail and filter panel lazy-loaded, third-party tags added after load, so they never compete with the first image.
+
+- Persist suggestion dismissals per viewer in `profile_suggestion_dismissals` with owner-only RLS and authenticated invitation functions; filter before ranking/limiting so hiding a suggestion never deletes a profile or affects another viewer.

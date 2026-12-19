@@ -33,7 +33,7 @@ function touch(node: HTMLElement, type: string, x: number, y: number) {
 describe('Scroll sobre una tarjeta de Descubrir', () => {
   function setup() {
     const onDetail = vi.fn();
-    render(<MeetupSwipe items={[meetup]} excluded={[]} onDetail={onDetail} onJoin={vi.fn()} onPass={vi.fn()} onUndo={vi.fn()} canUndo={false}/>);
+    render(<MeetupSwipe items={[meetup]} excluded={[]} onDetail={onDetail} onJoin={vi.fn()} onPass={vi.fn()}/>);
     const card = screen.getByRole('article', { name: `Plan: ${meetup.title}` });
     const capture = vi.fn();
     Object.defineProperties(card, {

@@ -14,7 +14,7 @@ import { useRitmoSession } from '@/components/ritmo-session';
 import { MemoriesPanel } from '@/components/meetup-memories';
 import { canAddMemory, personalAlbumMemories } from '@/lib/meetup-memories';
 import { supabase } from '@/integrations/supabase/client';
-import { meetupImage } from '@/lib/meetup-images';
+import { meetupImage, meetupImages } from '@/lib/meetup-images';
 import { dateLabel, ownStories, type Meetup } from '@/lib/meetups';
 import { pageMeta } from '@/lib/page-meta';
 
@@ -47,9 +47,9 @@ function Albums() {
   });
   const completedPlans = (data ?? []).filter(plan => canAddMemory(plan.status, true, false));
   const personalMemories = personalAlbumMemories(memories, completedPlans.map(plan => plan.id), user?.id);
-  const photos: AlbumPhoto[] = personalMemories.map((item, index) => ({ key: item.id, url: item.url, label: `Tu foto ${index + 1}` }));
+  const photos: AlbumPhoto[] = [...personalMemories.map((item, index) => ({ key: item.id, url: item.url, label: `Tu foto ${index + 1}` })), ...(user ? meetupImages.slice(0, 12) : [])];
   const imageOverrides = Object.fromEntries(personalMemories.filter(item => item.is_story).map(item => [item.meetup_id, item.url]));
-  const stories = completedPlans.filter(plan => Boolean(imageOverrides[plan.id]));
+  const stories = completedPlans.filter(plan => Boolean(imageOverrides[plan.id]) || plan.demo);
   const openCreation = (kind: 'photos' | 'story') => { setMemoryPlan(null); setCreating(kind); };
   // One tall story after every two square photos, so both formats share the grid.
   const tiles: Tile[] = [];
