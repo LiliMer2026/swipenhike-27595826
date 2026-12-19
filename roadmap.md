@@ -218,3 +218,6 @@
 
 - [x] Carga móvil: fotos ligeras por tamaño, tipografía propia, detalle y filtros bajo demanda, feedback tras la carga; medido antes/después y subida de fotos validada.
 - [ ] Carga móvil: confirmar las cifras en la app publicada tras publicar (medición hecha en una réplica local de producción).
+
+- [x] Mantener visible Recuperar encima de las tarjetas a la izquierda, separado de X y Feedback; comprobado en ambas vistas.
+- [x] Álbum personal en Troopers, confirmado: solo con sesión, fotos propias y quedadas realizadas; comprobado con y sin sesión.

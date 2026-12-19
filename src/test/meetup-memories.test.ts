@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canAddMemory, canPublishMemory, ownsMemoryPath } from '@/lib/meetup-memories';
+import { canAddMemory, canPublishMemory, ownsMemoryPath, personalAlbumMemories } from '@/lib/meetup-memories';
 describe('Fotos de una quedada', () => {
   it('solo permite publicar el story elegido por su propietario', () => {
     expect(canPublishMemory({ profile_id: 'lili', is_story: true }, 'lili')).toBe(true);
@@ -22,5 +22,15 @@ describe('Fotos de una quedada', () => {
     expect(ownsMemoryPath(path, user, plan)).toBe(true);
     expect(ownsMemoryPath(path, plan, user)).toBe(false);
     expect(ownsMemoryPath(`${user}/${plan}/../foto.jpg`, user, plan)).toBe(false);
+  });
+});
+
+describe("Álbum personal", () => {
+  const photos = [{ profile_id: "lili", meetup_id: "past" }, { profile_id: "paula", meetup_id: "past" }, { profile_id: "lili", meetup_id: "upcoming" }];
+  it("solo muestra fotos propias de quedadas realizadas", () => {
+    expect(personalAlbumMemories(photos, ["past"], "lili")).toEqual([photos[0]]);
+  });
+  it("no muestra recuerdos sin sesión", () => {
+    expect(personalAlbumMemories(photos, ["past"], undefined)).toEqual([]);
   });
 });

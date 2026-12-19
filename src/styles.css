@@ -756,10 +756,10 @@
 @media(max-width:699px){.discovery-list{grid-template-columns:minmax(0,1fr);gap:20px}.discovery-list-detail{height:290px}.discovery-list-copy h2{font-size:24px}}
 
 /* Recovery has its own quiet row above the cards, away from discard and join. */
-.discovery-recovery-bar{display:flex;justify-content:flex-end;margin-bottom:18px;min-height:44px}
+.discovery-recovery-bar{display:flex;justify-content:flex-start;margin-bottom:18px;min-height:44px}
 .discovery-list>.discovery-recovery-bar{grid-column:1/-1;margin-bottom:0}
-.discovery-recovery-bar .discovery-recover{width:44px;height:44px;padding:0;border-radius:50%;color:var(--muted-foreground);background:var(--glass);box-shadow:none}
-.discovery-recover:disabled{visibility:hidden}
+.discovery-recovery-bar .discovery-recover{width:44px;height:44px;padding:0;border-radius:50%;color:var(--photo);background:var(--glass);box-shadow:none}
+.discovery-recover:disabled{opacity:.45}
 .discovery-recover svg{width:18px;height:18px}
 .discovery-list-actions{align-items:center}
 
