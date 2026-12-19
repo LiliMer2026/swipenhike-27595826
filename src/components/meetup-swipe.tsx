@@ -112,6 +112,7 @@ export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo,
     };
   }, [current?.id, cycle]);
   return <div className={`swipe-experience ${leaving ? 'is-leaving' : ''}`}>
+    <div className="discovery-recovery-bar"><Button variant="outline" size="icon" className="discovery-recover" title="Recuperar último plan" aria-label="Recuperar último plan" disabled={!canUndo || Boolean(leaving)} onClick={onUndo}><RotateCcw aria-hidden="true"/></Button></div>
     <div className="swipe-deck">
       {remaining.slice(1, 3).map((item, index) => <div key={item.id} className={`featured-meetup swipe-card deck-back ${index === 0 ? 'deck-back-next' : 'deck-back-far'}`} aria-hidden="true" inert><MeetupCardFace current={item}/></div>)}
       {current ? <article key={`${current.id}-${cycle}`} className={`featured-meetup swipe-card ${dragging ? 'is-dragging' : ''} ${leaving ? `leaving-${leaving}` : ''}`}
@@ -160,7 +161,7 @@ export function MeetupSwipe({ items, onJoin, onDetail, excluded, onPass, onUndo,
         <button type="button" className="swipe-card-detail" aria-label={`Ver detalle de ${current.title}`} disabled={Boolean(leaving)} onClick={event => { if (!locked.current && (event.detail === 0 || !suppressDetail.current)) onDetail(current); }}/>
       </article> : <div className="deck-empty"><Mountain size={40}/><h2>{items.length ? 'Ya has visto todos los planes.' : 'No hay planes con estos filtros.'}</h2></div>}
     </div>
-    <div className="deck-actions"><Button variant="outline" size="icon" className="deck-undo" title="Recuperar último plan" aria-label="Recuperar último plan" disabled={!canUndo || Boolean(leaving)} onClick={onUndo}><RotateCcw aria-hidden="true"/></Button><Button variant="outline" size="icon" className="deck-pass" title="Pasar plan" aria-label="Pasar plan" disabled={!current || Boolean(leaving)} onClick={() => decide('pass')}><X/></Button><Button size="icon" className="deck-join" title="Quiero unirme" aria-label="Quiero unirme" disabled={!current || Boolean(leaving)} onClick={() => decide('join')}><Heart/></Button></div>
+    <div className="deck-actions"><Button variant="outline" size="icon" className="deck-pass" title="Pasar plan" aria-label="Pasar plan" disabled={!current || Boolean(leaving)} onClick={() => decide('pass')}><X/></Button><Button size="icon" className="deck-join" title="Quiero unirme" aria-label="Quiero unirme" disabled={!current || Boolean(leaving)} onClick={() => decide('join')}><Heart/></Button></div>
   </div>;
 }
 

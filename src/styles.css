@@ -755,9 +755,12 @@
 .discovery-list-detail:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
 @media(max-width:699px){.discovery-list{grid-template-columns:minmax(0,1fr);gap:20px}.discovery-list-detail{height:290px}.discovery-list-copy h2{font-size:24px}}
 
-/* Recovery stays secondary to passing and joining. */
-.discovery-home .deck-actions .deck-undo,.discovery-list-actions>.discovery-list-undo,.empty-state>.discovery-list-undo{flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;color:var(--primary);background:var(--glass);box-shadow:none}
-.discovery-home .deck-undo svg,.discovery-list-undo svg{width:18px;height:18px}
+/* Recovery has its own quiet row above the cards, away from discard and join. */
+.discovery-recovery-bar{display:flex;justify-content:flex-end;margin-bottom:18px;min-height:44px}
+.discovery-list>.discovery-recovery-bar{grid-column:1/-1;margin-bottom:0}
+.discovery-recovery-bar .discovery-recover{width:44px;height:44px;padding:0;border-radius:50%;color:var(--muted-foreground);background:var(--glass);box-shadow:none}
+.discovery-recover:disabled{visibility:hidden}
+.discovery-recover svg{width:18px;height:18px}
 .discovery-list-actions{align-items:center}
 
 /* Keep participation counts and waiting-list status separate from plan copy. */
