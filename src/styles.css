@@ -791,3 +791,6 @@ html{touch-action:manipulation;text-size-adjust:100%}
 .community-list>li .community-who{padding-right:32px}
 .community-dismiss{position:absolute;right:8px;top:8px;width:30px;height:30px;color:var(--muted-foreground);border-radius:50%}
 .community-dismiss svg{width:14px;height:14px}
+
+/* Hide the floating feedback launcher without disabling visit analytics. */
+button[id^="hj-survey-toggle-"],button[aria-label="Feedback - Show survey"]{display:none!important}
