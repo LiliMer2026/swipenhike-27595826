@@ -16,6 +16,9 @@ import { RitmoSession } from "@/components/ritmo-session";
 import { HomeCover } from "@/components/home-cover";
 import { Toaster } from "sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import consentDefaults from "../lib/consent-defaults.js?raw";
+import { CookieConsent } from "@/components/cookie-consent";
+import { ConsentedFeedback } from "@/components/consented-feedback";
 
 function NotFoundComponent() {
   return (
@@ -79,6 +82,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
+    scripts: [{ children: consentDefaults }],
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
@@ -116,7 +120,9 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        <div id="app-content">{children}</div>
+        <CookieConsent />
+        <ConsentedFeedback />
         <Scripts />
       </body>
     </html>
@@ -125,26 +131,6 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  // Feedback and visit tool: added once the page has finished loading and the browser is idle,
-  // so it does not compete with the first screen.
-  useEffect(() => {
-    const add = () => {
-      if (document.querySelector("script[data-feedback-tag]")) return;
-      const tag = document.createElement("script");
-      tag.src = "https://t.contentsquare.net/uxa/105dd58865ff5.js";
-      tag.async = true;
-      tag.setAttribute("data-feedback-tag", "");
-      document.head.appendChild(tag);
-    };
-    const schedule = () => {
-      if ("requestIdleCallback" in window) window.requestIdleCallback(add, { timeout: 4000 });
-      else setTimeout(add, 2000);
-    };
-    if (document.readyState === "complete") schedule();
-    else window.addEventListener("load", schedule, { once: true });
-    return () => window.removeEventListener("load", schedule);
-  }, []);
-
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}

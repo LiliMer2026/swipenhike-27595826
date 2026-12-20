@@ -75,3 +75,4 @@ use the editor.
 - Keep the first screen light: self-hosted font, plan detail and filter panel lazy-loaded, third-party tags added after load, so they never compete with the first image.
 
 - Persist suggestion dismissals per viewer in `profile_suggestion_dismissals` with owner-only RLS and authenticated invitation functions; filter before ranking/limiting so hiding a suggestion never deletes a profile or affects another viewer.
+- Keep cookie choices in the shared consent module and default signals first in the root head; gate optional analytics by its analytics purpose and subscribe to changes so refusals stop collection.

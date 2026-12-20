@@ -225,3 +225,5 @@
 - [x] Recuperar alineado con Swipe/Listado y mismo tamaño; comprobado en móvil, tablet y escritorio.
 - [x] Recuperadas doce imágenes ilustrativas en Troopers, con sesión; comprobados galería y carrusel.
 - [x] Eliminar sugerencias por cuenta con Deshacer; comprobadas desaparición, persistencia y restauración.
+
+- [x] Aviso de cookies con aceptar, rechazar y configuración; preferencias persistentes y control de carga de Hotjar comprobados en móvil y escritorio.
