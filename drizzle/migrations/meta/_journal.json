@@ -176,6 +176,13 @@
       "when": 1797871299604,
       "tag": "0024_rejoin_after_withdrawing_request",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1797871902844,
+      "tag": "0025_invite_after_withdrawn_request",
+      "breakpoints": true
     }
   ]
 }
