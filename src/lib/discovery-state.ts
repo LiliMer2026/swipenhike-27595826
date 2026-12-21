@@ -3,7 +3,12 @@ export function recoverPassed(passed: readonly string[], all = false): string[] 
   return all ? [] : passed.slice(0, -1);
 }
 
-/** Any previously sent request excludes the plan, regardless of its current status. */
+/** A request the person withdrew ('cancelada') no longer hides its plan: they can ask to join again. */
+export function blockingRequestIds(requests: readonly { meetup_id: string; status: string }[]): string[] {
+  return requests.filter(request => request.status !== 'cancelada').map(request => request.meetup_id);
+}
+
+/** Any request still standing (pending, waiting, accepted or rejected) excludes the plan. */
 export function withoutRequested<T extends { id: string }>(plans: readonly T[], requested: readonly string[]): T[] {
   const ids = new Set(requested);
   return plans.filter(plan => !ids.has(plan.id));

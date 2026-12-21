@@ -169,6 +169,13 @@
       "when": 1797704100689,
       "tag": "0023_private_profile_suggestion_dismissals",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1797871299604,
+      "tag": "0024_rejoin_after_withdrawing_request",
+      "breakpoints": true
     }
   ]
 }

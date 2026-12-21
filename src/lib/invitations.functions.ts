@@ -30,7 +30,7 @@ export const listInvitations = createServerFn({ method: 'GET' }).middleware([req
     const [plans, people, mine] = await Promise.all([
       context.supabase.from('meetups').select('*').in('id', rows.map(row => row.meetup_id)),
       context.supabase.from('profiles').select('id,name').in('id', rows.map(row => row.inviter_id)),
-      context.supabase.from('requests').select('meetup_id').eq('profile_id', context.userId).in('meetup_id', rows.map(row => row.meetup_id)),
+      context.supabase.from('requests').select('meetup_id').eq('profile_id', context.userId).neq('status', 'cancelada').in('meetup_id', rows.map(row => row.meetup_id)),
     ]);
     const requested = new Set((mine.data ?? []).map(row => row.meetup_id));
     return rows.flatMap(row => {

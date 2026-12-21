@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { recoverPassed, resolveDiscoveryView, withoutRequested } from '@/lib/discovery-state';
+import { blockingRequestIds, recoverPassed, resolveDiscoveryView, withoutRequested } from '@/lib/discovery-state';
 import { filtersSchema } from '@/lib/meetups';
 
 describe('Recuperar planes descartados', () => {
@@ -27,9 +27,13 @@ describe('Recuperar planes descartados', () => {
 });
 
 describe('Planes ya solicitados', () => {
-  it.each(['pendiente', 'aceptada', 'espera', 'rechazada', 'cancelada'])('oculta solicitudes %s al cargar los planes', status => {
+  it.each(['pendiente', 'aceptada', 'espera', 'rechazada'])('oculta solicitudes %s al cargar los planes', status => {
     const requests = [{ meetup_id: 'solicitado', status }];
-    expect(withoutRequested([{ id: 'solicitado' }, { id: 'nuevo' }], requests.map(request => request.meetup_id))).toEqual([{ id: 'nuevo' }]);
+    expect(withoutRequested([{ id: 'solicitado' }, { id: 'nuevo' }], blockingRequestIds(requests))).toEqual([{ id: 'nuevo' }]);
+  });
+  it('vuelve a mostrar un plan cuya solicitud se retiró', () => {
+    const requests = [{ meetup_id: 'retirado', status: 'cancelada' }];
+    expect(withoutRequested([{ id: 'retirado' }, { id: 'nuevo' }], blockingRequestIds(requests))).toEqual([{ id: 'retirado' }, { id: 'nuevo' }]);
   });
   it('recuperar descartes no recupera planes solicitados', () => {
     const plans = withoutRequested([{ id: 'solicitado' }, { id: 'descartado' }], ['solicitado']);

@@ -5,7 +5,7 @@ import { Compass, Footprints, Mountain, ShieldCheck, SlidersHorizontal, Layers, 
 import { Button } from '@/components/ui/button';
 import { MeetupSwipe } from '@/components/meetup-swipe';
 import { MeetupList } from '@/components/meetup-list';
-import { recoverPassed, resolveDiscoveryView, withoutRequested } from '@/lib/discovery-state';
+import { blockingRequestIds, recoverPassed, resolveDiscoveryView, withoutRequested } from '@/lib/discovery-state';
 import { useRitmoSession } from '@/components/ritmo-session';
 import { supabase } from '@/integrations/supabase/client';
 import { MeetupStories } from '@/components/meetup-stories';
@@ -57,10 +57,10 @@ function Discover() {
       const ids: string[] = [];
       // Scope before paging, and continue even when the service returns a short page.
       for (let offset = 0; ; ) {
-        const { data, error } = await supabase.from('requests').select('id,meetup_id').eq('profile_id', user.id).in('meetup_id', meetups.map(plan => plan.id)).order('id').range(offset, offset + 79);
+        const { data, error } = await supabase.from('requests').select('id,meetup_id,status').eq('profile_id', user.id).in('meetup_id', meetups.map(plan => plan.id)).order('id').range(offset, offset + 79);
         if (error) throw new Error('No pudimos comprobar tus solicitudes.');
         if (!data.length) return ids;
-        ids.push(...data.map(request => request.meetup_id));
+        ids.push(...blockingRequestIds(data));
         offset += data.length;
       }
     },

@@ -741,6 +741,16 @@ export type Database = {
         Returns: undefined
       }
       profile_visible: { Args: { p_id: string }; Returns: boolean }
+      rejoin_meetup: {
+        Args: {
+          p_contact: string
+          p_level: string
+          p_meetup_id: string
+          p_transport: string
+          p_wants_car: boolean
+        }
+        Returns: string
+      }
       respond_invitation: {
         Args: { p_accept: boolean; p_invitation: string }
         Returns: boolean
