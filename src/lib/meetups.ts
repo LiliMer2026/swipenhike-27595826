@@ -38,6 +38,15 @@ export function whatsappGroupUrl(value: string): string | null {
 const whatsappSchema = z.string().trim().max(500).refine(value => value === '' || whatsappGroupUrl(value) !== null, 'Pega un enlace de grupo de WhatsApp válido (https://chat.whatsapp.com/…)').transform(value => value ? whatsappGroupUrl(value)! : '').default('');
 export const meetupSchema = z.object({ image_key:z.enum(MEETUP_IMAGE_KEYS).optional(), image_path:z.string().regex(/^[0-9a-f-]{36}\/[0-9a-f-]{36}\.(jpg|png|webp)$/).optional(), title:z.string().trim().min(5).max(100), sport:z.enum(['running','trekking']), starts_at:z.string().refine(v=>new Date(v).getTime()>Date.now(),'Elige una fecha futura'), location:z.string().trim().min(5).max(200), distance:z.coerce.number().positive().max(100), elevation:z.coerce.number().min(0).max(5000), pace:z.coerce.number().min(2).max(15), trek_pace:z.enum(['lento','moderado','rapido']).optional(), duration_min:z.coerce.number('Indica la duración estimada').int().min(15,'Indica la duración estimada').max(1440), zone:z.enum(['Centro','Norte','Sur','Este','Oeste','Sierra Norte','Sierra de Guadarrama','Fuera de Madrid'],'Elige la zona de salida'), spots:z.coerce.number().int().min(1).max(50), car_spots:z.coerce.number().int().min(0).max(8), women_only:z.boolean(), no_children:z.boolean().default(false), terrain:z.union([z.literal(''),z.enum(['asfalto','pista','sendero','tecnico','mixto'])]).default(''), gear:z.array(z.string().refine(tag=>ALL_GEAR.includes(tag),'Elige el material de la lista')).max(20).default([]), description:z.string().max(2000), safety:z.string().max(2000), route_url:z.union([z.literal(''),z.url().refine(v=>v.startsWith('https://'))]), whatsapp_url:whatsappSchema }).refine(v=>v.sport!=='trekking'||v.safety.length>=10,'Añade material, hora de vuelta y plan B');
 export function canJoin(womenOnly:boolean, gender:string) { return !womenOnly || gender==='mujer'; }
+/** Says why a join request was refused, from the database's reason, so the sender knows what to do next. */
+export function joinFailureMessage(reason: string | null | undefined) {
+  const text = reason ?? '';
+  if (text.includes('No hay una solicitud retirada')) return 'Ya enviaste una solicitud para este plan. Puedes verla en Mis planes.';
+  if (text.includes('Quedada no disponible')) return 'Este plan ya no admite solicitudes.';
+  if (text.includes('Cuenta bloqueada')) return 'Tu cuenta no puede enviar solicitudes ahora mismo.';
+  if (text.includes('row-level security')) return 'No puedes apuntarte a este plan. Revisa que tu perfil esté completo.';
+  return 'No se pudo enviar la solicitud. Inténtalo de nuevo en unos segundos.';
+}
 /** Filter bands: a value matches when it is above `min` and at most `max`. */
 export const RANGE_FILTERS = {
   km: [{ value: 'corta', label: 'Hasta 8 km', min: 0, max: 8 }, { value: 'media', label: 'De 8 a 15 km', min: 8, max: 15 }, { value: 'larga', label: 'Más de 15 km', min: 15, max: Infinity }],
